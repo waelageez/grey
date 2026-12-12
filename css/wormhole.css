@@ -17,23 +17,10 @@
     text-shadow: 0 0 60px rgba(120,180,255,.8);
 }
 .cin-text.sa.active {
-    animation: sa-in .7s cubic-bezier(.16,1,.3,1) forwards, sa-out .5s ease-in 1.4s forwards;
+    animation: sa-in .45s cubic-bezier(.16,1,.3,1) forwards, sa-out .3s ease-in 1.05s forwards;
 }
 @keyframes sa-in { to { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); } }
 @keyframes sa-out { to { opacity:0; transform:translate(-50%,-50%) scale(1.3); filter:blur(15px); } }
-
-/* B — subtitle slide-up */
-.cin-text.sb {
-    font-size: clamp(14px,2vw,26px); letter-spacing: .35em;
-    bottom: 20vh; left: 50%; transform: translateX(-50%) translateY(50px); filter: blur(6px);
-    color: rgba(160,210,255,.9);
-}
-.cin-text.sb.active {
-    animation: sb-in .6s cubic-bezier(.22,1,.36,1) .25s forwards, sb-out .4s ease-in 1.5s forwards;
-}
-@keyframes sb-in { to { opacity:.9; transform:translateX(-50%) translateY(0); filter:blur(0); } }
-@keyframes sb-in-m { from { opacity:0; transform:translateX(-50%) translateY(30px); filter:blur(6px); } to { opacity:.9; transform:translateX(-50%) translateY(0); filter:blur(0); } }
-@keyframes sb-out { to { opacity:0; transform:translateX(-50%) translateY(-30px); filter:blur(8px); } }
 
 /* C — ghost watermark */
 .cin-text.sc {
@@ -42,7 +29,7 @@
     color: rgba(255,255,255,.03); text-shadow: 0 0 80px rgba(80,140,255,.5);
 }
 .cin-text.sc.active {
-    animation: sc-in .9s cubic-bezier(.34,1.56,.64,1) forwards, sc-out .6s ease-in 1.2s forwards;
+    animation: sc-in .6s cubic-bezier(.16,1,.3,1) forwards, sc-out .35s ease-in 1.05s forwards;
 }
 @keyframes sc-in { to { opacity:1; color:rgba(255,255,255,.06); transform:translate(-50%,-50%) scale(1) rotate(-3deg); filter:blur(0); } }
 @keyframes sc-out { to { opacity:0; transform:translate(-50%,-50%) scale(1.5) rotate(-3deg); filter:blur(25px); } }
@@ -184,7 +171,7 @@
 
 /* The final logo is the assembled six pieces themselves. */
 #logo-assembly-container.show .logo-piece:not(.actual-logo) {
-    animation: pieceFly 2.1s cubic-bezier(.2,1,.3,1) var(--delay, 0s) forwards;
+    animation: pieceFly 1.4s cubic-bezier(.2,1,.3,1) var(--delay, 0s) forwards;
 }
 
 #logo-assembly-container::before,
@@ -209,7 +196,7 @@
 }
 
 #logo-assembly-container.show::before {
-    animation: logoScan 1.1s cubic-bezier(.2,.75,.2,1) 2.65s both;
+    animation: logoScan 1s cubic-bezier(.2,.75,.2,1) 1.2s both;
 }
 
 /* logoPulse removed — no glow on assembly */
@@ -260,7 +247,7 @@
     width:0; height:1px; z-index:4;
     background: linear-gradient(90deg, transparent, rgba(100,170,255,.5), transparent);
     margin: 12px 0 8px;
-    transition: width 1.8s cubic-bezier(.16,1,.3,1);
+    transition: width .9s cubic-bezier(.16,1,.3,1);
 }
 .reveal-line.show { width: min(45vw, 360px); }
 
@@ -270,7 +257,7 @@
     text-transform:uppercase; letter-spacing:.3em;
     text-align:center; z-index:4;
     opacity:0; transform:translateY(12px);
-    transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(.16,1,.3,1);
+    transition: opacity .6s ease-out, transform .6s cubic-bezier(.16,1,.3,1);
 }
 .reveal-phrase.show { opacity:1; transform:translateY(0); }
 .phrase-top {
@@ -294,7 +281,7 @@
     z-index: 5;
     opacity: 0;
     transform: translateY(12px);
-    transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(.16,1,.3,1);
+    transition: opacity .6s ease-out, transform .6s cubic-bezier(.16,1,.3,1);
     pointer-events: auto; /* CTAs must be clickable */
 }
 .reveal-cta-row.show {
@@ -327,19 +314,54 @@
     /* "Perspective" / "جديدة" — sit just below "A New" / "رؤية" */
     #t-a2 { margin-top: 5vh !important; }
 
-    /* Subtitle ("More Details" / "The Horizon") —
-       larger font, pulled up near the headline instead of sitting at the screen bottom */
-    .cin-text.sb {
-        font-size: clamp(15px, 4.2vw, 20px) !important;
-        letter-spacing: .22em !important;
-        top: calc(50% + 11vh) !important;
-        bottom: auto !important;
-        /* reset the desktop translateY so the slide-up animation still works */
-        transform: translateX(-50%) translateY(30px) !important;
-    }
-    .cin-text.sb.active {
-        animation: sb-in-m .55s cubic-bezier(.22,1,.36,1) .25s forwards,
-                   sb-out  .4s ease-in 1.5s forwards !important;
-    }
     .cin-text.sc { font-size: clamp(40px, 20vw, 100px) !important; }
+}
+
+/* ═══ INTRO CONTROL (js/intro.js) ═══ */
+
+/* Skipped: the slogan leaves at once */
+.intro-cut .cin-text { animation: none !important; opacity: 0; }
+
+/* No flight (skipped, repeat visit): the finished logo fades in, no flying pieces */
+#logo-assembly-container.instant .logo-piece:not(.actual-logo) {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+}
+#logo-assembly-container.instant::before { animation: none !important; }
+
+/* Arabic letters must stay joined */
+[lang="ar"] .cin-text,
+[lang="ar"] .reveal-phrase { letter-spacing: 0; }
+
+#intro-skip {
+    position: fixed;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(213,207,206,.45);
+    background: rgba(15,15,15,.72);
+    color: #fef7f5;
+    font: 600 15px/1.2 'Cairo', sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease-out, visibility .25s, background-color .2s ease-out, transform .16s ease-out;
+}
+.intro-on #intro-skip { opacity: 1; visibility: visible; }
+#intro-skip:active { transform: translateX(-50%) scale(.97); }
+#intro-skip:focus-visible { outline: 2px solid #fef7f5; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+    #intro-skip:hover { background: rgba(45,43,43,.9); }
+}
+
+/* Reduced motion: the logo is simply there */
+@media (prefers-reduced-motion: reduce) {
+    #logo-assembly-container,
+    #logo-assembly-container.idle { animation: none; transition: opacity .2s; transform: none; }
+    .bg-word, .reveal-line, .reveal-phrase, .reveal-cta-row { transition-duration: .01s; }
 }

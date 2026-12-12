@@ -54,8 +54,7 @@
     </script>
 
     <link rel="stylesheet" href="css/styles.css?v=5">
-    <link rel="stylesheet" href="css/wormhole.css?v=4">
-    <link rel="preload" as="image" href="assets/images/1.png">
+    <link rel="stylesheet" href="css/wormhole.css?v=5">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -139,11 +138,6 @@
             <div class="cin-text sc" id="t-bg1">Grey</div>
             <div class="cin-text sa" id="t-a1" data-i18n="cin_a1">A New</div>
             <div class="cin-text sa" id="t-a2" data-i18n="cin_a2" style="margin-top:14vh">Perspective</div>
-            <div class="cin-text sb" id="t-b1" data-i18n="cin_b1">More Details</div>
-
-            <div class="cin-text sc" id="t-bg2" data-i18n="cin_bg2">Discover</div>
-            <div class="cin-text sa" id="t-a3" data-i18n="cin_a3">Beyond</div>
-            <div class="cin-text sb" id="t-b2" data-i18n="cin_b2">The Horizon</div>
         </div>
 
         <!-- ── Emergence Reveal ── -->
@@ -178,6 +172,11 @@
         </div>
 
     </section>
+
+    <!-- Skip the tunnel intro (shown only while it plays — js/intro.js) -->
+    <button type="button" id="intro-skip">
+        <span class="lang-en">Skip intro</span><span class="lang-ar" lang="ar" style="display:none">تخطّي المقدمة</span>
+    </button>
 
     <!-- ═══════════════════════════════════════
          RECENT PROJECTS — CINEMATIC VIDEO SECTION
@@ -606,6 +605,9 @@
 
     <script src="js/main.js?v=7"></script>
 
+    <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
+    <script src="js/intro.js?v=1"></script>
+
     <!-- Three.js r128 (exact same version as tunnel.html) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
@@ -615,7 +617,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="js/scene3d.js?v=23"></script>
+    <script src="js/scene3d.js?v=24"></script>
 </body>
 
 </html>
