@@ -1,8 +1,8 @@
 // ═══════════════════════════════════════════
-//  Grey Agency — Cinematic Wormhole Hero
+//  Grey Agency — Cinematic Tunnel Hero
 //
-//  One flight, about 12 seconds on every device:
-//    wormhole → tunnel → slogan → logo
+//  One flight, about 13 seconds on every device:
+//    a ring of light draws itself → the tunnel switches on → the services → slogan → logo
 //  In the tunnel each service fills one ring, like a round window. The camera moves into the
 //  picture, it opens from the centre, and the next ring is already behind it.
 //  Everything is driven by the clock, never by the frame rate.
@@ -14,9 +14,13 @@
     if (!intro || intro.reduced) return;               // reduced motion: still logo, no 3D
     if (typeof THREE === 'undefined') { intro.reveal('quick'); return; }
 
+    // The hero's own size, not the window's: on phones it stays the same when the browser bars move.
+    const hero = document.getElementById('home');
+    const W = () => hero.clientWidth || innerWidth, H = () => hero.clientHeight || innerHeight;
+
     // ── 1. TIMELINE (seconds) ────────────────────────────────────────────────
     const services = [...document.querySelectorAll('#service-names [data-service]')];
-    const FIRST = 1.2;       // the first picture is in place
+    const FIRST = 1.95;      // the first picture is in place
     const HOLD  = .95;       // moving slowly into a picture
     const PASS  = .7;        // through it and up to the next one
     const STEP  = HOLD + PASS;
@@ -26,21 +30,26 @@
 
     const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
     const FOV = 65;
-    const GAP = innerWidth < innerHeight ? 7 * SEG : 5 * SEG;   // rings between pictures; upright phones see deeper
-    const ringZ = i => -4 * SEG - i * GAP;             // the ring each picture fills
+    const upright = W() < H();
+    const GAP = upright ? 7 * SEG : 5 * SEG;           // rings between pictures; upright phones see deeper
+    const RUN_UP = 9;                                  // rings before the first picture
+    const ringZ = i => -RUN_UP * SEG - i * GAP;        // the ring each picture fills
     const LAST_RING = ringZ(services.length - 1);
 
     // How far away a ring must be to cover `share` of the screen's shorter side. This is what fits
     // the pictures to every screen: full width on an upright phone, full height on a desktop.
     const distanceFor = share =>
-        R / (Math.tan(FOV * Math.PI / 360) * share * Math.min(1, innerWidth / innerHeight));
-    const upright = innerWidth < innerHeight;
+        R / (Math.tan(FOV * Math.PI / 360) * share * Math.min(1, W() / H()));
     const FAR  = distanceFor(upright ? .84 : .66);     // where the slow move into a picture starts
     const NEAR = distanceFor(upright ? 1.08 : .88);    // and ends, just before it opens
 
+    // When each ring of the tunnel switches on.
+    const SWITCH = i => i === 0 ? 0 : .1 + i * .062;
+
     // Camera path: [second, position, speed]. The stretches between are joined smoothly.
     const CREEP = -(FAR - NEAR) / HOLD;
-    const PATH = [[0, 130, -70], [.75, 35, -170]];     // the wormhole's mouth is at z 35
+    const START = distanceFor(upright ? .76 : .6);     // the first ring of light, as seen at the start
+    const PATH = [[0, START, -1], [.6, START - 4, -18]];
     services.forEach((_, i) => {
         const t = FIRST + i * STEP;
         PATH.push([t, ringZ(i) + FAR, CREEP], [t + HOLD, ringZ(i) + NEAR, CREEP]);
@@ -75,23 +84,32 @@
         return;
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 1.5));
-    renderer.setSize(innerWidth, innerHeight);
+    renderer.setSize(W(), H());
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#000000');
     scene.fog = new THREE.Fog('#000000', 40, 180);
-    const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.1, 4000);
+    const camera = new THREE.PerspectiveCamera(FOV, W() / H(), 0.1, 4000);
 
-    const composer = new THREE.EffectComposer(renderer);
+    // Four samples per pixel, so the thin rings have smooth edges.
+    const smooth = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget
+        ? new THREE.WebGLMultisampleRenderTarget(4, 4, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat })
+        : undefined;
+    const composer = new THREE.EffectComposer(renderer, smooth);
+    composer.setPixelRatio(renderer.getPixelRatio());
     composer.addPass(new THREE.RenderPass(scene, camera));
-    const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 1.1, 0.5, 0.35);
+    const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W(), H()), 1.1, 0.5, 0.35);
     composer.addPass(bloom);
     // The glow is blurred anyway, so it is worked out at half size: much lighter, same look.
-    function sizeBloom() {
+    function resize() {
+        camera.aspect = W() / H();
+        camera.updateProjectionMatrix();
+        renderer.setSize(W(), H());
+        composer.setSize(W(), H());
         const k = renderer.getPixelRatio() / 2;
-        bloom.setSize(Math.round(innerWidth * k), Math.round(innerHeight * k));
+        bloom.setSize(Math.round(W() * k), Math.round(H() * k));
     }
-    sizeBloom();
+    resize();
 
     const glowMat = (color, opacity) => new THREE.MeshBasicMaterial({
         color, opacity, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -138,11 +156,10 @@
 
     // ── 4. THE FLIGHT (removed once the logo is up) ──────────────────────────
     const flight = new THREE.Group();
-    const spinners = [];
-    let halo = null, disk = null;
     const windows = [];      // the round pictures, drawn over the glow so they stay sharp
     const windowScene = new THREE.Scene();
-    let waiting = 2;                                   // still to arrive: the wormhole model and the pictures
+    let loaded = 0, toLoad = services.length + 1;      // the pictures, and the names
+    let lights = null;                                 // switches the tunnel on, ring by ring
 
     function buildFlight() {
         const RINGS = Math.round(-LAST_RING / SEG) + 6;   // the tunnel ends soon after the last picture
@@ -153,12 +170,12 @@
         const glowColors = [0x22ccff, 0x3399ff, 0x5566ff, 0x7744ee, 0x5566ff];
         const perColor = Math.ceil((RINGS + 1) / glowColors.length);
         const cores = new THREE.InstancedMesh(new THREE.TorusGeometry(R, .07, 6, 72),
-            new THREE.MeshBasicMaterial({ color: 0xcfd8ff }), RINGS + 1);
+            glowMat(0xcfd8ff, 1), RINGS + 1);
         const glowGeo = new THREE.TorusGeometry(R, .4, 6, 72);
         const glows = glowColors.map(c => new THREE.InstancedMesh(glowGeo, glowMat(c, .3), perColor));
         const railGeo = new THREE.CylinderGeometry(.03, .03, SEG, 4);
         railGeo.rotateX(Math.PI / 2);
-        const rails = new THREE.InstancedMesh(railGeo, glowMat(0x1133aa, .25), RINGS * 4);
+        const rails = new THREE.InstancedMesh(railGeo, glowMat(0x1133aa, 0), RINGS * 4);
         for (let i = 0; i <= RINGS; i++) {
             m4.makeTranslation(0, 0, -i * SEG);
             cores.setMatrixAt(i, m4);
@@ -171,6 +188,40 @@
         }
         [cores, rails, ...glows].forEach(m => { m.frustumCulled = false; flight.add(m); });
 
+        // The opening: one ring of light draws itself from the top, both ways, as the files arrive.
+        const strokes = [[.07, 0xcfd8ff, 1], [.4, 0x22ccff, .3]].map(([thick, color, strength]) => {
+            const m = new THREE.Mesh(new THREE.TorusGeometry(R, thick, 8, 160), new THREE.ShaderMaterial({
+                uniforms: { drawn: { value: 0 }, color: { value: new THREE.Color(color) }, strength: { value: strength } },
+                vertexShader: `varying float a;
+                    void main(){ a=abs(fract(uv.x-.25+.5)-.5)*2.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+                fragmentShader: `uniform float drawn, strength; uniform vec3 color; varying float a;
+                    void main(){
+                        float on=1.-smoothstep(drawn-.02, drawn+.001, a);
+                        float head=smoothstep(drawn-.16, drawn, a)*on*(1.-step(.999,drawn));     // brighter at the tips
+                        gl_FragColor=vec4(color*(1.+head*1.6), on*strength); }`,
+                transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+            }));
+            flight.add(m);
+            return m;
+        });
+
+        // Then the light runs away down the tunnel: each ring flashes on and settles.
+        const tone = new THREE.Color();
+        lights = (t, drawn) => {
+            strokes.forEach(m => { m.visible = t <= 0; m.material.uniforms.drawn.value = drawn * 1.02; });
+            if (t > SWITCH(RINGS) + 1.2) return;
+            for (let i = 0; i <= RINGS; i++) {
+                const k = t - SWITCH(i);
+                const on = t <= 0 || k < 0 ? 0 : 1 + 2.2 * Math.exp(-k * 6);
+                tone.setRGB(on, on, on);
+                cores.setColorAt(i, tone);
+                glows[i % glowColors.length].setColorAt(Math.floor(i / glowColors.length), tone);
+            }
+            [cores, ...glows].forEach(m => { m.instanceColor.needsUpdate = true; });
+            rails.material.opacity = .25 * ramp(t, .4, 1.2);
+            dust.material.opacity = .6 * ramp(t, .3, 1.3);
+        };
+
         // The pictures: one per service, each filling its ring.
         const disc = new THREE.CircleGeometry(R, 96);
         const texLoader = new THREE.TextureLoader();
@@ -178,10 +229,10 @@
             texLoader.load(`assets/images/intro/${el.dataset.service}.webp`, tex => {
                 tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
                 const mesh = new THREE.Mesh(disc, new THREE.ShaderMaterial({
-                    uniforms: { map: { value: tex }, open: { value: 0 }, dim: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
+                    uniforms: { map: { value: tex }, flash: { value: 0 }, open: { value: 0 }, dim: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
                     vertexShader: `varying vec2 p;
                         void main(){ p=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom, dim; varying vec2 p;
+                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom, dim, flash; varying vec2 p;
                         void main(){
                             float r=length(p);
                             vec3 c=texture2D(map, p/zoom*.5+.5).rgb;
@@ -190,6 +241,7 @@
                             float hole=smoothstep(open*1.5-.42, open*1.5, r+.0001);              // opens from the centre
                             float edge=hole*(1.-hole)*4.*step(.001,open);
                             c=mix(c, vec3(.62,.78,1.), edge*.55+(1.-rim)*.35);
+                            c+=vec3(.55,.68,1.)*flash;                                          // the light arriving
                             gl_FragColor=vec4(c, rim*hole*show*.93); }`,
                     transparent: true, depthWrite: false, depthTest: false
                 }));
@@ -201,7 +253,7 @@
                 done();
             }, undefined, done);
         }));
-        Promise.all(loads.concat([buildNames()])).then(() => { waiting--; });
+        loads.concat([buildNames()]).forEach(p => p.then(() => { loaded++; }));
 
         // Dust in the tunnel.
         const n = small ? 260 : 600;
@@ -212,59 +264,8 @@
         }
         const dustGeo = new THREE.BufferGeometry();
         dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        flight.add(new THREE.Points(dustGeo, dotMat({ size: .35, color: 0x88a4ff, opacity: .6 })));
-
-        // Wormhole at the mouth: halo, accretion disk and the black-hole model.
-        const MOUTH = 35;
-        halo = new THREE.Mesh(new THREE.SphereGeometry(28, 48, 48), new THREE.ShaderMaterial({
-            uniforms: { time: { value: 0 } },
-            vertexShader: `varying vec3 vN; varying vec3 vV;
-                void main(){ vN=normalize(normalMatrix*normal);
-                vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz);
-                gl_Position=projectionMatrix*mv; }`,
-            fragmentShader: `uniform float time; varying vec3 vN; varying vec3 vV;
-                void main(){ float f=pow(1.-abs(dot(vN,vV)),3.5);
-                float p=.85+.15*sin(time*3.);
-                vec3 c=mix(vec3(.2,.5,1.),vec3(.8,.9,1.),f)*p*1.3;
-                gl_FragColor=vec4(c,f*.7); }`,
-            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-        }));
-        halo.position.z = MOUTH;
-        flight.add(halo);
-
-        const dn = small ? 500 : 1000;
-        const dp = new Float32Array(dn * 3), dc = new Float32Array(dn * 3);
-        for (let i = 0; i < dn; i++) {
-            const a = Math.random() * Math.PI * 2, rad = 24 + Math.random() * 25, k = (rad - 24) / 25;
-            dp[i * 3] = Math.cos(a) * rad; dp[i * 3 + 1] = (Math.random() - .5) * 1.5; dp[i * 3 + 2] = Math.sin(a) * rad;
-            dc[i * 3] = 1 - k * .6; dc[i * 3 + 1] = .4 + k * .3; dc[i * 3 + 2] = .15 + k * .85;
-        }
-        const diskGeo = new THREE.BufferGeometry();
-        diskGeo.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-        diskGeo.setAttribute('color', new THREE.BufferAttribute(dc, 3));
-        disk = new THREE.Points(diskGeo, dotMat({ size: 1.3, vertexColors: true, opacity: .8, fog: false }));
-        const tilt = new THREE.Group();
-        tilt.position.z = MOUTH;
-        tilt.rotation.x = Math.PI * .42;
-        tilt.add(disk);
-        flight.add(tilt);
-
-        new THREE.GLTFLoader().load('3d/blackhole_speareffect.glb', gltf => {
-            const mdl = gltf.scene;
-            const box = new THREE.Box3().setFromObject(mdl);
-            const size = box.getSize(new THREE.Vector3());
-            mdl.position.sub(box.getCenter(new THREE.Vector3()));
-            const mat = glowMat(0x2f66cc, .35);
-            mdl.traverse(c => { if (c.isMesh) c.material = mat; });
-            const pivot = new THREE.Group();
-            pivot.add(mdl);
-            pivot.scale.setScalar(55 / Math.max(size.x, size.y, size.z || 1));
-            pivot.rotation.set(.4, 0, .25);
-            pivot.position.z = MOUTH;
-            flight.add(pivot);
-            spinners.push(pivot);
-            waiting--;
-        }, undefined, err => { waiting--; console.warn('Wormhole model unavailable:', err); });
+        const dust = new THREE.Points(dustGeo, dotMat({ size: .35, color: 0x88a4ff, opacity: 0 }));
+        flight.add(dust);
 
         scene.add(flight);
     }
@@ -371,7 +372,7 @@
     }
 
     // ── 5. THE ROUND PICTURES ────────────────────────────────────────────────
-    const ramp = (x, a, b) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    function ramp(x, a, b) { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); }
 
     function moveWindows(t, z) {
         const named = fadeNames(t, z);
@@ -385,7 +386,9 @@
                 w.visible = away > .2 && before > .01;
                 w.material.uniforms.open.value = open;
                 w.material.uniforms.dim.value = named[i] || 0;
-                w.material.uniforms.show.value = ramp(before, 0, .35);   // hidden until the one in front opens
+                const lit = i ? 99 : t - SWITCH(RUN_UP);          // the first picture lights up with its ring
+                w.material.uniforms.flash.value = lit > 0 ? 1.1 * Math.exp(-lit * 5) : 0;
+                w.material.uniforms.show.value = ramp(before, 0, .35) * ramp(lit, 0, .3);   // others: hidden until the one in front opens
                 w.material.uniforms.zoom.value = 1 + .12 * ramp(t, at - .2, at + HOLD + .2);
             }
             before = open;
@@ -409,7 +412,7 @@
     canvas.style.transitionDuration = flying ? '.35s' : '1.2s';
 
     const booted = performance.now();
-    let last = booted, t0 = 0, sloganFired = false;
+    let last = booted, t0 = 0, drawn = 0, sloganFired = false;
     let cruiseZ = -320;      // camera position once cruising behind the logo
     let cruising = !flying;
     let raf = 0;
@@ -436,27 +439,31 @@
             camera.position.set(Math.sin(d) * 1.2, Math.sin(d * .6) * .6, cruiseZ);
             camera.rotation.z *= .98;
         } else {
-            // Hold at the start until the model and frames are in, but never for long. Then draw
-            // once and wait for the graphics card, so nothing stutters after the clock starts.
-            if (!t0 && (waiting <= 0 || now - booted > 2000)) {
-                camera.position.set(0, 0, cameraZ(0));
-                windows.forEach(w => { w.visible = true; });
-                names.forEach(g => { g.visible = true; });
-                composer.render();
-                drawWindows();
-                const gl = renderer.getContext();
-                gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-                t0 = performance.now();
-                intro.begin();
+            // The ring draws itself while the pictures load, but never for long. Once it is whole, draw
+            // everything once and wait for the graphics card, so nothing stutters after the clock starts.
+            if (!t0) {
+                intro.begin();                         // the ring is on screen: the loading limit no longer applies
+                const late = now - booted > 2500;
+                const goal = late ? 1 : .12 + .88 * loaded / toLoad;
+                drawn = Math.min(goal, drawn + Math.min(1.7, Math.max(.25, (goal - drawn) * 5)) * dt);
+                if (now - booted > 3300) drawn = 1;    // very slow device: go anyway
+                if (drawn >= .999) {
+                    camera.position.set(0, 0, cameraZ(0));
+                    lights(.001, 1);
+                    windows.forEach(w => { w.visible = true; });
+                    names.forEach(g => { g.visible = true; });
+                    composer.render();
+                    drawWindows();
+                    const gl = renderer.getContext();
+                    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+                    t0 = performance.now();
+                    intro.flying = true;
+                }
             }
-            const t = t0 ? (performance.now() - t0) / 1000 : 0;
+            const t = t0 ? Math.max(.001, (performance.now() - t0) / 1000) : 0;
             camera.position.set(0, 0, cameraZ(t));
+            lights(t, drawn);
             moveWindows(t, camera.position.z);
-
-            const spin = t * .9;
-            spinners.forEach(s => { s.rotation.y = -spin; });
-            disk.rotation.y = spin;
-            halo.material.uniforms.time.value = t;
 
             if (!sloganFired && t >= SLOGAN_AT && t < LOGO_AT) { sloganFired = true; fireSlogan(); }
             if (t >= LOGO_AT) intro.reveal('flight');
@@ -476,12 +483,11 @@
         run(visible);
     }).observe(canvas);
 
+    let shown = W() + 'x' + H();
     window.addEventListener('resize', () => {
-        camera.aspect = innerWidth / innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(innerWidth, innerHeight);
-        composer.setSize(innerWidth, innerHeight);
-        sizeBloom();
+        if (shown === W() + 'x' + H()) return;         // only the browser bars moved
+        shown = W() + 'x' + H();
+        resize();
     });
 
     run(true);

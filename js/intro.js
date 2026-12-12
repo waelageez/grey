@@ -76,7 +76,6 @@
     document.querySelectorAll('#service-names [data-service]').forEach(el => {
         new Image().src = `assets/images/intro/${el.dataset.service}.webp`;
     });
-    fetch('3d/blackhole_speareffect.glb').catch(() => {});
 
     root.classList.add('intro-on');
     skipBtn.addEventListener('click', skip);
