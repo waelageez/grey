@@ -17,12 +17,12 @@
     // ── 1. TIMELINE (seconds) ────────────────────────────────────────────────
     const services = [...document.querySelectorAll('#service-names [data-service]')];
     const FIRST = 1.2;       // the first picture is in place
-    const HOLD  = .8;        // moving slowly into a picture
-    const PASS  = .78;       // through it and up to the next one
+    const HOLD  = .95;       // moving slowly into a picture
+    const PASS  = .7;        // through it and up to the next one
     const STEP  = HOLD + PASS;
     const OUT   = FIRST + services.length * STEP - PASS + .4;   // clear of the last picture
     const SLOGAN_AT = OUT - .1;
-    const LOGO_AT   = SLOGAN_AT + 1.35;
+    const LOGO_AT   = SLOGAN_AT + 1.45;
 
     const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
     const FOV = 65;
@@ -178,13 +178,14 @@
             texLoader.load(`assets/images/intro/${el.dataset.service}.webp`, tex => {
                 tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
                 const mesh = new THREE.Mesh(disc, new THREE.ShaderMaterial({
-                    uniforms: { map: { value: tex }, open: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
+                    uniforms: { map: { value: tex }, open: { value: 0 }, dim: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
                     vertexShader: `varying vec2 p;
                         void main(){ p=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom; varying vec2 p;
+                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom, dim; varying vec2 p;
                         void main(){
                             float r=length(p);
                             vec3 c=texture2D(map, p/zoom*.5+.5).rgb;
+                            c*=1.-.7*dim*smoothstep(.38,.7,r)*smoothstep(.3,-.4,p.y);       // calmer behind the name
                             float rim=1.-smoothstep(.80,1.,r);                                  // melts into the ring
                             float hole=smoothstep(open*1.5-.42, open*1.5, r+.0001);              // opens from the centre
                             float edge=hole*(1.-hole)*4.*step(.001,open);
@@ -281,11 +282,11 @@
         }));
     }
 
-    // ── 5a. SERVICE NAMES: GLASS LETTERS ALONG THE RING ───────────────────────
+    // ── 5a. SERVICE NAMES: STILL, GLASS-LIKE, ALONG THE RING ─────────────────
     // The browser writes the words (so Arabic letters join correctly) onto a picture, which is bent
-    // along the bottom of the ring. A few faint copies behind it give the letters a soft depth.
+    // along the bottom of the ring. The names never move: they only fade in and out in place.
     const names = [];
-    const NAME = { weight: 600, size: 1.6, radius: 5.4, opacity: .9, layers: 18 };
+    const NAME = { weight: 400, size: 1.6, radius: 5.4, opacity: .92 };
 
     function buildNames() {
         const arabic = document.documentElement.lang === 'ar';
@@ -310,11 +311,13 @@
                     return x;
                 };
                 const tex = texture(c);
-                const c2 = document.createElement('canvas'), g2 = c2.getContext('2d');   // soft shadow
-                c2.width = c.width; c2.height = c.height;
-                g2.shadowColor = '#000'; g2.shadowBlur = 34; g2.shadowOffsetX = 5000;
-                g2.drawImage(c, -5000, 0); g2.drawImage(c, -5000, 0);
-                const shade = texture(c2);
+                const blurred = (colour, blur) => {                 // the same words, out of focus
+                    const b = document.createElement('canvas'), q = b.getContext('2d');
+                    b.width = c.width; b.height = c.height;
+                    q.shadowColor = colour; q.shadowBlur = blur; q.shadowOffsetX = 5000;
+                    q.drawImage(c, -5000, 0); q.drawImage(c, -5000, 0);
+                    return texture(b);
+                };
 
                 const unit = Math.min(13.2 / c.width, NAME.size / 240);      // long names shrink to fit the arc
                 const geo = new THREE.PlaneGeometry(c.width * unit, c.height * unit, 72, 3);
@@ -324,24 +327,22 @@
                     p.setXY(k, Math.sin(a) * rr, -Math.cos(a) * rr);
                 }
                 const grp = new THREE.Group();
-                // the shadow, then the trail (faint copies that follow a moment later), then the letters
-                for (let k = -1; k < NAME.layers; k++) {
-                    const kind = k < 0 ? 'shadow' : k === NAME.layers - 1 ? 'letters' : 'trail';
-                    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-                        uniforms: { map: { value: kind === 'shadow' ? shade : tex }, alpha: { value: 0 },
-                            tint: { value: new THREE.Color({ shadow: 0x02030a, trail: 0x7fa6ff, letters: 0xf6f8ff }[kind]) } },
-                        vertexShader: `varying vec2 u;
-                            void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-                        fragmentShader: `uniform sampler2D map; uniform float alpha; uniform vec3 tint; varying vec2 u;
-                            void main(){ gl_FragColor=vec4(tint, texture2D(map,u).a*alpha); }`,
-                        transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-                        blending: kind === 'trail' ? THREE.AdditiveBlending : THREE.NormalBlending
-                    }));
-                    m.userData = { kind, lag: kind === 'trail' ? (NAME.layers - 1 - k) * .016 : 0,
-                        strength: kind === 'trail' ? Math.pow((k + 1) / NAME.layers, 2) : 1 };
-                    m.renderOrder = 100 + k;
-                    grp.add(m);
-                }
+                // a soft shadow for contrast, a glow, then the letters themselves
+                [['shadow', blurred('#000', 34), 0x02030a], ['glow', blurred('#fff', 26), 0x9dbcff], ['letters', tex, 0xf6f8ff]]
+                    .forEach(([kind, map, tint], k) => {
+                        const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+                            uniforms: { map: { value: map }, alpha: { value: 0 }, tint: { value: new THREE.Color(tint) } },
+                            vertexShader: `varying vec2 u;
+                                void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+                            fragmentShader: `uniform sampler2D map; uniform float alpha; uniform vec3 tint; varying vec2 u;
+                                void main(){ gl_FragColor=vec4(tint, texture2D(map,u).a*alpha); }`,
+                            transparent: true, depthTest: false, depthWrite: false,
+                            blending: kind === 'glow' ? THREE.AdditiveBlending : THREE.NormalBlending
+                        }));
+                        m.userData.kind = kind;
+                        m.renderOrder = 100 + k;
+                        grp.add(m);
+                    });
                 grp.visible = false;
                 windowScene.add(grp);
                 names[i] = grp;
@@ -349,41 +350,23 @@
         }).catch(err => console.warn('Service names unavailable:', err));
     }
 
-    // Each name makes one continuous flight and never stands still: it comes in large from the
-    // viewer's side, passes through the ring while the picture is held, and carries on down the
-    // open tunnel to the vanishing point.
-    // [seconds since the picture was in place, size on screen]: 1 = on the ring, 0 = vanishing point.
-    const FLIGHT = [[-.62, 3.1], [-.2, 1.5], [.1, 1.16], [.6, 1.02], [.82, .88], [1.05, .62], [1.3, .36], [1.6, .15], [1.95, .04]];
-
-    function sizeAt(k) {                                   // smooth, always shrinking
-        const n = FLIGHT.length - 1;
-        if (k <= FLIGHT[0][0]) return FLIGHT[0][1];
-        if (k >= FLIGHT[n][0]) return FLIGHT[n][1];
-        let i = 0;
-        while (k >= FLIGHT[i + 1][0]) i++;
-        const rate = j => (FLIGHT[j + 1][1] - FLIGHT[j][1]) / (FLIGHT[j + 1][0] - FLIGHT[j][0]);
-        const bend = j => j === 0 ? rate(0) : j === n ? rate(n - 1) : 2 / (1 / rate(j - 1) + 1 / rate(j));
-        const [k0, v0] = FLIGHT[i], [k1, v1] = FLIGHT[i + 1];
-        const h = k1 - k0, u = (k - k0) / h, u2 = u * u, u3 = u2 * u;
-        return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * h * bend(i)
-            + (3 * u2 - 2 * u3) * v1 + (u3 - u2) * h * bend(i + 1);
-    }
-
-    function moveNames(t, z) {
-        names.forEach((g, i) => {
-            const k = t - (FIRST + i * STEP);
-            g.visible = k > FLIGHT[0][0] && k < FLIGHT[FLIGHT.length - 1][0];
-            if (!g.visible) return;
-            g.position.z = z;
-            const seen = ramp(sizeAt(k), 2.9, 1.35) * ramp(sizeAt(k), .045, .15);
-            const speed = Math.min(1, (sizeAt(k - .12) / sizeAt(k) - 1) * 2.2);
+    // The name keeps exactly the same place and size on screen while the tunnel moves around it.
+    // It comes into focus out of a soft glow, and dissolves back into that glow as the picture opens.
+    // Returns how visible each name is, so its picture can darken a little behind it.
+    function fadeNames(t, z) {
+        return names.map((g, i) => {
+            const k = t - (FIRST + i * STEP);              // seconds since its picture was in place
+            const glow = ramp(k, -.32, .02) * (1 - ramp(k, .84, 1.2));
+            const sharp = ramp(k, -.18, .24) * (1 - ramp(k, .7, 1.06));
+            g.visible = glow > .002 || sharp > .002;
+            if (!g.visible) return 0;
+            g.position.z = z - (FAR - .5) * .95;           // a fixed distance from the camera: perfectly still
             g.children.forEach(m => {
-                const { kind, lag, strength } = m.userData, size = sizeAt(k - lag);
-                m.position.z = -(FAR - .5) / size;
-                m.rotation.z = .32 * (size - 1) * (size > 1 ? .5 : 1);      // a slight turn as it goes in
-                m.material.uniforms.alpha.value = seen *
-                    (kind === 'letters' ? Math.min(1, NAME.opacity + .25 * Math.max(0, 1 - size)) : kind === 'shadow' ? .6 : .2 * strength * speed * (size < 1 ? 1.7 : 1));
+                m.material.uniforms.alpha.value = m.userData.kind === 'letters' ? sharp * NAME.opacity
+                    : m.userData.kind === 'shadow' ? sharp * .6
+                    : glow * (.6 - .38 * sharp);           // strongest while the letters are forming
             });
+            return Math.max(sharp, glow * .6);
         });
     }
 
@@ -391,7 +374,7 @@
     const ramp = (x, a, b) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 
     function moveWindows(t, z) {
-        moveNames(t, z);
+        const named = fadeNames(t, z);
         let before = 1;                                // how far the picture in front has opened
         services.forEach((el, i) => {
             const at = FIRST + i * STEP;
@@ -401,6 +384,7 @@
             if (w) {
                 w.visible = away > .2 && before > .01;
                 w.material.uniforms.open.value = open;
+                w.material.uniforms.dim.value = named[i] || 0;
                 w.material.uniforms.show.value = ramp(before, 0, .35);   // hidden until the one in front opens
                 w.material.uniforms.zoom.value = 1 + .12 * ramp(t, at - .2, at + HOLD + .2);
             }
