@@ -54,7 +54,7 @@
     </script>
 
     <link rel="stylesheet" href="css/styles.css?v=6">
-    <link rel="stylesheet" href="css/wormhole.css?v=6">
+    <link rel="stylesheet" href="css/wormhole.css?v=7">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -132,6 +132,18 @@
         <!-- ② Film grain + vignette overlays -->
         <div class="hero-grain"></div>
         <div class="hero-vignette"></div>
+
+        <!-- ── The six services: each one fills a ring of the tunnel ──
+             Picture: assets/images/intro/<data-service>.webp (square, 1024×1024; shown as a circle).
+             Order here = order in the tunnel. Timing is in js/scene3d.js. -->
+        <div id="service-names" aria-hidden="true">
+            <p data-service="media"><span class="lang-en">Media production</span><span class="lang-ar" lang="ar" style="display:none">الإنتاج الإعلامي</span></p>
+            <p data-service="marketing"><span class="lang-en">Digital marketing &amp; ads</span><span class="lang-ar" lang="ar" style="display:none">التسويق الرقمي والإعلانات</span></p>
+            <p data-service="branding"><span class="lang-en">Branding &amp; design</span><span class="lang-ar" lang="ar" style="display:none">الهوية والتصميم</span></p>
+            <p data-service="web"><span class="lang-en">Websites &amp; tools</span><span class="lang-ar" lang="ar" style="display:none">المواقع والأدوات</span></p>
+            <p data-service="training"><span class="lang-en">Training &amp; development</span><span class="lang-ar" lang="ar" style="display:none">التدريب والتطوير</span></p>
+            <p data-service="solutions"><span class="lang-en">Business solutions</span><span class="lang-ar" lang="ar" style="display:none">حلول الأعمال المتكاملة</span></p>
+        </div>
 
         <!-- ── Cinematic Text Overlay ── -->
         <div id="text-stage">
@@ -595,7 +607,7 @@
     <script src="js/main.js?v=8"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
-    <script src="js/intro.js?v=1"></script>
+    <script src="js/intro.js?v=2"></script>
 
     <!-- Three.js r128 (exact same version as tunnel.html) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -606,7 +618,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="js/scene3d.js?v=25"></script>
+    <script src="js/scene3d.js?v=26"></script>
 </body>
 
 </html>

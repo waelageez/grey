@@ -1,8 +1,10 @@
 // ═══════════════════════════════════════════
 //  Grey Agency — Cinematic Wormhole Hero
 //
-//  One flight, about 5 seconds on every device:
-//    wormhole → tunnel lined with Grey's work → slogan → logo
+//  One flight, about 10 seconds on every device:
+//    wormhole → tunnel → slogan → logo
+//  In the tunnel each service fills one ring, like a round window. The camera moves into the
+//  picture, it opens from the centre, and the next ring is already behind it.
 //  Everything is driven by the clock, never by the frame rate.
 //  intro.js decides whether it plays and owns the logo reveal and the skip.
 // ═══════════════════════════════════════════
@@ -13,26 +15,51 @@
     if (typeof THREE === 'undefined') { intro.reveal('quick'); return; }
 
     // ── 1. TIMELINE (seconds) ────────────────────────────────────────────────
-    const SLOGAN_AT = 2.5;
-    const LOGO_AT   = 3.6;
-    // Camera speed over time: [second, units per second]. The last speed is the cruise behind the logo.
-    const SPEED = [[0, 60], [.6, 110], [1, 190], [1.3, 125], [2.4, 125], [2.9, 260], [3.6, 200], [4.8, 45]];
-    const START_Z = 146;                               // reaches the wormhole (z 35) at 1.0 s
+    const services = [...document.querySelectorAll('#service-names [data-service]')];
+    const FIRST = 1.3;       // the first picture is in place
+    const HOLD  = .74;       // moving slowly into a picture
+    const PASS  = .6;        // through it and up to the next one
+    const STEP  = HOLD + PASS;
+    const OUT   = FIRST + services.length * STEP - PASS + .4;   // clear of the last picture
+    const SLOGAN_AT = OUT - .15;
+    const LOGO_AT   = SLOGAN_AT + 1;
 
-    // Distance flown after t seconds: the exact area under the speed line.
-    function flown(t) {
-        let d = 0;
-        for (let i = 0; i < SPEED.length; i++) {
-            const [t0, v0] = SPEED[i];
-            const next = SPEED[i + 1];
-            if (!next) return d + (t - t0) * v0;
-            const [t1, v1] = next;
-            if (t < t1) {
-                const v = v0 + (v1 - v0) * (t - t0) / (t1 - t0);
-                return d + (t - t0) * (v0 + v) / 2;
-            }
-            d += (t1 - t0) * (v0 + v1) / 2;
+    const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
+    const FOV = 65;
+    const GAP = innerWidth < innerHeight ? 7 * SEG : 5 * SEG;   // rings between pictures; upright phones see deeper
+    const ringZ = i => -4 * SEG - i * GAP;             // the ring each picture fills
+    const LAST_RING = ringZ(services.length - 1);
+
+    // How far away a ring must be to cover `share` of the screen's shorter side. This is what fits
+    // the pictures to every screen: full width on an upright phone, full height on a desktop.
+    const distanceFor = share =>
+        R / (Math.tan(FOV * Math.PI / 360) * share * Math.min(1, innerWidth / innerHeight));
+    const upright = innerWidth < innerHeight;
+    const FAR  = distanceFor(upright ? .84 : .66);     // where the slow move into a picture starts
+    const NEAR = distanceFor(upright ? 1.08 : .88);    // and ends, just before it opens
+
+    // Camera path: [second, position, speed]. The stretches between are joined smoothly.
+    const CREEP = -(FAR - NEAR) / HOLD;
+    const PATH = [[0, 130, -70], [.75, 35, -170]];     // the wormhole's mouth is at z 35
+    services.forEach((_, i) => {
+        const t = FIRST + i * STEP;
+        PATH.push([t, ringZ(i) + FAR, CREEP], [t + HOLD, ringZ(i) + NEAR, CREEP]);
+    });
+    PATH.push([OUT, LAST_RING - 30, -170], [LOGO_AT, LAST_RING - 30 - 210 * (LOGO_AT - OUT), -190]);
+    const COAST = 1.2;                                 // braking to the cruise behind the logo
+    const CRUISE = 45;
+    const [END_T, END_Z, END_V] = PATH[PATH.length - 1];
+
+    function cameraZ(t) {
+        if (t >= END_T) {
+            const k = Math.min(t - END_T, COAST);
+            return END_Z + END_V * k + (-CRUISE - END_V) * k * k / (2 * COAST) - CRUISE * Math.max(0, t - END_T - COAST);
         }
+        let i = 0;
+        while (t >= PATH[i + 1][0]) i++;
+        const [t0, z0, v0] = PATH[i], [t1, z1, v1] = PATH[i + 1];
+        const h = t1 - t0, u = (t - t0) / h, u2 = u * u, u3 = u2 * u;
+        return (2 * u3 - 3 * u2 + 1) * z0 + (u3 - 2 * u2 + u) * h * v0 + (3 * u2 - 2 * u3) * z1 + (u3 - u2) * h * v1;
     }
 
     // ── 2. SCENE SETUP ───────────────────────────────────────────────────────
@@ -47,13 +74,13 @@
         intro.reveal('quick');
         return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 1.5));
     renderer.setSize(innerWidth, innerHeight);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#000000');
     scene.fog = new THREE.Fog('#000000', 40, 180);
-    const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 4000);
+    const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.1, 4000);
 
     const composer = new THREE.EffectComposer(renderer);
     composer.addPass(new THREE.RenderPass(scene, camera));
@@ -113,19 +140,21 @@
     const flight = new THREE.Group();
     const spinners = [];
     let halo = null, disk = null;
-    let waiting = 2;                                   // files still to arrive: the model and the work frames
+    const windows = [];      // the round pictures, drawn over the glow so they stay sharp
+    const windowScene = new THREE.Scene();
+    let waiting = 2;                                   // still to arrive: the wormhole model and the pictures
 
     function buildFlight() {
-        const R = 7, SEG = 8, RINGS = 29;              // tunnel: z 0 → -232
+        const RINGS = Math.round(-LAST_RING / SEG) + 6;   // the tunnel ends soon after the last picture
         const LEN = RINGS * SEG;
         const m4 = new THREE.Matrix4();
 
         // Rings and rails, instanced: a few draw calls instead of several hundred.
         const glowColors = [0x22ccff, 0x3399ff, 0x5566ff, 0x7744ee, 0x5566ff];
         const perColor = Math.ceil((RINGS + 1) / glowColors.length);
-        const cores = new THREE.InstancedMesh(new THREE.TorusGeometry(R, .07, 8, 80),
+        const cores = new THREE.InstancedMesh(new THREE.TorusGeometry(R, .07, 6, 72),
             new THREE.MeshBasicMaterial({ color: 0xcfd8ff }), RINGS + 1);
-        const glowGeo = new THREE.TorusGeometry(R, .4, 8, 80);
+        const glowGeo = new THREE.TorusGeometry(R, .4, 6, 72);
         const glows = glowColors.map(c => new THREE.InstancedMesh(glowGeo, glowMat(c, .3), perColor));
         const railGeo = new THREE.CylinderGeometry(.03, .03, SEG, 4);
         railGeo.rotateX(Math.PI / 2);
@@ -142,40 +171,40 @@
         }
         [cores, rails, ...glows].forEach(m => { m.frustumCulled = false; flight.add(m); });
 
-        // Grey's work on the tunnel walls: 8 frames cut from one 4 × 2 sheet.
-        new THREE.TextureLoader().load('assets/images/intro/work-frames.jpg', tex => {
-            tex.minFilter = THREE.LinearFilter;
-            tex.generateMipmaps = false;
-            const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0x8c8c8c, side: THREE.DoubleSide });
-            const edge = glowMat(0x88aaff, .5);
-            const portrait = innerWidth < innerHeight;
-            for (let i = 0; i < 8; i++) {
-                const w = portrait ? 4.8 : 5.7, h = w / 1.5;
-                const geo = new THREE.PlaneGeometry(w, h);
-                const u = (i % 4) / 4, v = i < 4 ? .5 : 0, uv = geo.attributes.uv;
-                for (let j = 0; j < 4; j++) uv.setXY(j, u + uv.getX(j) / 4, v + uv.getY(j) / 2);
-                const frame = new THREE.Group();
-                const back = new THREE.Mesh(new THREE.PlaneGeometry(w + .14, h + .14), edge);
-                back.position.z = -.02;
-                frame.add(back, new THREE.Mesh(geo, mat));
-                const side = i % 2 ? 1 : -1;
-                const lift = i % 4 < 2 ? 1 : -1;
-                if (portrait) {                        // phones: above and below, where there is room
-                    frame.position.set(0, side * 4, 0);
-                    frame.rotation.x = side * .45;
-                } else {
-                    frame.position.set(side * 4.3, lift * 1.3, 0);
-                    frame.rotation.y = -side * .5;
-                }
-                frame.position.z = -22 - i * 25;
-                flight.add(frame);
-            }
-            renderer.initTexture(tex);
-            waiting--;
-        }, undefined, () => { waiting--; });
+        // The pictures: one per service, each filling its ring.
+        const disc = new THREE.CircleGeometry(R, 96);
+        const texLoader = new THREE.TextureLoader();
+        const loads = services.map((el, i) => new Promise(done => {
+            texLoader.load(`assets/images/intro/${el.dataset.service}.webp`, tex => {
+                tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                const mesh = new THREE.Mesh(disc, new THREE.ShaderMaterial({
+                    uniforms: { map: { value: tex }, open: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
+                    vertexShader: `varying vec2 p;
+                        void main(){ p=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom; varying vec2 p;
+                        void main(){
+                            float r=length(p);
+                            vec3 c=texture2D(map, p/zoom*.5+.5).rgb;
+                            c*=1.-.55*smoothstep(.05,-.75,p.y)*smoothstep(1.,.2,abs(p.x));     // calmer behind the name
+                            float rim=1.-smoothstep(.80,1.,r);                                  // melts into the ring
+                            float hole=smoothstep(open*1.5-.42, open*1.5, r+.0001);              // opens from the centre
+                            float edge=hole*(1.-hole)*4.*step(.001,open);
+                            c=mix(c, vec3(.62,.78,1.), edge*.55+(1.-rim)*.35);
+                            gl_FragColor=vec4(c, rim*hole*show*.93); }`,
+                    transparent: true, depthWrite: false, depthTest: false
+                }));
+                mesh.position.z = ringZ(i);
+                mesh.renderOrder = services.length - i; // nearer pictures over farther ones
+                windowScene.add(mesh);
+                windows[i] = mesh;
+                renderer.initTexture(tex);
+                done();
+            }, undefined, done);
+        }));
+        Promise.all(loads).then(() => { waiting--; });
 
         // Dust in the tunnel.
-        const n = small ? 120 : 260;
+        const n = small ? 260 : 600;
         const pos = new Float32Array(n * 3);
         for (let i = 0; i < n; i++) {
             const a = Math.random() * Math.PI * 2, r = 2.5 + Math.random() * (R - 3);
@@ -243,28 +272,56 @@
     function dropFlight() {
         if (!flight.parent) return;
         scene.remove(flight);
-        flight.traverse(o => {
+        services.forEach(el => el.classList.remove('on'));
+        [flight, windowScene].forEach(g => g.traverse(o => {
             if (o.geometry) o.geometry.dispose();
             if (o.material) {
                 if (o.material.map && o.material.map !== dot) o.material.map.dispose();
+                if (o.material.uniforms && o.material.uniforms.map) o.material.uniforms.map.value.dispose();
                 o.material.dispose();
             }
+        }));
+    }
+
+    // ── 5. THE ROUND PICTURES ────────────────────────────────────────────────
+    const ramp = (x, a, b) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+
+    function moveWindows(t, z) {
+        let before = 1;                                // how far the picture in front has opened
+        services.forEach((el, i) => {
+            const at = FIRST + i * STEP;
+            const away = z - ringZ(i);                 // distance left to this ring
+            const open = ramp(away, NEAR * 1.1, NEAR * .12);
+            const w = windows[i];
+            if (w) {
+                w.visible = away > .2 && before > .01;
+                w.material.uniforms.open.value = open;
+                w.material.uniforms.show.value = ramp(before, 0, .35);   // hidden until the one in front opens
+                w.material.uniforms.zoom.value = 1 + .12 * ramp(t, at - .2, at + HOLD + .2);
+            }
+            el.classList.toggle('on', !!w && t > at - .12 && t < at + HOLD + .04);
+            before = open;
         });
     }
 
-    // ── 5. SLOGAN ────────────────────────────────────────────────────────────
+    function drawWindows() {
+        renderer.autoClear = false;
+        renderer.render(windowScene, camera);
+        renderer.autoClear = true;
+    }
+
+    // ── 6. SLOGAN ────────────────────────────────────────────────────────────
     function fireSlogan() {
         ['t-bg1', 't-a1', 't-a2'].forEach((id, i) => {
             setTimeout(() => document.getElementById(id).classList.add('active'), i * 110);
         });
     }
 
-    // ── 6. RENDER LOOP ───────────────────────────────────────────────────────
+    // ── 7. RENDER LOOP ───────────────────────────────────────────────────────
     const flying = intro.fly && !intro.done;
     if (flying) buildFlight();
     canvas.style.transitionDuration = flying ? '.35s' : '1.2s';
 
-    const CRUISE = SPEED[SPEED.length - 1][1];
     const booted = performance.now();
     let last = booted, t0 = 0, sloganFired = false;
     let cruiseZ = -320;      // camera position once cruising behind the logo
@@ -279,9 +336,9 @@
 
         if (!cruising && intro.done) {                 // skipped, or the logo has taken over
             const t = t0 ? (now - t0) / 1000 : 0;
-            if (!t0 || t < LOGO_AT || t > SPEED[SPEED.length - 1][0]) {
+            if (!t0 || t < LOGO_AT || t > LOGO_AT + COAST) {
                 cruising = true;
-                if (t >= LOGO_AT) cruiseZ = START_Z - flown(t);
+                if (t >= LOGO_AT) cruiseZ = cameraZ(t);
                 dropFlight();
             }
         }
@@ -295,18 +352,19 @@
         } else {
             // Hold at the start until the model and frames are in, but never for long. Then draw
             // once and wait for the graphics card, so nothing stutters after the clock starts.
-            if (!t0 && (waiting <= 0 || now - booted > 1200)) {
-                camera.position.set(0, 0, START_Z);
+            if (!t0 && (waiting <= 0 || now - booted > 2000)) {
+                camera.position.set(0, 0, cameraZ(0));
+                windows.forEach(w => { w.visible = true; });
                 composer.render();
+                drawWindows();
                 const gl = renderer.getContext();
                 gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
                 t0 = performance.now();
                 intro.begin();
             }
             const t = t0 ? (performance.now() - t0) / 1000 : 0;
-            const shake = t > 1 && t < 2.9 ? .05 : 0;
-            camera.position.set(Math.sin(t * 23) * shake, Math.sin(t * 31) * shake, START_Z - flown(t));
-            camera.rotation.z = Math.sin(Math.min(t / LOGO_AT, 1) * Math.PI) * .12;
+            camera.position.set(0, 0, cameraZ(t));
+            moveWindows(t, camera.position.z);
 
             const spin = t * .9;
             spinners.forEach(s => { s.rotation.y = -spin; });
@@ -317,6 +375,7 @@
             if (t >= LOGO_AT) intro.reveal('flight');
         }
         composer.render();
+        if (!cruising) drawWindows();
     }
 
     // Draw only while the hero is on screen.

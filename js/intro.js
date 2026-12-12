@@ -72,8 +72,10 @@
 
     if (!intro.fly) { reveal('quick'); return; }
 
-    // Fetch the flight's two files early, while the 3D library is still loading.
-    new Image().src = 'assets/images/intro/work-frames.jpg';
+    // Fetch the flight's files early, while the 3D library is still loading.
+    document.querySelectorAll('#service-names [data-service]').forEach(el => {
+        new Image().src = `assets/images/intro/${el.dataset.service}.webp`;
+    });
     fetch('3d/blackhole_speareffect.glb').catch(() => {});
 
     root.classList.add('intro-on');
