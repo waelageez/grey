@@ -22,7 +22,7 @@
     const STEP  = HOLD + PASS;
     const OUT   = FIRST + services.length * STEP - PASS + .4;   // clear of the last picture
     const SLOGAN_AT = OUT - .15;
-    const LOGO_AT   = SLOGAN_AT + 1;
+    const LOGO_AT   = SLOGAN_AT + 1.25;
 
     const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
     const FOV = 65;
@@ -178,14 +178,14 @@
             texLoader.load(`assets/images/intro/${el.dataset.service}.webp`, tex => {
                 tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
                 const mesh = new THREE.Mesh(disc, new THREE.ShaderMaterial({
-                    uniforms: { map: { value: tex }, open: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
+                    uniforms: { map: { value: tex }, open: { value: 0 }, dim: { value: 0 }, show: { value: 0 }, zoom: { value: 1 } },
                     vertexShader: `varying vec2 p;
                         void main(){ p=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom; varying vec2 p;
+                    fragmentShader: `uniform sampler2D map; uniform float open, show, zoom, dim; varying vec2 p;
                         void main(){
                             float r=length(p);
                             vec3 c=texture2D(map, p/zoom*.5+.5).rgb;
-                            c*=1.-.55*smoothstep(.05,-.75,p.y)*smoothstep(1.,.2,abs(p.x));     // calmer behind the name
+                            c*=1.-.72*dim*smoothstep(.42,.74,r)*smoothstep(.25,-.45,p.y);       // calmer behind the name
                             float rim=1.-smoothstep(.80,1.,r);                                  // melts into the ring
                             float hole=smoothstep(open*1.5-.42, open*1.5, r+.0001);              // opens from the centre
                             float edge=hole*(1.-hole)*4.*step(.001,open);
@@ -201,7 +201,7 @@
                 done();
             }, undefined, done);
         }));
-        Promise.all(loads).then(() => { waiting--; });
+        Promise.all(loads.concat([buildNames()])).then(() => { waiting--; });
 
         // Dust in the tunnel.
         const n = small ? 260 : 600;
@@ -272,7 +272,6 @@
     function dropFlight() {
         if (!flight.parent) return;
         scene.remove(flight);
-        services.forEach(el => el.classList.remove('on'));
         [flight, windowScene].forEach(g => g.traverse(o => {
             if (o.geometry) o.geometry.dispose();
             if (o.material) {
@@ -283,10 +282,101 @@
         }));
     }
 
+    // ── 5a. SERVICE NAMES: GLASS LETTERS ALONG THE RING ───────────────────────
+    // The browser writes the words (so Arabic letters join correctly) onto a picture, which is bent
+    // along the bottom of the ring. A few faint copies behind it give the letters a soft depth.
+    const names = [];
+    const NAME = { weight: 400, size: 1.5, radius: 5.45, opacity: .86, depth: 1.1, layers: 14 };
+
+    function buildNames() {
+        const arabic = document.documentElement.lang === 'ar';
+        const font = `${NAME.weight} 180px Cairo`;
+        return document.fonts.load(font, arabic ? 'غراي' : 'Grey').then(() => {
+            services.forEach((el, i) => {
+                const words = el.querySelector(arabic ? '.lang-ar' : '.lang-en').textContent.trim();
+                const c = document.createElement('canvas'), g = c.getContext('2d');
+                const style = () => {
+                    g.font = font + ', sans-serif';
+                    g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = arabic ? 'rtl' : 'ltr';
+                    if ('letterSpacing' in g) g.letterSpacing = arabic ? '0px' : '5px';
+                };
+                style();
+                c.width = Math.ceil(g.measureText(words).width) + 80; c.height = 290;
+                style();
+                g.fillStyle = '#fff';
+                g.fillText(words, c.width / 2, c.height / 2);
+                const tex = new THREE.CanvasTexture(c);
+                tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+
+                const unit = Math.min(13.2 / c.width, NAME.size / 240);      // long names shrink to fit the arc
+                const geo = new THREE.PlaneGeometry(c.width * unit, c.height * unit, 72, 3);
+                const p = geo.attributes.position;
+                for (let k = 0; k < p.count; k++) {
+                    const a = p.getX(k) / NAME.radius, rr = NAME.radius - p.getY(k);
+                    p.setXY(k, Math.sin(a) * rr, -Math.cos(a) * rr);
+                }
+                const grp = new THREE.Group();
+                for (let k = 0; k < NAME.layers; k++) {
+                    const front = k / (NAME.layers - 1);                     // 0 = deepest, 1 = the letters
+                    const face = k === NAME.layers - 1;
+                    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+                        uniforms: { map: { value: tex }, alpha: { value: 0 }, spread: { value: 0 },
+                            tint: { value: new THREE.Color(face ? 0xf6f8ff : 0x7fa6ff) } },
+                        vertexShader: `varying vec2 u;
+                            void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+                        // appears softly from the middle of the word outwards
+                        fragmentShader: `uniform sampler2D map; uniform float alpha, spread; uniform vec3 tint; varying vec2 u;
+                            void main(){
+                                float soft=smoothstep(abs(u.x-.5)*2.-.0, abs(u.x-.5)*2.+.9, spread*1.9);
+                                gl_FragColor=vec4(tint, texture2D(map,u).a*alpha*soft); }`,
+                        transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+                        blending: face ? THREE.NormalBlending : THREE.AdditiveBlending
+                    }));
+                    m.userData.base = face ? NAME.opacity : .085 * front * front;
+                    m.userData.face = face;
+                    m.position.z = -(1 - front) * NAME.depth;
+                    m.renderOrder = 100 + k;
+                    grp.add(m);
+                }
+                grp.visible = false;
+                windowScene.add(grp);
+                names[i] = grp;
+            });
+        }).catch(err => console.warn('Service names unavailable:', err));
+    }
+
+    // Each name fades in with its ring, then drifts ahead of the camera into the depth of the tunnel,
+    // growing fainter until the tunnel has absorbed it. Returns how visible each name is.
+    function moveNames(t, z) {
+        return names.map((g, i) => {
+            const k = t - (FIRST + i * STEP);              // seconds since its picture was in place
+            const come = ramp(k, -.42, .22);
+            const go = Math.max(0, (k - HOLD * .55) / .95);       // 0 → 1 as it leaves
+            const alpha = come * (1 - ramp(go, .12, .95));
+            g.visible = alpha > .003;
+            if (!g.visible) return 0;
+            // Distance from the camera: with the ring at first, then steadily deeper.
+            const withRing = d => cameraZ(d) - ringZ(i) - .5;
+            const leaveAt = FIRST + i * STEP + HOLD * .55;
+            const away = go > 0 ? withRing(leaveAt) * Math.exp(1.5 * go * go) : withRing(t);
+            g.position.set(0, 0, z - away);
+            g.scale.set(1, 1, 1 + 5 * go * go);                   // the depth stretches as it melts
+            g.rotation.z = .16 * (1 - come) - .3 * go * go;
+            g.children.forEach(m => {
+                const u = m.material.uniforms;
+                u.spread.value = come;
+                // the sharp letters go first, the soft light behind them lingers
+                u.alpha.value = m.userData.base * (m.userData.face ? alpha * (1 - .5 * Math.min(1, go * 1.4)) : alpha * (1 + go));
+            });
+            return alpha;
+        });
+    }
+
     // ── 5. THE ROUND PICTURES ────────────────────────────────────────────────
     const ramp = (x, a, b) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 
     function moveWindows(t, z) {
+        const named = moveNames(t, z);
         let before = 1;                                // how far the picture in front has opened
         services.forEach((el, i) => {
             const at = FIRST + i * STEP;
@@ -296,10 +386,10 @@
             if (w) {
                 w.visible = away > .2 && before > .01;
                 w.material.uniforms.open.value = open;
+                w.material.uniforms.dim.value = named[i] || 0;
                 w.material.uniforms.show.value = ramp(before, 0, .35);   // hidden until the one in front opens
                 w.material.uniforms.zoom.value = 1 + .12 * ramp(t, at - .2, at + HOLD + .2);
             }
-            el.classList.toggle('on', !!w && t > at - .12 && t < at + HOLD + .04);
             before = open;
         });
     }
@@ -355,6 +445,7 @@
             if (!t0 && (waiting <= 0 || now - booted > 2000)) {
                 camera.position.set(0, 0, cameraZ(0));
                 windows.forEach(w => { w.visible = true; });
+                names.forEach(g => { g.visible = true; });
                 composer.render();
                 drawWindows();
                 const gl = renderer.getContext();
