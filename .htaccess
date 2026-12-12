@@ -1,5 +1,13 @@
 Options -Indexes
 
+# Pages: browsers keep a copy but check for a newer one on every visit, so updates show at once.
+# CSS, JS and images keep their longer cache; their ?v= number changes when they do.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php82” package as the default “PHP” programming language.
 <IfModule mime_module>
