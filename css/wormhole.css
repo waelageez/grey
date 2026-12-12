@@ -18,10 +18,16 @@
     text-shadow: 0 0 46px rgba(120,170,255,.45);
 }
 .cin-text.sa.active {
-    animation: sa-in .65s cubic-bezier(.25,.6,.3,1) forwards, sa-out .65s cubic-bezier(.5,0,.75,.5) .85s forwards;
+    animation: sa-in .65s cubic-bezier(.25,.6,.3,1) forwards, sa-out .8s cubic-bezier(.45,0,.6,1) .62s forwards;
 }
 @keyframes sa-in { to { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); } }
-@keyframes sa-out { to { opacity:0; transform:translate(-50%,-50%) scale(.62); filter:blur(7px); } }
+/* both words travel to the same point, the centre of the tunnel, and fade only when deep inside */
+@keyframes sa-out {
+    0%   { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); }
+    70%  { opacity:.75; }
+    100% { opacity:0; transform:translate(-50%, calc(-50% - var(--drop, 0vh))) scale(.04); filter:blur(1px); }
+}
+#t-a2 { --drop: 14vh; margin-top: 14vh; }
 
 /* C — ghost watermark */
 .cin-text.sc {
@@ -315,7 +321,7 @@
         font-size: clamp(32px, 11vw, 60px) !important;
     }
     /* "Perspective" / "جديدة" — sit just below "A New" / "رؤية" */
-    #t-a2 { margin-top: 5vh !important; }
+    #t-a2 { --drop: 5vh; margin-top: 5vh; }
 
     .cin-text.sc { font-size: clamp(40px, 20vw, 100px) !important; }
 }

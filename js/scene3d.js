@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════
 //  Grey Agency — Cinematic Wormhole Hero
 //
-//  One flight, about 10 seconds on every device:
+//  One flight, about 12 seconds on every device:
 //    wormhole → tunnel → slogan → logo
 //  In the tunnel each service fills one ring, like a round window. The camera moves into the
 //  picture, it opens from the centre, and the next ring is already behind it.
@@ -16,12 +16,12 @@
 
     // ── 1. TIMELINE (seconds) ────────────────────────────────────────────────
     const services = [...document.querySelectorAll('#service-names [data-service]')];
-    const FIRST = 1.3;       // the first picture is in place
-    const HOLD  = .74;       // moving slowly into a picture
-    const PASS  = .6;        // through it and up to the next one
+    const FIRST = 1.2;       // the first picture is in place
+    const HOLD  = .8;        // moving slowly into a picture
+    const PASS  = .78;       // through it and up to the next one
     const STEP  = HOLD + PASS;
     const OUT   = FIRST + services.length * STEP - PASS + .4;   // clear of the last picture
-    const SLOGAN_AT = OUT - .15;
+    const SLOGAN_AT = OUT - .1;
     const LOGO_AT   = SLOGAN_AT + 1.25;
 
     const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
@@ -345,30 +345,38 @@
         }).catch(err => console.warn('Service names unavailable:', err));
     }
 
-    // Each name fades in with its ring, then drifts ahead of the camera into the depth of the tunnel,
-    // growing fainter until the tunnel has absorbed it. Returns how visible each name is.
+    // Each name fades in with its ring. When the picture opens, the name flies ahead of the camera
+    // down the open tunnel, past the light rings, with a soft trail behind it, and fades only once
+    // it is deep inside. Returns how much each picture should darken for its name.
+    const LEAVE = .6, TRAVEL = 1, TWIST = -.5, LAG = .02;
+
+    // Size on screen while travelling: 1 = on the ring, 0 = the vanishing point.
+    function travelled(k) {
+        const u = Math.min(1, Math.max(0, (k - LEAVE) / TRAVEL));
+        return 1 - .95 * u * u * (3 - 2 * u);
+    }
+
     function moveNames(t, z) {
         return names.map((g, i) => {
-            const k = t - (FIRST + i * STEP);              // seconds since its picture was in place
-            const come = ramp(k, -.42, .22);
-            const go = Math.max(0, (k - HOLD * .55) / .95);       // 0 → 1 as it leaves
-            const alpha = come * (1 - ramp(go, .12, .95));
-            g.visible = alpha > .003;
+            const at = FIRST + i * STEP, k = t - at;       // seconds since its picture was in place
+            g.visible = k > -.3 && k < LEAVE + TRAVEL + .3;
             if (!g.visible) return 0;
-            // Distance from the camera: with the ring at first, then steadily deeper.
-            const withRing = d => cameraZ(d) - ringZ(i) - .5;
-            const leaveAt = FIRST + i * STEP + HOLD * .55;
-            const away = go > 0 ? withRing(leaveAt) * Math.exp(1.5 * go * go) : withRing(t);
-            g.position.set(0, 0, z - away);
-            g.scale.set(1, 1, 1 + 5 * go * go);                   // the depth stretches as it melts
-            g.rotation.z = .16 * (1 - come) - .3 * go * go;
-            g.children.forEach(m => {
+            const come = ramp(k, -.3, .2);
+            g.position.set(0, 0, z);
+            const n = g.children.length - 1;
+            g.children.forEach((m, j) => {
+                const lag = (n - j) * LAG;                 // the copies follow a moment later: the trail
+                const size = travelled(k - lag);
+                const onRing = cameraZ(Math.min(t, at + LEAVE + lag)) - ringZ(i) - .5;
+                m.position.z = -onRing / size - (m.userData.face ? 0 : (1 - j / n) * NAME.depth * size);
+                m.rotation.z = .14 * (1 - come) + TWIST * (1 - size);
+                const inside = ramp(size, .05, .24);       // fades only at the far end
+                const moving = 1 - travelled(k);
                 const u = m.material.uniforms;
                 u.spread.value = come;
-                // the sharp letters go first, the soft light behind them lingers
-                u.alpha.value = m.userData.base * (m.userData.face ? alpha * (1 - .5 * Math.min(1, go * 1.4)) : alpha * (1 + go));
+                u.alpha.value = come * inside * m.userData.base * (m.userData.face ? 1 + .16 * moving : 1 + 4 * moving);
             });
-            return alpha;
+            return come * ramp(travelled(k), .7, 1);
         });
     }
 
@@ -381,7 +389,7 @@
         services.forEach((el, i) => {
             const at = FIRST + i * STEP;
             const away = z - ringZ(i);                 // distance left to this ring
-            const open = ramp(away, NEAR * 1.1, NEAR * .12);
+            const open = ramp(away, NEAR * 1.16, NEAR * .3);
             const w = windows[i];
             if (w) {
                 w.visible = away > .2 && before > .01;
