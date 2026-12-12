@@ -573,7 +573,8 @@ const translations = {
     hero_tagline_top: "We Don't Create",
     hero_tagline_bot: `We Tell <span class="accent">Stories</span>`,
     hero_download: "Download Portfolio",
-    hero_journey: "Start Your Journey",
+    hero_whatsapp: "Chat on WhatsApp",
+    wa_message: "Hello Grey, I'd like to talk about a project.",
     rp_showreel: "SHOWREEL &nbsp;·&nbsp; 2025",
     rp_sub: "Transforming visions into extraordinary stories",
     rp_playing: "PLAYING NOW",
@@ -608,6 +609,7 @@ const translations = {
     contact_h2: "Your Brand?",
     contact_body: "Let's collaborate to create something extraordinary. Get in touch and let's discuss how we can help transform your brand into a legend.",
     cta_download: "Download Portfolio",
+    cta_whatsapp: "Chat on WhatsApp",
     cta_touch: "Get In Touch",
     cta_portfolio: "View Portfolio",
     footer_brand: "Grey Agency",
@@ -692,7 +694,8 @@ const translations = {
     hero_tagline_top: "لا نصنع فحسب",
     hero_tagline_bot: `نحن نروي <span class="accent">القصص</span>`,
     hero_download: "تحميل ملف الأعمال",
-    hero_journey: "ابدأ رحلتك",
+    hero_whatsapp: "تواصل عبر واتساب",
+    wa_message: "مرحباً غراي، أودّ التحدث معكم عن مشروع.",
     rp_showreel: "أحدث أعمالنا &nbsp;·&nbsp; 2025",
     rp_sub: "نحوّل الأفكار إلى قصص استثنائية",
     rp_playing: "يُعرض الآن",
@@ -727,7 +730,8 @@ const translations = {
     contact_h2: "بعلامتك التجارية؟",
     contact_body: "دعنا نتعاون لنصنع شيئاً استثنائياً. تواصل معنا لنناقش كيف يمكننا مساعدتك في تحويل علامتك التجارية إلى أسطورة.",
     cta_download: "تحميل ملف الأعمال",
-    cta_touch: "تواصل معنا",
+    cta_whatsapp: "تواصل عبر واتساب",
+    cta_touch: "أرسل رسالة",
     cta_portfolio: "استعرض الأعمال",
     footer_brand: "وكالة غراي",
     footer_tagline: "نحوّل العلامات التجارية من خلال الإبداع الاستراتيجي وحلول التسويق المبتكرة.",
@@ -775,6 +779,11 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // WhatsApp links: open the chat with a first message in the visitor's language
+  document.querySelectorAll("[data-wa]").forEach((el) => {
+    el.href = `https://wa.me/${el.dataset.wa}?text=${encodeURIComponent(t.wa_message)}`;
   });
 
   // Replace placeholder attributes

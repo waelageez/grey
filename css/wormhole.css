@@ -273,11 +273,12 @@
 
 /* CTA Row Reveal */
 .reveal-cta-row {
-    margin-top: 0.75rem;
+    margin-top: 1.75rem;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 14px;
     z-index: 5;
     opacity: 0;
     transform: translateY(12px);
@@ -304,7 +305,8 @@
     #logo-assembly-container { width: min(74vw, 420px); }
     .bg-word { font-size: clamp(50px, 25vw, 130px) !important; }
     .reveal-line { margin: 10px 0 8px; }
-    .reveal-cta-row { margin-top: 0.5rem; gap: 0.75rem; flex-wrap: wrap; padding: 0 1rem; }
+    .reveal-cta-row { margin-top: 1.5rem; gap: 12px; padding: 0 1rem; }
+    .reveal-cta-row .cta-btn { width: min(280px, 78vw); }
     .phrase-top { font-size: clamp(8px, 2.5vw, 13px) !important; letter-spacing:.2em !important; }
     .phrase-bot { font-size: clamp(10px, 3vw, 15px) !important; letter-spacing:.2em !important; }
     /* Main headline pair — big enough to read, tight enough to read as a unit */

@@ -90,8 +90,10 @@
         const n = small ? count / 2 : count;
         const pos = new Float32Array(n * 3);
         for (let i = 0; i < n * 3; i += 3) {
-            pos[i]     = (Math.random() - .5) * spread;
-            pos[i + 1] = (Math.random() - .5) * spread;
+            do {                                       // keep clear of the flight path: no giant dots
+                pos[i]     = (Math.random() - .5) * spread;
+                pos[i + 1] = (Math.random() - .5) * spread;
+            } while (Math.hypot(pos[i], pos[i + 1]) < 130);
             pos[i + 2] = -Math.random() * LOOP;
         }
         const geo = new THREE.BufferGeometry();
@@ -103,9 +105,9 @@
             scene.add(p);
         }
     }
-    stars(3000, 3000, 3.2, 0xaabbff);
-    stars(400,  2000, 7.0, 0xffffff);
-    stars(200,  2500, 4.5, 0xffaa66);
+    stars(3000, 3000, 3.0, 0xaabbff);
+    stars(400,  2000, 4.6, 0xffffff);
+    stars(200,  2500, 3.8, 0xffaa66);
 
     // ── 4. THE FLIGHT (removed once the logo is up) ──────────────────────────
     const flight = new THREE.Group();
