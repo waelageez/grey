@@ -14,7 +14,7 @@
     const root  = document.documentElement;
     const hero  = document.getElementById('home');
     const stage = document.getElementById('logo-reveal');
-    const logo  = document.getElementById('logo-assembly-container');
+    const logo  = document.getElementById('hero-logo');
     const skipBtn = document.getElementById('intro-skip');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,7 +38,7 @@
         intro.started = true;
     }
 
-    // how: 'flight' = the pieces fly together; 'quick' = the finished logo fades in
+    // how: 'flight' = the logo opens out of the line of light; 'quick' = it simply fades in
     function reveal(how) {
         if (intro.done) return;
         intro.done = true;
@@ -51,19 +51,18 @@
         const quick = how !== 'flight';
         if (quick) {
             hero.classList.add('intro-cut');   // clears any slogan still on screen
-            logo.classList.add('instant');
         }
+        logo.classList.add(quick ? 'instant' : 'lit');
         stage.style.visibility = 'visible';
         logo.classList.add('show');
 
         const show = (id, ms) => setTimeout(() => document.getElementById(id).classList.add('show'), ms);
-        const at = quick ? [150, 150, 200, 280, 360] : [300, 750, 850, 950, 1100];
+        const at = quick ? [150, 150, 200, 280, 360] : [200, 550, 600, 700, 850];
         show('bgWord',  at[0]);
         show('revLine', at[1]);
         show('ph1',     at[2]);
         show('ph2',     at[3]);
         show('revCta',  at[4]);
-        setTimeout(() => logo.classList.add('idle'), quick ? 900 : 2000);
     }
 
     function skip() { reveal('quick'); }

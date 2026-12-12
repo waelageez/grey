@@ -2,7 +2,8 @@
 //  Grey Agency — Cinematic Tunnel Hero
 //
 //  One flight, about 13 seconds on every device:
-//    a ring of light draws itself → the tunnel switches on → the services → slogan → logo
+//    a ring of light draws itself → the tunnel switches on → the services → the last ring holds
+//    the slogan → it tilts into a line of light → the logo opens out of that line
 //  In the tunnel each service fills one ring, like a round window. The camera moves into the
 //  picture, it opens from the centre, and the next ring is already behind it.
 //  Everything is driven by the clock, never by the frame rate.
@@ -24,9 +25,11 @@
     const HOLD  = .95;       // moving slowly into a picture
     const PASS  = .7;        // through it and up to the next one
     const STEP  = HOLD + PASS;
-    const OUT   = FIRST + services.length * STEP - PASS + .4;   // clear of the last picture
-    const SLOGAN_AT = OUT - .1;
-    const LOGO_AT   = SLOGAN_AT + 1.45;
+    const LAST_OPEN = FIRST + services.length * STEP - PASS;    // the last picture opens
+    const RING_IN   = LAST_OPEN + .95;                 // the last ring has come forward and stopped
+    const SLOGAN_AT = RING_IN - .25;
+    const TILT_AT   = SLOGAN_AT + 1.4;                 // the ring starts tilting
+    const LOGO_AT   = TILT_AT + .5;                    // it is a line of light: the logo opens
 
     const R = 7, SEG = 8;                              // tunnel: ring radius, distance between rings
     const FOV = 65;
@@ -54,9 +57,10 @@
         const t = FIRST + i * STEP;
         PATH.push([t, ringZ(i) + FAR, CREEP], [t + HOLD, ringZ(i) + NEAR, CREEP]);
     });
-    PATH.push([OUT, LAST_RING - 30, -170], [LOGO_AT, LAST_RING - 30 - 210 * (LOGO_AT - OUT), -190]);
-    const COAST = 1.2;                                 // braking to the cruise behind the logo
-    const CRUISE = 45;
+    // Out of the tunnel, then easing down to a slow cruise among the stars.
+    const CRUISE = 45, COAST = 1.2;
+    PATH.push([LAST_OPEN + .4, LAST_RING - 30, -150], [RING_IN + .2, LAST_RING - 105, -60],
+        [LOGO_AT, LAST_RING - 105 - 52 * (LOGO_AT - RING_IN - .2), -CRUISE]);
     const [END_T, END_Z, END_V] = PATH[PATH.length - 1];
 
     function cameraZ(t) {
@@ -267,7 +271,48 @@
         const dust = new THREE.Points(dustGeo, dotMat({ size: .35, color: 0x88a4ff, opacity: 0 }));
         flight.add(dust);
 
+        buildLastRing();
         scene.add(flight);
+    }
+
+    // ── 4b. THE LAST RING: frames the slogan, then becomes the line the logo opens from ──
+    const END_SHARE = upright ? .82 : .62;             // its width, as a share of the shorter side
+    const END_DIST = distanceFor(END_SHARE);
+    let lastRing = null, aim = null;
+
+    function buildLastRing() {
+        lastRing = new THREE.Group();
+        [[.07, 0xdfe8ff, 1], [.4, 0x22ccff, .3]].forEach(([thick, color, strength]) => {
+            const m = new THREE.Mesh(new THREE.TorusGeometry(R, thick, 8, 160), glowMat(color, strength));
+            m.material.fog = false;
+            m.userData.strength = strength;
+            lastRing.add(m);
+        });
+        lastRing.visible = false;
+        flight.add(lastRing);
+        document.getElementById('slogan').style.setProperty('--ring', END_SHARE * Math.min(W(), H()) + 'px');
+    }
+
+    function moveLastRing(t, z) {
+        lastRing.visible = t > LAST_OPEN - .15 && t < LOGO_AT + .6;
+        if (!lastRing.visible) return;
+        const come = ramp(t, LAST_OPEN - .15, RING_IN);
+        const tilt = ramp(t, TILT_AT, LOGO_AT);
+        const gone = Math.min(1, Math.max(0, (t - LOGO_AT) / .55));
+        if (tilt > 0 && !aim) {                        // where the logo is, and how wide, in the ring's own units
+            const logo = document.getElementById('hero-logo').getBoundingClientRect(), box = canvas.getBoundingClientRect();
+            const unit = 2 * END_DIST * Math.tan(FOV * Math.PI / 360) / H();
+            aim = { y: (box.top + H() / 2 - logo.top - logo.height / 2) * unit, width: logo.width * .56 * unit / R };
+        }
+        const y = aim ? aim.y * tilt : 0, wide = aim ? 1 + (aim.width - 1) * tilt : 1;
+        const far = NEAR + 7 * SEG;                    // it starts as the end of the tunnel
+        const d = far * Math.pow(END_DIST / far, come);
+        lastRing.position.set(0, y, z - d);
+        // a quarter turn, corrected for its height, so it is seen exactly edge-on: a straight line
+        lastRing.rotation.x = tilt * (Math.PI / 2 + Math.atan2(y, d));
+        lastRing.scale.set(wide * (1 + .35 * gone), wide, 1 - .88 * tilt);   // and thin: a beam, not a tube
+        const glow = ramp(t, LAST_OPEN - .15, LAST_OPEN + .25) * (1 - gone) * (1 - gone) * (1 + .5 * tilt * tilt);
+        lastRing.children.forEach(m => { m.material.opacity = m.userData.strength * glow; });
     }
 
     function dropFlight() {
@@ -403,7 +448,7 @@
 
     // ── 6. SLOGAN ────────────────────────────────────────────────────────────
     function fireSlogan() {
-        ['t-bg1', 't-a1', 't-a2'].forEach(id => document.getElementById(id).classList.add('active'));
+        document.getElementById('slogan').classList.add('active');
     }
 
     // ── 7. RENDER LOOP ───────────────────────────────────────────────────────
@@ -464,6 +509,7 @@
             camera.position.set(0, 0, cameraZ(t));
             lights(t, drawn);
             moveWindows(t, camera.position.z);
+            moveLastRing(t, camera.position.z);
 
             if (!sloganFired && t >= SLOGAN_AT && t < LOGO_AT) { sloganFired = true; fireSlogan(); }
             if (t >= LOGO_AT) intro.reveal('flight');
