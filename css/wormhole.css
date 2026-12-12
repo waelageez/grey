@@ -10,24 +10,23 @@
     color: #fff; text-transform: uppercase; opacity: 0;
     will-change: transform, opacity, filter; white-space: nowrap;
 }
-/* A — the slogan: fades in, then recedes into the tunnel */
+/* A — the slogan: one continuous flight from the viewer's side into the tunnel.
+   Both words head for the same point, the centre (--drop = how far a word sits below it). */
 .cin-text.sa {
-    font-size: clamp(44px,7.4vw,104px); font-weight: 400; letter-spacing: .12em;
-    color: rgba(246,248,255,.9);
-    top: 50%; left: 50%; transform: translate(-50%,-50%) scale(1.06); filter: blur(10px);
+    font-size: clamp(44px,7.4vw,104px); font-weight: 600; letter-spacing: .12em;
+    color: rgba(246,248,255,.92);
+    top: 50%; left: 50%; transform: translate(-50%,-50%) scale(2.6);
     text-shadow: 0 0 46px rgba(120,170,255,.45);
 }
-.cin-text.sa.active {
-    animation: sa-in .65s cubic-bezier(.25,.6,.3,1) forwards, sa-out .8s cubic-bezier(.45,0,.6,1) .62s forwards;
-}
-@keyframes sa-in { to { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); } }
-/* both words travel to the same point, the centre of the tunnel, and fade only when deep inside */
-@keyframes sa-out {
-    0%   { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); }
-    70%  { opacity:.75; }
-    100% { opacity:0; transform:translate(-50%, calc(-50% - var(--drop, 0vh))) scale(.04); filter:blur(1px); }
-}
 #t-a2 { --drop: 14vh; margin-top: 14vh; }
+.cin-text.sa.active { animation: slogan-flight 1.55s linear forwards; }
+@keyframes slogan-flight {
+    0%   { opacity:0;   transform:translate(-50%, calc(-50% - var(--drop, 0vh) * -1.6)) scale(2.6); animation-timing-function:cubic-bezier(.2,.7,.5,1); }
+    30%  { opacity:1;   transform:translate(-50%, calc(-50% - var(--drop, 0vh) * -0.12)) scale(1.12); animation-timing-function:linear; }
+    56%  { opacity:1;   transform:translate(-50%, calc(-50% - var(--drop, 0vh) * 0.08)) scale(0.92); animation-timing-function:cubic-bezier(.45,.1,.7,.9); }
+    88%  { opacity:.85; transform:translate(-50%, calc(-50% - var(--drop, 0vh) * 0.84)) scale(0.16); animation-timing-function:ease-out; }
+    100% { opacity:0;   transform:translate(-50%, calc(-50% - var(--drop, 0vh) * 0.97)) scale(0.03); }
+}
 
 /* C — ghost watermark */
 .cin-text.sc {
