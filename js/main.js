@@ -63,8 +63,8 @@ const sectionObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll("section").forEach((section) => {
-  // rp-section manages its own animations — skip it here
-  if (section.classList.contains("rp-section")) return;
+  // these manage their own animations — skip them here
+  if (section.classList.contains("rp-section") || section.classList.contains("zone")) return;
   sectionObserver.observe(section);
 });
 
@@ -580,21 +580,20 @@ const translations = {
     rp_playing: "PLAYING NOW",
     rp_watch: "Watch Now",
     rp_scroll: "scroll",
-    tab_profile: "Company Profile",
-    tab_about: "About Us",
-    tab_grey: "Grey Agency",
-    intro_heading: "Introduction",
-    intro_p1a: `At <strong>Grey</strong>, We don't see the world in black and white.<br>We work in the space in between — the grey zone.`,
-    intro_p1b: `Because nothing in life is absolute. Everything is full of details, shades, and different perspectives.<br>As said in the Holy Quran: <em>"And [by] the soul and He who proportioned it, and inspired it with its wickedness and its righteousness."</em> Every human carries both sides within, and every story can be seen from more than one angle. That's where our idea was born.`,
-    intro_li0: "We don't just deliver services",
-    intro_li1: "We build images",
-    intro_li2: "We create emotions",
-    intro_li3: "We craft identities that last",
-    intro_p2a: `<strong>Grey</strong> is not neutral to us… It is a world full of shadows, where every shadow carries meaning, every shade holds a message, and every small difference can make a big impact.`,
-    intro_p2b: `We understand them. We analyze them. We see them from every angle, to extract their true value from a new perspective.<br><em>New Perspective — Not just a slogan.</em>`,
-    intro_p2c: `<strong>Grey</strong> is not just a marketing agency.<br>It's a way of thinking.`,
-    intro_p3a: `It's how we work — We dive deep into details, understand motives before the brand and explore the market, the audience and the opportunities others overlook.`,
-    intro_p3b: `Our team consists of more than <span class="gs-counter" data-target="25">25</span> specialists across marketing, branding, and media production — carefully selected, professionally trained, each one bringing vision before skill.`,
+    zone_black: "Some people see black.",
+    zone_white: "Some people see white.",
+    zone_line: "We work in the grey between them.",
+    zone_story: "Nothing in life is absolute. Every person carries more than one side, and every story changes with the angle you see it from. Grey was born from that idea.",
+    zone_ref: "Quran, Ash-Shams 91:7–8",
+    zone_alt1: "Two of our crew planning a shot beside the camera",
+    zone_alt2: "Our cameraman holding a stabilised camera",
+    zone_alt3: "Our cameraman leaning in to frame a close shot",
+    zone_how1_t: "We look before we shoot.",
+    zone_how1_p: "We learn why your business exists before we touch the brand. Then we study the market, the audience and the openings others walk past.",
+    zone_how2_t: "Vision first, then skill.",
+    zone_how2_p: "More than 25 specialists in marketing, branding and media production, chosen with care and professionally trained.",
+    zone_close: "A new perspective is how we think.",
+    zone_cta: "Tell us your story",
     svc_badge: "services",
     svc_digital: "• Digital Marketing",
     svc_branding: "• Branding",
@@ -701,21 +700,20 @@ const translations = {
     rp_playing: "يُعرض الآن",
     rp_watch: "شاهد الآن",
     rp_scroll: "اسحب",
-    tab_profile: "ملف الشركة",
-    tab_about: "من نحن",
-    tab_grey: "وكالة غراي",
-    intro_heading: "مقدمة",
-    intro_p1a: `في <strong>غراي</strong>، لا نرى العالم بالأبيض والأسود.<br>نعمل في المساحة البينية — منطقة الرمادي.`,
-    intro_p1b: `لأن لا شيء في الحياة مطلق. كل شيء مليء بالتفاصيل والظلال ووجهات النظر المختلفة.<br>كما قال الله تعالى: <em>«وَنَفْسٍ وَمَا سَوَّاهَا، فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا»</em> كل إنسان يحمل الجانبين في داخله، وكل قصة يمكن رؤيتها من أكثر من زاوية. من هنا وُلدت فكرتنا.`,
-    intro_li0: "لا نقدم خدمات فحسب",
-    intro_li1: "نبني صورة",
-    intro_li2: "نصنع مشاعر",
-    intro_li3: "نصوغ هويات تدوم",
-    intro_p2a: `<strong>غراي</strong> ليست محايدة بالنسبة لنا… إنها عالم مليء بالظلال، حيث لكل ظل معنى، ولكل درجة رسالة، وكل فارق صغير يمكن أن يصنع أثراً كبيراً.`,
-    intro_p2b: `نفهمها. نحللها. نراها من كل زاوية، لنستخرج قيمتها الحقيقية من منظور جديد.<br><em>منظور جديد — ليست مجرد شعار.</em>`,
-    intro_p2c: `<strong>غراي</strong> ليست مجرد وكالة تسويق.<br>إنها طريقة تفكير.`,
-    intro_p3a: `هكذا نعمل — نغوص عميقاً في التفاصيل، نفهم الدوافع قبل العلامة التجارية، ونستكشف السوق والجمهور والفرص التي يغفل عنها الآخرون.`,
-    intro_p3b: `يضم فريقنا أكثر من <span class="gs-counter" data-target="25">25</span> متخصص في التسويق والهوية التجارية والإنتاج الإعلامي — تم اختيارهم بعناية وتدريبهم باحترافية، يجلب كل منهم رؤية قبل المهارة.`,
+    zone_black: "هناك من يرى الأمور سوداء.",
+    zone_white: "وهناك من يراها بيضاء.",
+    zone_line: "ونحن نعمل في المنطقة الرمادية بينهما.",
+    zone_story: "لا شيء في الحياة مطلق. كل إنسان يحمل أكثر من جانب، وكل قصة تتغيّر بتغيّر الزاوية التي تراها منها. من هذه الفكرة وُلدت غراي.",
+    zone_ref: "سورة الشمس، الآيتان ٧–٨",
+    zone_alt1: "اثنان من طاقمنا يخططان للقطة بجانب الكاميرا",
+    zone_alt2: "مصوّرنا يحمل كاميرا على مثبّت",
+    zone_alt3: "مصوّرنا ينحني لضبط لقطة قريبة",
+    zone_how1_t: "ننظر قبل أن نصوّر.",
+    zone_how1_p: "نفهم دوافعك قبل أن نلمس علامتك التجارية، ثم ندرس السوق والجمهور والفرص التي يغفل عنها الآخرون.",
+    zone_how2_t: "الرؤية أولاً، ثم المهارة.",
+    zone_how2_p: "أكثر من 25 متخصصاً في التسويق والهوية التجارية والإنتاج الإعلامي، اخترناهم بعناية ودرّبناهم باحتراف.",
+    zone_close: "الرؤية الجديدة هي طريقة تفكيرنا.",
+    zone_cta: "احكِ لنا قصتك",
     svc_badge: "خدمات",
     svc_digital: "التسويق الرقمي",
     svc_branding: "الهوية التجارية",
@@ -784,6 +782,12 @@ function applyLanguage(lang) {
   // WhatsApp links: open the chat with a first message in the visitor's language
   document.querySelectorAll("[data-wa]").forEach((el) => {
     el.href = `https://wa.me/${el.dataset.wa}?text=${encodeURIComponent(t.wa_message)}`;
+  });
+
+  // Replace image descriptions
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (t[key] !== undefined) el.setAttribute("alt", t[key]);
   });
 
   // Replace placeholder attributes

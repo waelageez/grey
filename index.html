@@ -17,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -53,8 +54,9 @@
         }
     </script>
 
-    <link rel="stylesheet" href="css/styles.css?v=7">
+    <link rel="stylesheet" href="css/styles.css?v=8">
     <link rel="stylesheet" href="css/wormhole.css?v=12">
+    <link rel="stylesheet" href="css/zone.css?v=1">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -274,53 +276,51 @@
         </div>
     </section>
 
-    <!-- ═══════════════════════ INTRODUCTION ═══════════════════════ -->
-    <section id="about" class="gs-section" style="background:#0a0a0a;">
-
-        <!-- Top label bar -->
-        <div class="intro-tabs">
-            <span class="intro-tab gs-tab" style="--ti:0" data-i18n="tab_profile">Company Profile</span>
-            <span class="intro-tab intro-tab-active gs-tab" style="--ti:1" data-i18n="tab_about">About Us</span>
-            <span class="intro-tab gs-tab" style="--ti:2" data-i18n="tab_grey">Grey Agency</span>
+    <!-- ═══════════════════════ ABOUT: between black and white ═══════════════════════
+         The screen is split black and white; scrolling opens grey between them (js/zone.js, css/zone.css).
+         Without scripts, or with reduced motion, everything is simply shown. -->
+    <section id="about" class="zone">
+        <div class="zone-track">
+            <div class="zone-pin">
+                <p class="zone-half zone-black"><span data-i18n="zone_black">Some people see black.</span></p>
+                <p class="zone-half zone-white"><span data-i18n="zone_white">Some people see white.</span></p>
+                <div class="zone-fog" aria-hidden="true"></div>
+                <h2 class="zone-line"><span data-i18n="zone_line">We work in the grey between them.</span></h2>
+            </div>
         </div>
 
-        <div class="intro-container">
+        <div class="zone-body">
+            <p class="zone-story" data-i18n="zone_story">Nothing in life is absolute. Every person carries more than one side, and every story changes with the angle you see it from. Grey was born from that idea.</p>
 
-            <!-- Masked heading reveal -->
-            <div class="intro-heading-mask">
-                <h2 class="intro-heading gs-heading" data-i18n="intro_heading">Introduction</h2>
+            <figure class="zone-verse">
+                <blockquote>
+                    <p lang="ar" dir="rtl">﴿وَنَفْسٍ وَمَا سَوَّاهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ۝٨﴾</p>
+                    <p class="zone-translation lang-en">And by the soul and He who proportioned it, and inspired it with discernment of its wickedness and its righteousness.</p>
+                </blockquote>
+                <figcaption data-i18n="zone_ref">Quran, Ash-Shams 91:7–8</figcaption>
+            </figure>
+
+            <div class="zone-crew">
+                <img src="assets/images/about/crew-1.webp" width="683" height="1027" loading="lazy" data-i18n-alt="zone_alt1" alt="Two of our crew planning a shot beside the camera">
+                <img src="assets/images/about/crew-2.webp" width="684" height="1027" loading="lazy" data-i18n-alt="zone_alt2" alt="Our cameraman holding a stabilised camera">
+                <img src="assets/images/about/crew-3.webp" width="1070" height="1027" loading="lazy" data-i18n-alt="zone_alt3" alt="Our cameraman leaning in to frame a close shot">
             </div>
 
-            <!-- Animated rule -->
-            <div class="intro-rule gs-rule"></div>
-
-            <!-- 3-column body -->
-            <div class="intro-grid">
-
-                <!-- Column 1 -->
-                <div class="intro-col gs-col" style="--ci:0">
-                    <p class="intro-para" data-i18n="intro_p1a">At <strong>Grey</strong>, We don't see the world in black and white.<br>We work in the space in between — the grey zone.</p>
-                    <p class="intro-para" data-i18n="intro_p1b">Because nothing in life is absolute. Everything is full of details, shades, and different perspectives.<br>As said in the Holy Quran: <em>"And [by] the soul and He who proportioned it, and inspired it with its wickedness and its righteousness."</em> Every human carries both sides within, and every story can be seen from more than one angle. That's where our idea was born.</p>
-                    <ul class="intro-list">
-                        <li class="gs-li" style="--li:0" data-i18n="intro_li0">We don't just deliver services</li>
-                        <li class="gs-li" style="--li:1" data-i18n="intro_li1">We build images</li>
-                        <li class="gs-li" style="--li:2" data-i18n="intro_li2">We create emotions</li>
-                        <li class="gs-li" style="--li:3" data-i18n="intro_li3">We craft identities that last</li>
-                    </ul>
+            <div class="zone-how">
+                <div>
+                    <h3 data-i18n="zone_how1_t">We look before we shoot.</h3>
+                    <p data-i18n="zone_how1_p">We learn why your business exists before we touch the brand. Then we study the market, the audience and the openings others walk past.</p>
                 </div>
-
-                <!-- Column 2 -->
-                <div class="intro-col gs-col" style="--ci:1">
-                    <p class="intro-para" data-i18n="intro_p2a"><strong>Grey</strong> is not neutral to us… It is a world full of shadows, where every shadow carries meaning, every shade holds a message, and every small difference can make a big impact.</p>
-                    <p class="intro-para" data-i18n="intro_p2b">We understand them. We analyze them. We see them from every angle, to extract their true value from a new perspective.<br><em>New Perspective — Not just a slogan.</em></p>
-                    <p class="intro-para intro-accent" data-i18n="intro_p2c"><strong>Grey</strong> is not just a marketing agency.<br>It's a way of thinking.</p>
+                <div>
+                    <h3 data-i18n="zone_how2_t">Vision first, then skill.</h3>
+                    <p data-i18n="zone_how2_p">More than 25 specialists in marketing, branding and media production, chosen with care and professionally trained.</p>
                 </div>
+            </div>
 
-                <!-- Column 3 -->
-                <div class="intro-col gs-col" style="--ci:2">
-                    <p class="intro-para" data-i18n="intro_p3a">It's how we work — We dive deep into details, understand motives before the brand and explore the market, the audience and the opportunities others overlook.</p>
-                    <p class="intro-para" data-i18n="intro_p3b">Our team consists of more than <span class="gs-counter" data-target="25">25</span> specialists across marketing, branding, and media production — carefully selected, professionally trained, each one bringing vision before skill.</p>
-                </div>
+            <div class="zone-close">
+                <p data-i18n="zone_close">A new perspective is how we think.</p>
+                <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"
+                    class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="zone_cta">Tell us your story</span></a>
             </div>
         </div>
     </section>
@@ -593,7 +593,9 @@
         </svg>
     </button>
 
-    <script src="js/main.js?v=8"></script>
+    <script src="js/main.js?v=9"></script>
+
+    <script src="js/zone.js?v=1"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
     <script src="js/intro.js?v=4"></script>
