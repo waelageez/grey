@@ -79,14 +79,15 @@
 
 /* Upright screens: also side by side, and the grey opens from the middle to both edges */
 @media (orientation: portrait) {
-    .zone-half { min-height: 300px; padding-inline: 14px; font-size: clamp(1.6rem, 7.6vw, 3.4rem); font-weight: 700; }
-    /* the words give the block its height, so no screen is ever larger than what is written on it */
-    .zone-live .zone-pin { min-height: 420px; }
+    .zone-half { min-height: 300px; padding-inline: 12px; font-size: clamp(1.6rem, 8.2vw, 3.6rem); font-weight: 700; }
+    /* tall: nearly the whole screen of a phone is split, then turns grey */
+    .zone-live .zone-pin { min-height: 88vh; min-height: 88svh; }
     .zone-live .zone-black { grid-area: 1 / 1; }
     .zone-live .zone-white { grid-area: 1 / 2; }
-    .zone-live .zone-say { grid-area: 1 / 1 / 2 / 3; position: relative; gap: 20px; padding-block: 52px 12px; }
+    .zone-live .zone-say { grid-area: 1 / 1 / 2 / 3; position: relative; gap: clamp(20px, 4svh, 36px); padding-block: 32px 24px; }
     .zone-live .zone-line { filter: none; }
-    .zone-line { font-size: clamp(2.4rem, min(11.4vw, 7.4vh), 5rem); }
+    .zone-line { font-size: clamp(2.4rem, min(12.6vw, 8vh), 6rem); }
+    .zone-story { font-size: clamp(1.35rem, min(6vw, 3.5vh), 2.4rem); }
 }
 
 /* ── On the grey ── */

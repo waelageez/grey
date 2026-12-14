@@ -1,6 +1,6 @@
 /* Two more films under the main one on the home page (js/pair.js): silent, and they never stop.
    Side by side on wide screens, one above the other on upright ones. */
-.pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding-block: 3px; background: #060606; }
+.pair { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding-block: 3px; background: #060606; }
 .pair-film { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; color: #fef7f5; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .pair .pair-film img, .pair-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; opacity: 1 !important; transition: transform 1.6s cubic-bezier(.16, 1, .3, 1) !important; }
 .pair .pair-film video { opacity: 0 !important; transition: opacity .6s, transform 1.6s cubic-bezier(.16, 1, .3, 1) !important; }

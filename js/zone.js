@@ -20,14 +20,20 @@
             if (s < 2.8) requestAnimationFrame(step);
         });
     }
+    const share = upright ? .72 : .6;                                // how much of it shows before the grey opens
     const arrive = new IntersectionObserver(([e]) => {
         /* reached from below, or passed quickly: it is simply open already */
-        if (e.boundingClientRect.top < 0 && e.intersectionRatio < .6) { arrive.disconnect(); for (const k in times) set('--' + k, 1); }
-        else if (e.intersectionRatio >= .6) { arrive.disconnect(); openGrey(); }
-    }, { threshold: [0, .2, .4, .6] });
+        if (e.boundingClientRect.top < 0 && e.intersectionRatio < share) { arrive.disconnect(); for (const k in times) set('--' + k, 1); }
+        else if (e.intersectionRatio >= share) { arrive.disconnect(); openGrey(); }
+    }, { threshold: [0, .2, .4, share] });
     arrive.observe(pin);
-    /* nothing lies over the verse */
-    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('zone-quiet', e.isIntersecting)).observe(verse);
+    /* nothing lies over these words, or over the verse */
+    const shown = new Set();
+    const quiet = new IntersectionObserver((list) => {
+        list.forEach((e) => shown[e.isIntersecting ? 'add' : 'delete'](e.target));
+        document.documentElement.classList.toggle('zone-quiet', shown.size > 0);
+    });
+    [pin, verse].forEach((el) => quiet.observe(el));
 
     /* ── The team photo, through the Grey name ──
        The name is cut out of the dark page and the team moves behind its letters. Once the photo is in view

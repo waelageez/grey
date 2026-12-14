@@ -223,28 +223,6 @@ window.addEventListener("load", () => {
   images.forEach((img) => imageObserver.observe(img));
 });
 
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      const scrolled = window.pageYOffset;
-      const parallaxElements = document.querySelectorAll("section");
-
-      parallaxElements.forEach((el, index) => {
-        // Skip the recent-projects video section — parallax breaks its layout
-        if (el.classList.contains("rp-section")) return;
-        const speed = 0.5;
-        const yPos = -(scrolled * speed) / (index + 1);
-        if (Math.abs(yPos) < 100) {
-          el.style.transform = `translate3d(0, ${yPos}px, 0)`;
-        }
-      });
-
-      ticking = false;
-    });
-    ticking = true;
-  }
-});
 
 // Scroll sections fade in/out animation
 const scrollSectionObserver = new IntersectionObserver(
