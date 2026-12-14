@@ -1,5 +1,5 @@
 /* ═══ ABOUT: BETWEEN BLACK AND WHITE ═══
-   --p  how far the grey has opened, 0 → 1   (set by js/zone.js while scrolling)
+   --p  how far the grey has opened, 0 → 1   (played once by js/zone.js)
    --q  how visible the main line is, 0 → 1; --r the story under it */
 .zone {
     --grey: #aaa6a4;
@@ -10,7 +10,6 @@
     --q: 0;
     --r: 0;
     position: relative;
-    overflow: visible;        /* the site clips every section; pinning needs this one open */
     animation: none;
     background: var(--grey);
     color: var(--ink);
@@ -57,9 +56,8 @@
 }
 [lang="ar"] .zone-line { letter-spacing: 0; line-height: 1.35; }
 
-/* ── Pinned, with the grey opening between the halves ── */
-.zone-live .zone-track { height: 200vh; }
-.zone-live .zone-pin { position: sticky; top: 0; height: 100vh; height: 100lvh; }
+/* ── The grey opens between the halves ──
+   Nothing is pinned and nothing extra has to be scrolled: it is one block in the page, and it opens by itself. */
 .zone-live .zone-half { min-height: 0; }
 .zone-live .zone-half span { opacity: calc(1 - var(--p) * 11); }
 .zone-live .zone-black span { transform: translateX(calc(var(--p) * -30vw)); }
@@ -75,7 +73,6 @@
     background: linear-gradient(to right, var(--opening));
 }
 [dir="rtl"] .zone-live .zone-fog { background: linear-gradient(to left, var(--opening)); }
-.zone-live .zone-say { position: absolute; inset: 0; padding-top: 72px; }     /* clear of the menu */
 .zone-live .zone-line { opacity: var(--q); filter: blur(calc((1 - var(--q)) * 14px)); }
 .zone-live .zone-story { opacity: var(--r); transform: translateY(calc((1 - var(--r)) * 22px)); }
 .zone-line span { display: block; max-width: 13em; }
@@ -83,36 +80,41 @@
 /* Upright screens: black above, white below, and the grey opens like a horizon */
 @media (orientation: portrait) {
     .zone-pin { grid-template-columns: 1fr; grid-auto-rows: auto; }
-    .zone-half { min-height: 40vh; font-size: clamp(1.75rem, 7.4vw, 3rem); }
-    .zone-live .zone-pin { grid-template-rows: 1fr 1fr; }
-    .zone-live .zone-black span, [dir="rtl"] .zone-live .zone-black span { transform: translateY(calc(var(--p) * -30vh)); }
-    .zone-live .zone-white span, [dir="rtl"] .zone-live .zone-white span { transform: translateY(calc(var(--p) * 30vh)); }
+    .zone-half { min-height: 220px; font-size: clamp(2rem, 8.8vw, 3.4rem); font-weight: 700; }
+    /* the words give the block its height, so no screen is ever larger than what is written on it */
+    .zone-live .zone-pin { grid-template-rows: 1fr 1fr; min-height: 440px; }
+    .zone-live .zone-black { grid-area: 1 / 1; }
+    .zone-live .zone-white { grid-area: 2 / 1; }
+    .zone-live .zone-say { grid-area: 1 / 1 / 3 / 2; position: relative; gap: 20px; padding-block: 52px 12px; }
+    .zone-live .zone-black span, [dir="rtl"] .zone-live .zone-black span { transform: translateY(calc(var(--p) * -120px)); }
+    .zone-live .zone-white span, [dir="rtl"] .zone-live .zone-white span { transform: translateY(calc(var(--p) * 120px)); }
     .zone-live .zone-fog, [dir="rtl"] .zone-live .zone-fog {
         inset: -100% 0;
         transform: scaleY(var(--p));
         background: linear-gradient(to bottom, var(--opening));
     }
+    .zone-live .zone-line { filter: none; }
     .zone-line { font-size: clamp(2.4rem, min(11.4vw, 7.4vh), 5rem); }
 }
 
 /* ── On the grey ── */
 .zone-body { position: relative; margin-top: -2px; background: var(--grey); padding: clamp(48px, 8vh, 96px) 0 0; }
 .zone-verse, .zone-how, .zone-close { width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px)); margin-inline: auto !important; }
-/* the last part of the pinned grey screen is empty: the page moves up over it */
-.zone-live .zone-body { padding-top: 0; margin-top: -14vh; }
+/* the line above has its own space */
+.zone-live .zone-body { padding-top: 12px; }
+@media (orientation: portrait) { .zone-live .zone-body { padding-top: 22px; } }
+@media (orientation: landscape) and (max-width: 1100px) { .zone-live .zone-body { padding-top: 34px; } }
 
 .zone-story {
     font-size: clamp(1.35rem, 2.5vw, 2.25rem);
     line-height: 1.5;
     font-weight: 400;
 }
-/* Computers: a band in the page, not a pinned screen (js/zone.js opens it by itself) */
+/* Wide screens: a band across the page */
 @media (orientation: landscape) {
-    .zone-live .zone-track { height: auto; }
-    .zone-live .zone-pin { position: relative; height: max(57vh, 380px); }
-    .zone-live .zone-say { padding-top: 0; gap: clamp(14px, 2.6vh, 28px); }
+    .zone-live .zone-pin { height: max(57vh, 380px); }
+    .zone-live .zone-say { position: absolute; inset: 0; padding-top: 0; gap: clamp(14px, 2.6vh, 28px); }
     .zone-live .zone-line { font-size: clamp(2.3rem, min(5.2vw, 10vh), 5rem); }
-    .zone-live .zone-body { margin-top: -2px; }
 }
 
 .zone .zone-story { max-width: 35em; text-align: center; text-wrap: balance; }
@@ -178,7 +180,8 @@
     .zone-crew img { flex: 1 1 40%; }
     .zone-crew img:last-child { order: -1; flex: 1 1 100%; }
     .zone-how { grid-template-columns: 1fr; gap: 48px; }
-    .zone-team { aspect-ratio: 1565 / 1000; }
-    .zone-close { flex-direction: column; align-items: stretch; }
+    .zone-team { aspect-ratio: 1565 / 1000; margin-top: 26px; }
+    .zone-close { flex-direction: column; align-items: stretch; gap: 26px; padding-top: 30px; }
+    .zone-night { padding-bottom: 0; }
     .zone-close p { flex: none; max-width: none; }
 }
