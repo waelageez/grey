@@ -57,7 +57,7 @@
     layout();
 
     /* ── The team photo, through the Grey name ──
-       The name is cut out of the grey page and the team moves behind its letters. Once the photo is in view
+       The name is cut out of the dark page and the team moves behind its letters. Once the photo is in view
        the letters grow until the visitor has passed through them. It plays once; a tap on the photo plays it again. */
     const team = zone.querySelector('.zone-team'), photo = team.querySelector('picture'), img = photo.querySelector('img');
     if (!('IntersectionObserver' in window) || !window.Path2D) return;
@@ -65,7 +65,7 @@
     const SIZE = [1275, 350], DOOR = [815, 174.5];                   // the point of the middle bar we pass through
     const HOLD = 1300, OPEN = 2300;
     const sheet = document.createElement('canvas'), ctx = sheet.getContext('2d');
-    const grey = getComputedStyle(zone).getPropertyValue('--grey');
+    const page = getComputedStyle(team).getPropertyValue('--night').trim() || '#0a0a0a';
     let frame = 0, began = 0, start = 0, inside = false, open = false;
 
     function size() {
@@ -89,11 +89,16 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = grey;
+        ctx.fillStyle = page;
         ctx.fillRect(0, 0, w, h);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.setTransform(k, 0, 0, k, x - DOOR[0] * k, y - DOOR[1] * k);
         ctx.fill(NAME);
+        /* the room behind the team is dark too: a fine line keeps the letters readable until they open */
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.lineWidth = 3 * (w / team.clientWidth) / k;
+        ctx.strokeStyle = `rgba(254,247,245,${(.85 * Math.max(0, 1 - go * 5)).toFixed(3)})`;
+        ctx.stroke(NAME);
         if (u === 1) { open = true; began = 0; sheet.style.visibility = 'hidden'; photo.style.transform = ''; team.scrollLeft = 0; return; }
         if (inside) frame = requestAnimationFrame(draw);
     }

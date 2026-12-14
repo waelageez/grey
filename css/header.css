@@ -1,5 +1,5 @@
 /* Header and menu, the same on every page (js/header.js).
-   The bar takes the colour of what is under it: near-black on dark parts, the brand grey on grey parts.
+   The bar takes the colour of what is under it: near-black on dark parts, the brand grey on the grey half of About.
    It leaves when the visitor scrolls down and comes back when they scroll up. */
 .hd {
     --bar: #0a0a0a;

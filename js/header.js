@@ -3,14 +3,13 @@
 (function () {
     const root = document.documentElement, bar = document.getElementById('main-nav');
     const button = bar.querySelector('.hd-open'), menu = document.getElementById('menu'), links = bar.querySelector('.hd-links');
-    const about = document.getElementById('about'), foot = document.querySelector('.gf');
+    const about = document.getElementById('about');
     const open = () => root.classList.contains('menu-open');
 
     /* ── What is under the bar ── */
     function onGrey() {
         const line = bar.offsetHeight / 2, under = (el) => { const r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line + 40; };
-        if (foot && under(foot)) return true;
-        if (!about || !under(about)) return false;
+        if (!about || !under(about) || about.querySelector('.zone-night').getBoundingClientRect().top <= line) return false;
         const p = about.style.getPropertyValue('--p');               // About begins black and white: grey once it has opened
         return +p > .5 || about.querySelector('.zone-body').getBoundingClientRect().top <= line;
     }

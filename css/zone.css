@@ -96,7 +96,7 @@
 }
 
 /* ── On the grey ── */
-.zone-body { position: relative; margin-top: -2px; background: var(--grey); padding: clamp(48px, 8vh, 96px) 0 clamp(140px, 24vh, 240px); }
+.zone-body { position: relative; margin-top: -2px; background: var(--grey); padding: clamp(48px, 8vh, 96px) 0 0; }
 .zone-verse, .zone-how, .zone-close { width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px)); margin-inline: auto !important; }
 /* the last part of the pinned grey screen is empty: the page moves up over it */
 .zone-live .zone-body { padding-top: 0; margin-top: -14vh; }
@@ -138,6 +138,10 @@
 .zone-crew img { display: block; min-width: 0; height: auto; flex: 683 1 0; }
 .zone-crew img:last-child { flex-grow: 1070; }
 
+/* ── In the dark: how we work, the team, and the invitation ── */
+.zone-night { --night: #050505; background: var(--night); color: #fef7f5; padding-bottom: clamp(24px, 4vh, 48px); }
+.zone-night ::selection { background: #d5cfce; color: #111; }
+.zone-how p { color: #d5cfce; }
 .zone-how {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -153,7 +157,7 @@
 .zone-team { position: relative; overflow: hidden; overflow: clip; margin-top: clamp(48px, 8vh, 96px); aspect-ratio: 2 / 1; width: 100%; max-height: 88vh; background: #1a1614; }
 @supports (height: 1svh) { .zone-team { max-height: 88svh; } }
 .zone-team picture { position: absolute; inset: 0; transform-origin: 50% 60%; }
-/* the grey page with the name cut out of it (js/zone.js) */
+/* the dark page with the name cut out of it (js/zone.js) */
 .zone-team canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .zone .zone-team img { display: block; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 100%; }
 /* nothing on top of people's faces, or of the verse */
@@ -169,22 +173,6 @@
 }
 .zone-close p { flex: 1 1 10em; max-width: 12em; font-size: clamp(2.1rem, 5vw, 4.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 [lang="ar"] .zone-close p { letter-spacing: 0; line-height: 1.4; }
-.zone .cta-btn-main { background: var(--ink); border-color: var(--ink); color: #fef7f5; }
-.zone .cta-btn:focus-visible { outline-color: var(--ink); }
-@media (hover: hover) and (pointer: fine) {
-    .zone .cta-btn-main:hover { background: #000; border-color: #000; color: #fff; }
-}
-
-/* back into the dark for the next section */
-.zone::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: clamp(120px, 24vh, 240px);
-    background: linear-gradient(to bottom, transparent, #0a0a0a);
-    pointer-events: none;
-}
-
 @media (max-width: 767px) {
     .zone-crew { flex-wrap: wrap; gap: 4px; }
     .zone-crew img { flex: 1 1 40%; }
