@@ -23,8 +23,8 @@
 .hd button { padding: 0; border: 0; background: none; cursor: pointer; }
 .hd a:focus-visible, .hd button:focus-visible, .mn a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 4px; }
 
-.hd-logo { display: grid; align-items: center; flex: none; height: 44px; }
-.hd-logo i { display: block; width: 112px; aspect-ratio: 1275 / 350; background: currentColor; transition: background-color .35s; -webkit-mask: url(../assets/images/grey-name.svg) 0 0 / 100% 100% no-repeat; mask: url(../assets/images/grey-name.svg) 0 0 / 100% 100% no-repeat; }
+.hd-logo { display: grid; align-items: center; flex: none; min-height: 44px; }
+.hd-logo i { display: block; width: 118px; aspect-ratio: 1275 / 550; background: currentColor; transition: background-color .35s; -webkit-mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat; mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat; }
 
 /* one line of ink: it rests under the current page and slides to the link being pointed at */
 .hd-links { position: relative; display: flex; gap: clamp(20px, 2.4vw, 38px); margin: 0; padding: 0; list-style: none; }
@@ -41,7 +41,7 @@
 @media (max-width: 1079px) {
     .hd-links, .hd-talk { display: none; }
     .hd-in { height: 68px; }
-    .hd-logo i { width: 100px; }
+    .hd-logo i { width: 106px; }
     .hd-open { display: flex; align-items: center; gap: 11px; height: 44px; font-size: 1.0625rem !important; font-weight: 600 !important; }
     .hd-open b { font-weight: inherit; }
     .hd-open b + b { display: none; }
