@@ -478,10 +478,6 @@ function gsRunCounter(el) {
     ".gs-rule",
     ".gs-col",
     ".gs-li",
-    ".gs-svcl",
-    ".gs-badge",
-    ".gs-svcitem",
-    ".gs-svcfooter",
   ];
 
   const gsObserver = new IntersectionObserver(
@@ -575,6 +571,7 @@ const translations = {
     hero_download: "Download Portfolio",
     hero_whatsapp: "Chat on WhatsApp",
     wa_message: "Hello Grey, I'd like to talk about a project.",
+    wa_about: "Hello Grey, I'd like to ask about this service: ",
     rp_showreel: "SHOWREEL &nbsp;·&nbsp; 2025",
     rp_sub: "Transforming visions into extraordinary stories",
     rp_playing: "PLAYING NOW",
@@ -594,14 +591,21 @@ const translations = {
     zone_how2_p: "More than 25 specialists in marketing, branding and media production, chosen with care and professionally trained.",
     zone_close: "A new perspective is how we think.",
     zone_cta: "Tell us your story",
-    svc_badge: "services",
-    svc_digital: "• Digital Marketing",
-    svc_branding: "• Branding",
-    svc_media_prod: "• Media Production",
-    svc_media_buy: "• Media Buying",
-    svc_print: "• Printings",
-    svc_events: "• Events",
-    svc_giveaway: "• Giveaway",
+    bill_title: "Six services under one roof",
+    bill_hint: "Choose a service to see it.",
+    bill_ask: "Ask us on WhatsApp",
+    bill_media: "Media production",
+    bill_media_p: "Films, ads, reels, podcasts, photography and events, with our own crew and kit on your location.",
+    bill_marketing: "Digital marketing &amp; ads",
+    bill_marketing_p: "We run your accounts, content and paid campaigns, and keep improving the results.",
+    bill_branding: "Branding &amp; design",
+    bill_branding_p: "Full visual identities, creative campaigns, print, packaging and giveaways, down to the last detail.",
+    bill_web: "Websites &amp; tools",
+    bill_web_p: "Websites, stores, apps and business systems built around what you need.",
+    bill_training: "Training &amp; development",
+    bill_training_p: "Hands-on programmes for marketing, media and production teams.",
+    bill_solutions: "Business solutions",
+    bill_solutions_p: "IT and networks, logistics and supply chain, and market research.",
     partners_heading: `<span style="color:#fef7f5;">Our</span> <span class="text-gradient">Partners</span>`,
     partners_sub: "Trusted by leading brands and professionals across industries",
     contact_h1: "Ready to Elevate",
@@ -695,6 +699,7 @@ const translations = {
     hero_download: "تحميل ملف الأعمال",
     hero_whatsapp: "تواصل عبر واتساب",
     wa_message: "مرحباً غراي، أودّ التحدث معكم عن مشروع.",
+    wa_about: "مرحباً غراي، أودّ السؤال عن خدمة: ",
     rp_showreel: "أحدث أعمالنا &nbsp;·&nbsp; 2025",
     rp_sub: "نحوّل الأفكار إلى قصص استثنائية",
     rp_playing: "يُعرض الآن",
@@ -714,14 +719,21 @@ const translations = {
     zone_how2_p: "أكثر من 25 متخصصاً في التسويق والهوية التجارية والإنتاج الإعلامي، اخترناهم بعناية ودرّبناهم باحتراف.",
     zone_close: "الرؤية الجديدة هي طريقة تفكيرنا.",
     zone_cta: "احكِ لنا قصتك",
-    svc_badge: "خدمات",
-    svc_digital: "التسويق الرقمي",
-    svc_branding: "الهوية التجارية",
-    svc_media_prod: "الإنتاج الإعلامي",
-    svc_media_buy: "شراء الإعلانات",
-    svc_print: "المطبوعات",
-    svc_events: "الفعاليات",
-    svc_giveaway: "الهدايا الترويجية",
+    bill_title: "ست خدمات تحت سقف واحد",
+    bill_hint: "اختر خدمة لتراها.",
+    bill_ask: "اسألنا على واتساب",
+    bill_media: "الإنتاج الإعلامي",
+    bill_media_p: "أفلام وإعلانات وريلز وبودكاست وتصوير فوتوغرافي وتغطية فعاليات، بطاقمنا ومعدّاتنا في موقعك.",
+    bill_marketing: "التسويق الرقمي والإعلانات",
+    bill_marketing_p: "ندير حساباتك ونصنع محتواها، ونطلق حملاتك الممولة ونتابع نتائجها ونحسّنها باستمرار.",
+    bill_branding: "الهوية والتصميم",
+    bill_branding_p: "هويات بصرية كاملة وحملات إبداعية ومطبوعات وتغليف وهدايا ترويجية، حتى آخر تفصيلة.",
+    bill_web: "المواقع والأدوات",
+    bill_web_p: "مواقع ومتاجر وتطبيقات وأنظمة أعمال تُبنى على احتياجك.",
+    bill_training: "التدريب والتطوير",
+    bill_training_p: "برامج تدريبية عملية لفرق التسويق والإعلام والإنتاج.",
+    bill_solutions: "حلول الأعمال المتكاملة",
+    bill_solutions_p: "تقنية المعلومات والشبكات، والخدمات اللوجستية وسلاسل الإمداد، وأبحاث السوق.",
     partners_heading: `<span style="color:#fef7f5;">شركاؤنا</span>`,
     partners_sub: "يثق بنا كبار العلامات التجارية والمحترفين في مختلف القطاعات",
     contact_h1: "هل أنت مستعد للارتقاء",
@@ -781,7 +793,9 @@ function applyLanguage(lang) {
 
   // WhatsApp links: open the chat with a first message in the visitor's language
   document.querySelectorAll("[data-wa]").forEach((el) => {
-    el.href = `https://wa.me/${el.dataset.wa}?text=${encodeURIComponent(t.wa_message)}`;
+    const about = el.dataset.waAbout;                 // a service's own button names the service
+    const text = about ? t.wa_about + t[about].replace("&amp;", "&") : t.wa_message;
+    el.href = `https://wa.me/${el.dataset.wa}?text=${encodeURIComponent(text)}`;
   });
 
   // Replace image descriptions

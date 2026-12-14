@@ -1,0 +1,227 @@
+/* Services: a street billboard. Six three-sided panels list the six services; choosing one turns
+   them all and they become a single picture. Built by js/billboard.js on top of a plain list:
+   without the script, the six services simply show as text. */
+#services.bill {
+    --ink: #fef7f5;
+    --soft: #b9b3b1;
+    --turn: cubic-bezier(.65, 0, .2, 1);
+    --out: cubic-bezier(.16, 1, .3, 1);
+    --board: clamp(330px, 51vh, 660px);
+    position: relative;
+    min-height: 0;
+    padding: clamp(112px, 12.5vh, 128px) 0 clamp(56px, 9vh, 104px);
+    background: #050505;
+    color: var(--ink);
+}
+@supports (height: 1svh) { #services.bill { --board: clamp(330px, 51svh, 660px); } }
+.bill h2, .bill h3, .bill p { margin: 0; }
+.bill ::selection { background: #d5cfce; color: #111; }
+
+/* ── Words ── */
+.bill-words {
+    display: grid;
+    gap: 44px 56px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px));
+    margin-inline: auto;
+}
+.bill-item:first-child { grid-column: 1 / -1; }
+.bill-item h2, .bill-item h3 {
+    font-size: clamp(1.75rem, 3.5vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+}
+[lang="ar"] .bill-item h2, [lang="ar"] .bill-item h3 { letter-spacing: 0; line-height: 1.4; }
+.bill-item p {
+    margin: 10px 0 20px;
+    max-width: 34em;
+    color: #d5cfce;
+    font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+    line-height: 1.6;
+    text-wrap: balance;
+}
+[lang="ar"] .bill-item p { line-height: 1.8; margin-top: 4px; }
+
+/* With the script: one text at a time, all in the same place, so nothing below ever jumps */
+.bill-live .bill-words { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, auto); gap: 0; }
+.bill-live .bill-item {
+    grid-area: 1 / 1 / span 3 / 1;
+    display: grid;
+    grid-template-rows: subgrid;      /* title, text and button share the same three rows, so the button never moves */
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(8px);
+    transition: opacity .26s, filter .26s, visibility 0s .26s;
+}
+.bill-live .bill-item.on {
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transition: opacity .6s .42s, filter .6s .42s, visibility 0s .3s;
+}
+
+/* ── The board ── */
+.bill-board {
+    position: relative;
+    height: var(--board);
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.bill-stage { position: absolute; inset: 0; perspective: 1500px; }
+.bill-slat {
+    position: absolute;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .95s var(--turn);
+}
+.bill-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #161515;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+/* a panel turning away from the visitor falls into shade */
+.bill-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: .85;
+    transition: opacity .95s var(--turn);
+    transition-delay: inherit;
+    pointer-events: none;
+}
+.bill-face.front::after { opacity: 0; }
+/* ...and the one turning towards them catches the lamp */
+.bill-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(100deg, #fff0 20%, #ffffff8c 50%, #fff0 80%);
+    opacity: 0;
+    pointer-events: none;
+    animation: bill-sheen .95s linear;
+    animation-delay: inherit;
+}
+@keyframes bill-sheen {
+    0%, 30% { opacity: 0; transform: translateX(-90%); }
+    55% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(90%); }
+}
+/* the rails that hold the panels */
+.bill-board::before, .bill-board::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    height: 5px;
+    background: linear-gradient(#5a5654, #1d1b1a 55%, #0a0909);
+    pointer-events: none;
+}
+.bill-board::after { inset: auto 0 0; transform: scaleY(-1); }
+.bill-pic { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.bill-grey { filter: grayscale(1) brightness(calc(.72 * var(--lift, 1))); transition: filter .5s var(--out); }
+.bill-grey + .bill-name::before {
+    content: "";
+    position: absolute;
+    inset: -90px 0 0;
+    z-index: -1;
+    background: linear-gradient(to top, #050505f2 22%, #05050500);
+}
+.bill-name {
+    position: relative;
+    text-shadow: 0 1px 10px #000a;
+    z-index: 1;
+    width: 100%;
+    padding: 24px 20px;
+    font-size: clamp(1.125rem, 1.75vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: start;
+    text-wrap: balance;
+}
+.bill-slat.hot .bill-grey { filter: grayscale(.1) brightness(.95); }
+
+/* The panels are pictures; these are the real buttons, lying over them */
+.bill-hits { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.bill-hits[hidden], .bill-back[hidden] { display: none; }
+.bill-hits button, .bill-back { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.bill-back { position: absolute; inset: 0; }
+.bill button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+/* ── Choosing under the board ── */
+.bill-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(4px, 1vw, 16px);
+    min-height: 48px;
+    margin: 14px 20px 10px;
+    transition: opacity .4s, visibility 0s;
+}
+.bill-nav button {
+    min-height: 48px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color .3s;
+}
+.bill-nav button:hover { color: #fff; }
+.bill-nav button[aria-pressed="true"] { color: #fff; font-weight: 700; }
+.bill-nav button:focus-visible { outline-offset: -2px; border-radius: 8px; }
+.bill-list .bill-nav { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.bill-all { display: inline-flex; align-items: center; gap: 9px; }
+.bill-all svg { width: 18px; height: 18px; flex: none; }
+
+@media (max-width: 1100px) {
+    /* six names no longer fit on one line: a dot each */
+    .bill-nav { gap: 0; flex-wrap: nowrap; }
+    .bill-pick { flex: 0 1 40px; min-width: 30px; display: flex; align-items: center; justify-content: center; font-size: 0 !important; padding: 0 !important; }
+    .bill-pick::before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1.5px solid var(--soft);
+        transition: background .3s, border-color .3s, transform .3s var(--out);
+    }
+    .bill-pick[aria-pressed="true"]::before { background: #fff; border-color: #fff; transform: scale(1.25); }
+    .bill-all { flex: none; white-space: nowrap; margin-inline-end: 4px; }
+}
+
+@media (max-width: 760px) {
+    #services.bill { --board: clamp(288px, 44vh, 500px); padding-top: 100px; }
+    .bill-hits { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: 1fr; }
+    .bill-face { align-items: center; }
+    .bill-grey { filter: grayscale(1) brightness(calc(.95 * var(--lift, 1))); }
+    .bill-name { padding: 0 20px; font-size: clamp(1.1875rem, 5.6vw, 1.5rem); }
+    .bill-grey + .bill-name::before { inset: -60px 0; background: linear-gradient(to right, #050505e6 36%, #05050500 70%); }
+    [dir="rtl"] .bill-grey + .bill-name::before { background: linear-gradient(to left, #050505e6 36%, #05050500 70%); }
+    .bill-nav { margin: 8px 8px 6px; }
+    .bill-nav button { font-size: .9375rem; }
+    /* the page's round "up" button would sit on the words and the WhatsApp button here */
+    .bill-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+}
+@supports (height: 1svh) { @media (max-width: 760px) { #services.bill { --board: clamp(288px, 44svh, 500px); } } }
+
+@media (prefers-reduced-motion: reduce) {
+    .bill-sheen { display: none; }
+    .bill-slat, .bill-face::after, .bill-grey, .bill-live .bill-item, .bill-live .bill-item.on, .bill-nav { transition: none; }
+    .bill-live .bill-item { filter: none; }
+}
