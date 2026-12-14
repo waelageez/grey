@@ -21,6 +21,7 @@
             film.querySelector('.film-screen').append(player);
             film.classList.add('playing', 'lit');
             player.focus();
+            document.getElementById('main-nav').classList.add('away');   // nothing over the picture; it returns on scrolling up
         });
     });
     if (!('IntersectionObserver' in window)) { films.forEach((f) => f.classList.add('lit')); return; }
