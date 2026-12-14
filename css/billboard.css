@@ -214,6 +214,7 @@
     .bill-grey + .bill-name::before { inset: -60px 0; background: linear-gradient(to right, #050505e6 36%, #05050500 70%); }
     [dir="rtl"] .bill-grey + .bill-name::before { background: linear-gradient(to left, #050505e6 36%, #05050500 70%); }
     .bill-nav { margin: 8px 8px 6px; }
+    [lang="ar"] .bill-item h2, [lang="ar"] .bill-item h3 { font-size: min(1.75rem, 6.5vw); }    /* one line, so the button stays on the first screen */
     .bill-nav button { font-size: .9375rem; }
     /* the page's round "up" button would sit on the words and the WhatsApp button here */
     .bill-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
