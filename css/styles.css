@@ -1098,18 +1098,6 @@ html[dir="rtl"] nav .space-x-8 > * + * {
   margin-left: 0;
 }
 
-/* Footer RTL text alignment */
-html[dir="rtl"] footer p,
-html[dir="rtl"] footer ul {
-  text-align: right;
-}
-html[dir="rtl"] footer .social-icons-row {
-  justify-content: flex-end;
-}
-html[dir="rtl"] footer .border-t.text-center p {
-  text-align: center;
-}
-
 /* Mobile lang toggle */
 @media (max-width: 767px) {
   .lang-toggle {

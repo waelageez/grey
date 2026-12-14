@@ -1,0 +1,67 @@
+/* Footer, the same on every page. The page ends on the brand's grey, and a round white light
+   travels through the black letters of the name (js/footer.js): black, white, and grey around them. */
+.gf {
+    --ink: #0f0f0f;
+    --paper: #fef7f5;
+    position: relative;
+    z-index: 10;
+    background: #aaa6a4;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-align: start;
+}
+.gf ::selection { background: var(--ink); color: var(--paper); }
+.gf-in { width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); margin-inline: auto; padding-block: clamp(56px, 10vh, 100px) 26px; }
+.gf ul, .gf p, .gf h3 { margin: 0; padding: 0; list-style: none; }
+.gf a { color: inherit; text-decoration: none; }
+.gf a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+/* ── The name, and one sentence about us ── */
+.gf-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.gf-mark { display: block; }
+.gf-mark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gf-mark i {
+    --x: 78%;
+    --y: 40%;
+    display: block;
+    aspect-ratio: 1275 / 350;
+    background: radial-gradient(circle at var(--x) var(--y), var(--paper) 0 17%, var(--ink) 17.5%);
+    -webkit-mask: url(../assets/images/grey-name.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(../assets/images/grey-name.svg) 0 0 / 100% 100% no-repeat;
+}
+.gf-line { font-size: clamp(1.25rem, 1.75vw, 1.5625rem); line-height: 1.45; text-wrap: pretty; }
+[lang="ar"] .gf-line { line-height: 1.75; }
+.gf .gf-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.gf-social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--paper); transition: background .25s, color .25s; }
+.gf-social svg { width: 21px; height: 21px; fill: currentColor; }
+
+/* ── Four lists of four ── */
+.gf-lists { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px 32px; margin-top: clamp(56px, 9vh, 88px); }
+.gf-lists h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.gf-lists li { min-height: 40px; display: flex; align-items: center; }
+.gf-lists li a { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: text-decoration-color .25s; }
+.gf-lists svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
+.gf-lists bdi { font-variant-numeric: tabular-nums; }
+
+.gf-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; margin-top: clamp(40px, 7vh, 68px); padding-top: 18px; border-top: 1.5px solid var(--ink); }
+.gf-end a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .gf-social a:hover { background: var(--paper); color: var(--ink); }
+    .gf-lists li a:hover { text-decoration-color: currentColor; }
+}
+/* the menu's full-width shadow draws a line across the grey */
+#main-nav.shadow-lg { box-shadow: none !important; }
+/* the name is the way back to the top here, so the round "up" button steps aside */
+.foot-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 860px) {
+    .gf-top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .gf-mark i { background-image: radial-gradient(circle at var(--x) var(--y), var(--paper) 0 19%, var(--ink) 19.7%); }
+    .gf-end { margin-top: 36px; }
+}
+@media (max-width: 700px) {
+    .gf-lists { grid-template-columns: auto auto; justify-content: start; column-gap: clamp(36px, 14vw, 120px); margin-top: 48px; }
+}
+@media (max-width: 359px) { .gf-lists { column-gap: 22px; font-size: 1rem; } }
