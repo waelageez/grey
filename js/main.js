@@ -163,10 +163,28 @@ if (statsSection) {
   counterObserver.observe(statsSection);
 }
 
-const partnersTrack = document.querySelector(".partners-track");
-if (partnersTrack) {
-  const partnersContent = partnersTrack.innerHTML;
-  partnersTrack.innerHTML += partnersContent;
+// each row of logos is shown twice, so it runs round without a gap
+document.querySelectorAll(".partners-track").forEach((track) => {
+  [...track.children].forEach((logo) => {
+    const copy = logo.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.append(copy);
+  });
+});
+// the logos load just before the section appears, and the rows start moving once it is seen
+const partnersSlider = document.querySelector(".partners-slider");
+if (partnersSlider && "IntersectionObserver" in window) {
+  partnersSlider.classList.add("waiting");
+  const whenNear = (margin, act) => {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      act();
+    }, { rootMargin: margin });
+    watch.observe(partnersSlider);
+  };
+  whenNear("120% 0px", () => partnersSlider.querySelectorAll("img").forEach((img) => { img.loading = "eager"; }));
+  whenNear("0px", () => partnersSlider.classList.remove("waiting"));
 }
 
 const aboutSlides = document.querySelectorAll(".about-slide");

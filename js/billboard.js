@@ -10,9 +10,9 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const phone = matchMedia('(max-width: 760px)');
     /* the tunnel's square pictures, except where this board has a better one */
-    const own = (i) => ({ crew: 'crew-square', devices: 'devices-square', brandset: 'brandset-square', solutions: 'solutions-wide' })[services[i].pic];
+    const own = (i) => (['crew', 'social', 'brandset', 'devices', 'network'].includes(services[i].pic) ? services[i].pic + '-square' : '');
     const square = (i) => (own(i) ? `assets/images/services/${own(i)}.webp` : `assets/images/intro/${services[i].pic}.webp`);
-    const shape = (i) => (!phone.matches || services[i].pic === 'solutions' ? 2.5 : 1);
+    const shape = (i) => (phone.matches ? 1 : 2.5);
     const wide = (i) => `assets/images/services/${services[i].pic}-wide.webp`;
     const LIST = -1;
 
