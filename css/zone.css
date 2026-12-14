@@ -105,9 +105,8 @@
     font-size: clamp(1.35rem, 2.5vw, 2.25rem);
     line-height: 1.5;
     font-weight: 400;
-    text-wrap: pretty;
 }
-.zone-story { padding-inline-end: clamp(0px, 18vw, 300px); }
+.zone .zone-story { max-width: 35em; text-align: center; text-wrap: balance; }
 [lang="ar"] .zone-story { line-height: 1.75; }
 
 .zone-verse { padding-block: clamp(88px, 15vh, 170px); text-align: center; }
