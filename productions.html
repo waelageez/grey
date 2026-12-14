@@ -13,53 +13,19 @@
     <!-- The pages are written in Arabic; English only for a visitor who chose it (js/main.js) -->
     <script>try { if (localStorage.getItem('grey_lang_choice') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}</script>
 
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="fonts/naveid-arabic-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/naveid-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': '#d5cfce',
-                        'primary-dark': '#afacab',
-                        'secondary': '#989494',
-                        'dark': '#0f0f0f',
-                        'dark-light': '#1c1c1c',
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-out',
-                        'slide-up': 'slideUp 0.8s ease-out',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        glow: {
-                            '0%': { boxShadow: '0 0 20px rgba(255, 107, 53, 0.5)' },
-                            '100%': { boxShadow: '0 0 30px rgba(255, 107, 53, 0.8)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
-    <link rel="stylesheet" href="css/naveid.css?v=1">
-    <link rel="stylesheet" href="css/styles.css?v=12">
+    <link rel="stylesheet" href="css/naveid.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=14">
     <link rel="stylesheet" href="css/header.css?v=3">
     <link rel="stylesheet" href="css/films.css?v=2">
     <link rel="stylesheet" href="css/footer.css?v=3">
+    <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
+    <link rel="stylesheet" href="css/tailwind.css?v=1">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -113,7 +79,7 @@
             <div class="film-glow" style="background-image: url(assets/images/films/athar-glow.webp)"></div>
             <div class="film-screen">
                 <button type="button" class="film-still">
-                    <span class="film-frame"><img src="assets/images/films/athar.webp" srcset="assets/images/films/athar-960.webp 960w, assets/images/films/athar.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""></span>
+                    <span class="film-frame"><img src="assets/images/films/athar.webp" srcset="assets/images/films/athar-960.webp 960w, assets/images/films/athar.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></span>
                     <span class="film-title"><b data-i18n="film_athar">أثر</b><span class="film-play"><bdi dir="ltr">12:37</bdi><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z"/></svg></i></span></span>
                 </button>
             </div>
@@ -212,8 +178,8 @@
         </svg>
     </button>
 
-    <script src="js/header.js?v=3"></script>
-    <script src="js/main.js?v=23"></script>
+    <script src="js/header.js?v=4"></script>
+    <script src="js/main.js?v=24"></script>
     <script src="js/footer.js?v=1" defer></script>
     <script src="js/films.js?v=3"></script>
 </body>

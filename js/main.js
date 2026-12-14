@@ -173,10 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     lazyImages.forEach((img) => img.classList.add("loaded"));
   }
-
-  setTimeout(() => {
-    document.body.style.opacity = "1";
-  }, 100);
 });
 
 window.addEventListener("load", () => {

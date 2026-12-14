@@ -78,6 +78,27 @@
     function onScroll() { if (scrollY > 40) skip(); }
     function onKey(e) { if (e.key === 'Escape') skip(); }
 
+    /* The 3D files come after the page itself is on the screen: at once when the tunnel plays,
+       otherwise (only the stars behind the logo) when the phone has nothing else to do. */
+    function bring() {
+        const add = (src, then) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = then;
+            s.onerror = () => reveal('quick');
+            document.body.append(s);
+        };
+        add('js/three-tunnel.r128.js?v=1', () => add('js/scene3d.js?v=33'));
+    }
+    const painted = (then) => requestAnimationFrame(() => setTimeout(then, 0));
+    if (!reduced) {
+        if (intro.fly) painted(bring);
+        else {
+            const later = () => ('requestIdleCallback' in window ? requestIdleCallback(bring, { timeout: 2500 }) : setTimeout(bring, 800));
+            if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+        }
+    }
+
     if (!intro.fly) { reveal('quick'); return; }
 
     // Fetch the flight's files early, while the 3D library is still loading.

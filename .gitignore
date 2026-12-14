@@ -9,6 +9,7 @@
 !/fonts/
 !/assets/
 !/3d/
+!/tools/
 
 # never publish
 .DS_Store

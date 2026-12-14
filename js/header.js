@@ -81,6 +81,24 @@
         }, 330);
     }, true);
 
+    /* ── The next page, before the tap ──
+       A page is fetched when a finger or the pointer reaches its link, and all of them when the menu opens,
+       so it opens from memory. Pages may be kept for one minute (.htaccess). */
+    const fetched = new Set([location.pathname.replace(/\/$/, '/index.html')]);
+    const saving = navigator.connection && navigator.connection.saveData;
+    function prepare(a) {
+        if (!a || saving) return;
+        const to = new URL(a.href, location.href);
+        if (to.origin !== location.origin || !/(\/|\.html)$/.test(to.pathname)) return;
+        const page = to.pathname.replace(/\/$/, '/index.html');
+        if (fetched.has(page)) return;
+        fetched.add(page);
+        setTimeout(() => fetched.delete(page), 55000);
+        fetch(to.pathname, { priority: 'low', credentials: 'same-origin' }).catch(() => {});
+    }
+    ['pointerover', 'touchstart', 'focusin'].forEach((type) => document.addEventListener(type, (e) => prepare(e.target.closest && e.target.closest('a[href]')), { passive: true }));
+    button.addEventListener('click', () => menu.querySelectorAll('a[href]').forEach(prepare));
+
     /* ── The menu ── */
     function set(on) {
         if (on === open()) return;

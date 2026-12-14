@@ -35,9 +35,9 @@
         const src = `assets/images/clients/${esc(c.logo)}`;
         if (c.logoType === 'mark') {
             const plate = c.plate ? ` style="background:${esc(c.plate)}"` : '';
-            return `<span class="cl-plate is-mark"${plate}><img class="mark" src="${src}" alt="" decoding="async"></span>`;
+            return `<span class="cl-plate is-mark"${plate}><img class="mark loaded" src="${src}" alt="" decoding="async" loading="lazy"></span>`;
         }
-        return `<span class="cl-plate is-photo" style="--logo:url('${src}')"><img class="avatar" src="${src}" alt="" decoding="async"></span>`;
+        return `<span class="cl-plate is-photo" style="--logo:url('${src}')"><img class="avatar loaded" src="${src}" alt="" decoding="async" loading="lazy"></span>`;
     }
     // Size each logo by area, not width: a wide wordmark and a tall emblem then carry the same weight.
     function balance(root) {

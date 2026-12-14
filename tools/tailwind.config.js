@@ -1,0 +1,4 @@
+// css/tailwind.css is made from this file. After using a Tailwind class that no page had before, run in the site's folder:
+//   npx tailwindcss@3.4.17 -c tools/tailwind.config.js -i tools/tailwind.in.css -o css/tailwind.css --minify
+// and raise its ?v= number in every page.
+module.exports={content:['./*.html','./js/*.js','!./js/three-tunnel.r128.js'],theme:{extend:{colors:{primary:'#d5cfce','primary-dark':'#afacab',secondary:'#989494',dark:'#0f0f0f','dark-light':'#1c1c1c'},animation:{'fade-in':'fadeIn 0.6s ease-out','slide-up':'slideUp 0.8s ease-out','glow':'glow 2s ease-in-out infinite alternate'},keyframes:{fadeIn:{'0%':{opacity:'0'},'100%':{opacity:'1'}},slideUp:{'0%':{opacity:'0',transform:'translateY(30px)'},'100%':{opacity:'1',transform:'translateY(0)'}},glow:{'0%':{boxShadow:'0 0 20px rgba(255, 107, 53, 0.5)'},'100%':{boxShadow:'0 0 30px rgba(255, 107, 53, 0.8)'}}}}}}

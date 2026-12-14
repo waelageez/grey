@@ -13,6 +13,7 @@
    Logo files (all transparent PNG):
      logos/on-dark/<id>.png  colour logo, dark ink lifted so it reads on the dark tile (used here)
      logos/color/<id>.png    colour logo exactly as designed (for light backgrounds)
+     logos/color/<id>.webp   the same at 480 pixels: small and fast, the one the pages use
      logos/<id>.png          all-white version
    plate    : optional colour behind a logo; leave it out for the dark tile.
               'avatar' = a square picture (e.g. a profile photo)
@@ -23,7 +24,7 @@ window.CLIENTS = [
   {
     id: 'azzam', en: 'Dr. Azzam Clinics', ar: 'مجمع د. عزام',
     sectorEn: 'Medical complex', sectorAr: 'مجمع طبي',
-    handle: 'allam_medic', logo: 'logos/color/azzam.png?v=4', logoType: 'mark',
+    handle: 'allam_medic', logo: 'logos/color/azzam.webp', logoType: 'mark',
     reels: [
       { tt: '7695881094310251796' },
       { tt: '7666855997079686421' },
@@ -60,7 +61,7 @@ window.CLIENTS = [
     id: 'chmc', en: 'Community Health Medical Complex', ar: 'مجمع عيادات صحة المجتمع الطبي',
     sectorEn: 'Medical complex', sectorAr: 'مجمع طبي',
     cityEn: 'Yanbu', cityAr: 'ينبع',
-    handle: 'chmc_sa', logo: 'logos/color/chmc.png?v=4', logoType: 'mark',
+    handle: 'chmc_sa', logo: 'logos/color/chmc.webp', logoType: 'mark',
     reels: [
       { ig: 'DdCTAnPsTw4' },
       { ig: 'Ddo1CMKMB33' },
@@ -92,7 +93,7 @@ window.CLIENTS = [
     id: 'phaedra', en: 'Phaedra Clinics', ar: 'عيادات فيدرا',
     sectorEn: 'Aesthetic & dental clinic', sectorAr: 'عيادات تجميل وأسنان',
     cityEn: 'Yanbu', cityAr: 'ينبع',
-    handle: 'phaedraclinic', logo: 'logos/color/phaedra.png?v=4', logoType: 'mark',
+    handle: 'phaedraclinic', logo: 'logos/color/phaedra.webp', logoType: 'mark',
     reels: [
       { ig: 'DexAskMomfy' },
       { ig: 'Ddjm5pBNuZf' },
@@ -124,14 +125,14 @@ window.CLIENTS = [
     id: 'alogaly', en: 'Al-Ogaly Medical Clinics', ar: 'عيادات العقالي الطبية',
     sectorEn: 'Medical clinics', sectorAr: 'عيادات طبية',
     cityEn: 'Madinah', cityAr: 'المدينة المنورة',
-    handle: 'alogalyomc', logo: 'logos/color/alogaly.png?v=4', logoType: 'mark',
+    handle: 'alogalyomc', logo: 'logos/color/alogaly.webp', logoType: 'mark',
     reels: [],
     designs: [{ ig: 'DexDzr4kZG1' }],
   },
   {
     id: 'refit', en: 'Refit Gym', ar: 'نادي إعادة اللياقة',
     sectorEn: "Women's gym", sectorAr: 'نادي رياضي نسائي',
-    handle: 'refit_az', logo: 'logos/color/refit.png?v=4', logoType: 'mark',
+    handle: 'refit_az', logo: 'logos/color/refit.webp', logoType: 'mark',
     reels: [
       { ig: 'DbqeY4for_n' },
       { ig: 'DcydnmVIsyZ' },
@@ -161,7 +162,7 @@ window.CLIENTS = [
   {
     id: 'be-active', en: 'Be Active', ar: 'بي أكتيف',
     sectorEn: 'Fitness', sectorAr: 'لياقة بدنية',
-    handle: 'be.active.ksa', logo: 'logos/color/be-active.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'be.active.ksa', logo: 'logos/color/be-active.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [{ ig: 'DcbbdR7CKMq' }],
     designs: [],
   },
@@ -169,7 +170,7 @@ window.CLIENTS = [
     id: 'nab3-alfurat', en: 'Nab3 Al-Furat', ar: 'نبع الفرات',
     sectorEn: 'Ceramics & marble', sectorAr: 'سيراميك ورخام',
     cityEn: 'Madinah', cityAr: 'المدينة المنورة',
-    handle: 'nab3_alfurat', logo: 'logos/color/nab3-alfurat.png?v=4', logoType: 'mark',
+    handle: 'nab3_alfurat', logo: 'logos/color/nab3-alfurat.webp', logoType: 'mark',
     reels: [
       { ig: 'DdojW4OomXu' },
       { ig: 'DdmUBZoo6HN' },
@@ -235,7 +236,7 @@ window.CLIENTS = [
   {
     id: 'one-rehab', en: 'One Rehabilitation Center', ar: 'مركز ون للتأهيل الحركي',
     sectorEn: 'Physiotherapy', sectorAr: 'علاج طبيعي',
-    handle: 'oner7.0', logo: 'logos/color/one-rehab.png?v=4', logoType: 'mark',
+    handle: 'oner7.0', logo: 'logos/color/one-rehab.webp', logoType: 'mark',
     reels: [
       { ig: 'DeZXqUJIOjn' },
       { ig: 'DdWtb4bIeGY' },
@@ -262,7 +263,7 @@ window.CLIENTS = [
     id: 'cleo', en: 'Cléo Clinics', ar: 'كليو كلينكس',
     sectorEn: 'Aesthetic clinics', sectorAr: 'عيادات تجميل',
     cityEn: 'Mansoura · Damietta', cityAr: 'المنصورة · دمياط',
-    handle: 'cleoclinicsofficial', logo: 'logos/color/cleo.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'cleoclinicsofficial', logo: 'logos/color/cleo.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'Db_mXYMlD88' },
       { ig: 'DboejpGj4kr' },
@@ -297,7 +298,7 @@ window.CLIENTS = [
   {
     id: 'se-polyclinics', en: 'SE Polyclinics', ar: 'إس إي بولي كلينيك',
     sectorEn: 'Polyclinic', sectorAr: 'مجمع عيادات',
-    handle: 'se_polyclinics', logo: 'logos/color/se-polyclinics.png?v=4', logoType: 'mark',
+    handle: 'se_polyclinics', logo: 'logos/color/se-polyclinics.webp', logoType: 'mark',
     reels: [
       { ig: 'DeCi59QBtZ3' },
       { ig: 'Ddt8nIkI4jL' },
@@ -324,7 +325,7 @@ window.CLIENTS = [
   {
     id: 'starzenia', en: 'Starzenia', ar: 'ستارزينيا',
     sectorEn: 'Skincare', sectorAr: 'عناية بالبشرة',
-    handle: 'starzenia.eg', logo: 'logos/color/starzenia.png?v=4', logoType: 'mark',
+    handle: 'starzenia.eg', logo: 'logos/color/starzenia.webp', logoType: 'mark',
     reels: [
       { ig: 'DeC0Epzje9B' },
       { ig: 'DguzEIyPsSX' },
@@ -354,7 +355,7 @@ window.CLIENTS = [
   {
     id: 'dr-reham', en: 'Dr. Reham Mohammed', ar: 'د. ريهام محمد',
     sectorEn: 'Clinical nutrition', sectorAr: 'التغذية العلاجية',
-    handle: 'dr_rehamnutrition', logo: 'logos/color/dr-reham.png?v=4', logoType: 'mark',
+    handle: 'dr_rehamnutrition', logo: 'logos/color/dr-reham.webp', logoType: 'mark',
     reels: [
       { ig: 'DeHb3ktilju' },
       { ig: 'DZDBan4kV-6' },
@@ -385,14 +386,14 @@ window.CLIENTS = [
   {
     id: 'dr-esraa', en: 'Dr. Esraa El-esh', ar: 'د. إسراء العش',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.esraa_elesh', logo: 'logos/dr-esraa.png', logoType: 'mark',
+    handle: 'dr.esraa_elesh', logo: 'logos/dr-esraa.webp', logoType: 'mark',
     reels: [{ ig: 'DdPNevlty6L' }, { ig: 'DdCN3VaNpDe' }],
     designs: [{ ig: 'DdRkCnkt7S6' }],
   },
   {
     id: 'dr-hadiel', en: 'Dr. Hadiel ElBanhawy', ar: 'د. هديل البنهاوي',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.hadiel.elbanhawy', logo: 'logos/dr-hadiel.png', logoType: 'mark',
+    handle: 'dr.hadiel.elbanhawy', logo: 'logos/dr-hadiel.webp', logoType: 'mark',
     reels: [{ ig: 'Db8VHBTD0qw' }, { ig: 'DcWAPglDB0B' }, { ig: 'DdZP7MwjaJ4' }, { ig: 'DOGPzjHDcH0' }],
     designs: [],
   },
@@ -400,14 +401,14 @@ window.CLIENTS = [
     id: 'dr-reem', en: 'Dr. Reem Elkady', ar: 'د. ريم القاضي',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
     cityEn: 'Mansoura', cityAr: 'المنصورة',
-    handle: 'dr.reemelkadyy', logo: 'logos/dr-reem.png', logoType: 'mark',
+    handle: 'dr.reemelkadyy', logo: 'logos/dr-reem.webp', logoType: 'mark',
     reels: [],
     designs: [{ ig: 'DZDOJFpNgvM' }, { ig: 'DaqDeBVN-BW' }, { ig: 'Db8Ltk2NZX_' }],
   },
   {
     id: 'dr-nada', en: 'Dr. Nada Salama', ar: 'د. ندى سلامة',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.nada_salamaa', logo: 'logos/dr-nada.png', logoType: 'mark',
+    handle: 'dr.nada_salamaa', logo: 'logos/dr-nada.webp', logoType: 'mark',
     reels: [
       { ig: 'DbtQ31XMg9V' },
       { ig: 'DbgBBpwMYAy' },
@@ -435,7 +436,7 @@ window.CLIENTS = [
   {
     id: 'dr-sharaf', en: 'Dr. Mohammed Sharaf', ar: 'د. محمد شرف',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.mohammedsharaf', logo: 'logos/color/dr-sharaf.png?v=4', logoType: 'mark',
+    handle: 'dr.mohammedsharaf', logo: 'logos/color/dr-sharaf.webp', logoType: 'mark',
     reels: [
       { ig: 'DZA7hgID_VY' },
       { ig: 'DXFOIjVEXGf' },
@@ -463,7 +464,7 @@ window.CLIENTS = [
   {
     id: 'dr-donia', en: 'Dr. Donia El-Bialy', ar: 'د. دنيا البيلي',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr_donia_elbialy', logo: 'logos/color/dr-donia.png?v=4', logoType: 'mark',
+    handle: 'dr_donia_elbialy', logo: 'logos/color/dr-donia.webp', logoType: 'mark',
     reels: [
       { ig: 'DdzDwRXOXVg' },
       { ig: 'DUgJxjDjB0H' },
@@ -492,7 +493,7 @@ window.CLIENTS = [
   {
     id: 'dr-eslam', en: 'Dr. Eslam Elemam', ar: 'د. إسلام الإمام',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.eslamelemam', logo: 'logos/dr-eslam.png', logoType: 'mark',
+    handle: 'dr.eslamelemam', logo: 'logos/dr-eslam.webp', logoType: 'mark',
     reels: [
       { ig: 'Ddj8MaBjkFq' },
       { ig: 'DgYXRT9N6xa' },
@@ -521,7 +522,7 @@ window.CLIENTS = [
   {
     id: 'dr-mayada', en: 'Dr. Mayada Talaat', ar: 'د. ميادة طلعت',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr_mayada_talaat', logo: 'logos/dr-mayada.png', logoType: 'mark',
+    handle: 'dr_mayada_talaat', logo: 'logos/dr-mayada.webp', logoType: 'mark',
     reels: [],
     designs: [{ ig: 'DaS1S-hIJ1H' }, { ig: 'DbOSu2UofuD' }],
   },
@@ -536,7 +537,7 @@ window.CLIENTS = [
     id: 'luluat', en: 'Luluat Al-Amarah', ar: 'لؤلؤة العمارة',
     sectorEn: 'Ceramics & marble', sectorAr: 'سيراميك ورخام',
     cityEn: 'Madinah', cityAr: 'المدينة المنورة',
-    handle: 'luluat.alamarah', logo: 'logos/color/luluat.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'luluat.alamarah', logo: 'logos/color/luluat.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DeCTpqWNvDs' },
       { ig: 'Dd4FetOtZid' },
@@ -560,7 +561,7 @@ window.CLIENTS = [
   {
     id: 'dr-farouk', en: 'Dr. Ahmed Farouk', ar: 'د. أحمد فاروق',
     sectorEn: 'Gastrointestinal surgery', sectorAr: 'جراحة الجهاز الهضمي',
-    handle: 'dr.ahmed.farouk.clinics', logo: 'logos/dr-farouk.png', logoType: 'mark',
+    handle: 'dr.ahmed.farouk.clinics', logo: 'logos/dr-farouk.webp', logoType: 'mark',
     reels: [
       { ig: 'Deeu5QbHWLE' },
       { ig: 'DdmID8rDPC7' },
@@ -594,14 +595,14 @@ window.CLIENTS = [
     id: 'dr-hadeer', en: 'Dr. Hadeer Atif', ar: 'د. هدير عاطف',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
     cityEn: 'Mansoura', cityAr: 'المنصورة',
-    handle: 'dr.hadeer_atif', logo: 'logos/dr-hadeer.png', logoType: 'mark',
+    handle: 'dr.hadeer_atif', logo: 'logos/dr-hadeer.webp', logoType: 'mark',
     reels: [],
     designs: [{ ig: 'DQ4zDZADMVI' }],
   },
   {
     id: 'dr-fatma', en: 'Dr. Fatma Hany', ar: 'د. فاطمة هاني',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.fatmahany', logo: 'logos/color/dr-fatma.png?v=4', logoType: 'mark',
+    handle: 'dr.fatmahany', logo: 'logos/color/dr-fatma.webp', logoType: 'mark',
     reels: [{ ig: 'DQ9gpJyDIFA' }, { ig: 'DOVoz7BjWD7' }, { ig: 'DRrrA3cDAvR' }],
     designs: [
       { ig: 'DPYwscAjWWg' },
@@ -616,7 +617,7 @@ window.CLIENTS = [
     id: 'dr-marwa', en: 'Dr. Marwa El Hagrasy', ar: 'د. مروة الحجرسي',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
     cityEn: 'Mansoura', cityAr: 'المنصورة',
-    handle: 'dr.marwa_elhagrasy', logo: 'logos/color/dr-marwa.png?v=4', logoType: 'mark',
+    handle: 'dr.marwa_elhagrasy', logo: 'logos/color/dr-marwa.webp', logoType: 'mark',
     reels: [],
     designs: [
       { ig: 'DcycZZxCP_O' },
@@ -630,7 +631,7 @@ window.CLIENTS = [
   {
     id: 'dr-walaa', en: 'Dr. Walaa Soliman Derma Clinic', ar: 'عيادة د. ولاء سليمان',
     sectorEn: 'Dermatology & laser', sectorAr: 'جلدية وتجميل وليزر',
-    handle: 'dr_walaa_derma', logo: 'logos/color/dr-walaa.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'dr_walaa_derma', logo: 'logos/color/dr-walaa.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [],
     designs: [{ ig: 'DeKP70JttE7' }],
   },
@@ -646,14 +647,14 @@ window.CLIENTS = [
     id: 'al-thawaq', en: 'Al-Thawaq Al-Dimashqi', ar: 'الذواق الدمشقي',
     sectorEn: 'Restaurant', sectorAr: 'مطعم',
     cityEn: 'Yanbu', cityAr: 'ينبع',
-    handle: 'alzawak1', logo: 'logos/color/al-thawaq.png?v=4', logoType: 'mark',
+    handle: 'alzawak1', logo: 'logos/color/al-thawaq.webp', logoType: 'mark',
     reels: [{ ig: 'DdhBWZpssAV' }],
     designs: [],
   },
   {
     id: 'elegante', en: 'Eleganté Marble & Granite', ar: 'إليجانتي للرخام والجرانيت',
     sectorEn: 'Marble & granite', sectorAr: 'رخام وجرانيت',
-    handle: 'elegante.marble', logo: 'logos/color/elegante.png?v=4', logoType: 'mark',
+    handle: 'elegante.marble', logo: 'logos/color/elegante.webp', logoType: 'mark',
     reels: [
       { ig: 'DYm87i0Ca_p' },
       { ig: 'DYH6heYCLHK' },
@@ -670,7 +671,7 @@ window.CLIENTS = [
   {
     id: 'dr-alaa', en: 'Dr. Alaa Ahmed', ar: 'د. آلاء أحمد',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-alaa.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-alaa.webp', logoType: 'mark',
     reels: [
       { ig: 'DRe5R8ZjAfL' },
       { ig: 'DUqhcDaDFnf' },
@@ -686,7 +687,7 @@ window.CLIENTS = [
   {
     id: 'dr-maher', en: 'Dr. Maher Samy', ar: 'د. ماهر سامي',
     sectorEn: 'Clinical nutrition', sectorAr: 'التغذية العلاجية',
-    handle: 'drmahersamy', logo: 'logos/color/dr-maher.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'drmahersamy', logo: 'logos/color/dr-maher.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DXuWsDuiE5J' },
       { ig: 'DYuu6BBIZcw' },
@@ -700,7 +701,7 @@ window.CLIENTS = [
   {
     id: 'dr-aya-abdelmonem', en: 'Dr. Aya Abd Elmonem', ar: 'د. آية عبدالمنعم',
     sectorEn: 'Dermatology & laser', sectorAr: 'جلدية وتجميل وليزر',
-    handle: '', logo: 'logos/color/dr-aya-abdelmonem.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-aya-abdelmonem.webp', logoType: 'mark',
     reels: [
       { ig: 'DYPX3YzipQ3' },
       { ig: 'DZU6qmqjqpl' },
@@ -715,7 +716,7 @@ window.CLIENTS = [
   {
     id: 'dr-noha', en: 'Dr. Noha Ashour', ar: 'د. نهى عاشور',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-noha.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-noha.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DYZ0QO5KnRB' },
       { ig: 'Dak_LTUgXW7' },
@@ -729,7 +730,7 @@ window.CLIENTS = [
   {
     id: 'dr-ayman', en: 'Dr. Ayman Amer', ar: 'د. أيمن عامر',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-ayman.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-ayman.webp', logoType: 'mark',
     reels: [
       { ig: 'DbV-vintgX4' },
       { ig: 'DNLvi7mND2Q' },
@@ -743,7 +744,7 @@ window.CLIENTS = [
   {
     id: 'dr-shaimaa', en: 'Dr. Shaimaa Saad', ar: 'د. شيماء سعد',
     sectorEn: 'Dermatology', sectorAr: 'جلدية',
-    handle: 'drshaimaa.saad', logo: 'logos/color/dr-shaimaa.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'drshaimaa.saad', logo: 'logos/color/dr-shaimaa.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DX1xtQJIM-O' },
       { ig: 'DX_-HGmIo2Q' },
@@ -754,7 +755,7 @@ window.CLIENTS = [
   {
     id: 'dr-nabil', en: 'Dr. Nabil Mokhtar', ar: 'د. نبيل مختار',
     sectorEn: 'Plastic surgery', sectorAr: 'جراحة التجميل',
-    handle: 'nabilmokhtar.md', logo: 'logos/color/dr-nabil.png?v=4', logoType: 'mark',
+    handle: 'nabilmokhtar.md', logo: 'logos/color/dr-nabil.webp', logoType: 'mark',
     reels: [
       { ig: 'DWfBEvQDckI' },
       { ig: 'DWW6QK3jSg-' },
@@ -771,7 +772,7 @@ window.CLIENTS = [
   {
     id: 'dr-rasha', en: 'Dr. Rasha Fouda', ar: 'د. رشا فودة',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-rasha.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-rasha.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DXRwoxFiYxX' },
       { ig: 'DWj1gymOmgj' },
@@ -794,7 +795,7 @@ window.CLIENTS = [
   {
     id: 'elwedad', en: 'Elwedad Clinic', ar: 'عيادة الوداد',
     sectorEn: 'Aesthetic clinic', sectorAr: 'عيادة تجميل',
-    handle: '', logo: 'logos/color/elwedad.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/elwedad.webp', logoType: 'mark',
     reels: [
       { ig: 'DS-jeI1DhUS' },
       { ig: 'DT-3m2zkydg' },
@@ -817,7 +818,7 @@ window.CLIENTS = [
   {
     id: 'dr-walaa-ahmed', en: 'Dr. Walaa Ahmed', ar: 'د. ولاء أحمد',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: 'dr.walaa.ahmed', logo: 'logos/color/dr-walaa-ahmed.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'dr.walaa.ahmed', logo: 'logos/color/dr-walaa-ahmed.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'Dc1V10hEoOW' },
       { ig: 'DcV_UFcgsB_' },
@@ -834,7 +835,7 @@ window.CLIENTS = [
   {
     id: 'arab-kb', en: 'ArabKB', ar: 'عرب كي بي',
     sectorEn: 'Korean beauty brands', sectorAr: 'منتجات تجميل كورية',
-    handle: 'arab_kb', logo: 'logos/color/arab-kb.png?v=4', logoType: 'mark', plate: '#8f8a8d',
+    handle: 'arab_kb', logo: 'logos/color/arab-kb.webp', logoType: 'mark', plate: '#8f8a8d',
     reels: [],
     designs: [
       { ig: 'DRSJzLECDEo' },
@@ -848,7 +849,7 @@ window.CLIENTS = [
   {
     id: 'dr-aya-kenany', en: 'Dr. Aya Kenany', ar: 'د. آية القناني',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-aya-kenany.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-aya-kenany.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [],
     designs: [
       { ig: 'DXMja2fCJ8V' },
@@ -861,7 +862,7 @@ window.CLIENTS = [
   {
     id: 'nadara', en: 'Nadara Clinics', ar: 'عيادات نضارة',
     sectorEn: 'Aesthetic clinics', sectorAr: 'عيادات تجميل',
-    handle: '', logo: 'logos/color/nadara.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/nadara.webp', logoType: 'mark',
     reels: [
       { ig: 'DgSlmXPCWVH' },
       { ig: 'DbIZCFhgLaO' },
@@ -883,7 +884,7 @@ window.CLIENTS = [
   {
     id: 'dr-yasmin', en: 'Dr. Yasmin Elmorsy', ar: 'د. ياسمين المرسي',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-yasmin.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-yasmin.webp', logoType: 'mark',
     reels: [
       { ig: 'DU00_1ZEo6W' },
       { ig: 'DUOGBMmEgra' },
@@ -900,7 +901,7 @@ window.CLIENTS = [
   {
     id: 'dr-bushra', en: 'Dr. Bushra Eldeeb', ar: 'د. بشرى الديب',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-bushra.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-bushra.webp', logoType: 'mark',
     reels: [
       { ig: 'DUllb_RDVw9' },
       { ig: 'DVtxzjYkTI4' },
@@ -915,7 +916,7 @@ window.CLIENTS = [
   {
     id: 'dr-dina', en: 'Dr. Dina Zakaria', ar: 'د. دينا زكريا',
     sectorEn: 'Dermatology', sectorAr: 'جلدية',
-    handle: '', logo: 'logos/color/dr-dina.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-dina.webp', logoType: 'mark',
     reels: [
       { ig: 'DRcmK02jDwO' },
       { ig: 'DNvwsGx2C1_' },
@@ -933,7 +934,7 @@ window.CLIENTS = [
   {
     id: 'dr-nermeen', en: 'Dr. Nermeen Sabry', ar: 'د. نيرمين صبري',
     sectorEn: 'Dermatology', sectorAr: 'جلدية',
-    handle: '', logo: 'logos/color/dr-nermeen.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-nermeen.webp', logoType: 'mark',
     reels: [
       { ig: 'DV6GHxPDFSC' },
       { ig: 'DVeS2wVDF_w' },
@@ -953,7 +954,7 @@ window.CLIENTS = [
   {
     id: 'dr-gado', en: 'Dr. Gado Dental Clinic', ar: 'عيادات د. محمد جادو',
     sectorEn: 'Dental clinic', sectorAr: 'عيادة أسنان',
-    handle: '', logo: 'logos/color/dr-gado.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-gado.webp', logoType: 'mark',
     reels: [
       { ig: 'DemQuSYoqi-' },
     ],
@@ -962,7 +963,7 @@ window.CLIENTS = [
   {
     id: 'smile-range', en: 'Smile Range Medical Complex', ar: 'مجمع مدى الابتسامة الطبي',
     sectorEn: 'Dental complex', sectorAr: 'مجمع أسنان',
-    handle: 'smilerange23', logo: 'logos/color/smile-range.png?v=4', logoType: 'mark',
+    handle: 'smilerange23', logo: 'logos/color/smile-range.webp', logoType: 'mark',
     reels: [
       { ig: 'DVrpzMJkpy3' },
       { ig: 'DWym4iFCOYv' },
@@ -979,7 +980,7 @@ window.CLIENTS = [
   {
     id: 'dr-elghawalby', en: 'Prof. Ahmed Elghawalby', ar: 'أ.د. أحمد الغوالبي',
     sectorEn: 'GI surgery & liver transplant', sectorAr: 'جراحة الجهاز الهضمي وزراعة الكبد',
-    handle: '', logo: 'logos/color/dr-elghawalby.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-elghawalby.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DZU_a-OCHAf' },
       { ig: 'DZqGkJYlDs5' },
@@ -1000,7 +1001,7 @@ window.CLIENTS = [
   {
     id: 'dawaak', en: 'Dawaak Medical Complex', ar: 'مجمع دوائك الطبي',
     sectorEn: 'Medical complex', sectorAr: 'مجمع طبي',
-    handle: '', logo: 'logos/color/dawaak.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dawaak.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'De9J-RjIKbh' },
       { ig: 'De9KVFPoq8j' },
@@ -1020,7 +1021,7 @@ window.CLIENTS = [
   {
     id: 'ivy', en: 'IVY Clinics', ar: 'عيادات آيفي',
     sectorEn: 'Clinics', sectorAr: 'عيادات',
-    handle: '', logo: 'logos/ivy.png', logoType: 'mark',
+    handle: '', logo: 'logos/ivy.webp', logoType: 'mark',
     reels: [
       { ig: 'DOtZ78ilb2m' },
       { ig: 'DOtVQ9Lkpcr' },
@@ -1037,7 +1038,7 @@ window.CLIENTS = [
   {
     id: 'sally-sharaf', en: 'Sally Sharaf Beauty Center', ar: 'سالي شرف بيوتي سنتر',
     sectorEn: 'Beauty center & spa', sectorAr: 'مركز تجميل وسبا',
-    handle: '', logo: 'logos/color/sally-sharaf.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/sally-sharaf.webp', logoType: 'mark',
     reels: [
       { ig: 'DRfelyRCF_2' },
       { ig: 'DPzceE5iIai' },
@@ -1051,7 +1052,7 @@ window.CLIENTS = [
   {
     id: 'alwadi', en: 'Al Wadi Capital Developments', ar: 'الوادي كابيتال للتطوير العقاري',
     sectorEn: 'Real estate', sectorAr: 'تطوير عقاري',
-    handle: 'alwadi.capital.developments', logo: 'logos/color/alwadi.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: 'alwadi.capital.developments', logo: 'logos/color/alwadi.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DcrPZoXOBRK' },
     ],
@@ -1063,7 +1064,7 @@ window.CLIENTS = [
   {
     id: 'omar-center', en: 'Dr. Omar El-Banhawy Center', ar: 'مركز الدكتور عمر البنهاوي',
     sectorEn: 'ENT', sectorAr: 'أنف وأذن وحنجرة',
-    handle: '', logo: 'logos/color/omar-center.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/omar-center.webp', logoType: 'mark',
     reels: [
       { fb: 'https://www.facebook.com/reel/1159302432274500/' },
       { fb: 'https://www.facebook.com/reel/1522382685451248/' },
@@ -1074,7 +1075,7 @@ window.CLIENTS = [
   {
     id: 'dr-esraa-eshreen', en: 'Dr. Esraa Eshreen', ar: 'د. إسراء عشرين',
     sectorEn: 'Dermatology & cosmetology', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-esraa-eshreen.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-esraa-eshreen.webp', logoType: 'mark',
     reels: [
       { ig: 'DBwK2IdIljX' },
       { ig: 'C-dcQKlNLVJ' },
@@ -1090,7 +1091,7 @@ window.CLIENTS = [
   {
     id: 'dr-eman', en: 'Dr. Eman Habib', ar: 'د. إيمان حبيب',
     sectorEn: 'Dermatology', sectorAr: 'جلدية',
-    handle: '', logo: 'logos/color/dr-eman.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-eman.webp', logoType: 'mark',
     reels: [
       { ig: 'C74avmnh1I6MKt6k13h-EsXFCb-kmH41zcNoqI0' },
       { ig: 'C8KlDSFojyTXCxvZ1LfYkTHqG5bC8R3Ygu3OrI0' },
@@ -1106,7 +1107,7 @@ window.CLIENTS = [
   {
     id: 'dr-sara', en: 'Dr. Sara Eltahry', ar: 'د. سارة الطاهري',
     sectorEn: 'Dermatology & cosmetology', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-sara.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-sara.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [],
     designs: [
       { ig: 'DCUNjTmPvrD' },
@@ -1119,7 +1120,7 @@ window.CLIENTS = [
   {
     id: 'dr-doha', en: 'Dr. Doha Yasser', ar: 'د. ضحى ياسر',
     sectorEn: 'Dermatology & cosmetology', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-doha.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-doha.webp', logoType: 'mark',
     reels: [
       { ig: 'DHY-qlIo_y-' },
       { ig: 'DCJ_t9KNrpu' },
@@ -1137,7 +1138,7 @@ window.CLIENTS = [
   {
     id: 'dr-mostafa', en: 'Dr. Mostafa Amin', ar: 'د. مصطفى أمين',
     sectorEn: 'Dermatology', sectorAr: 'جلدية',
-    handle: '', logo: 'logos/color/dr-mostafa.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/dr-mostafa.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DGoPYgVurhT' },
       { ig: 'DGjSOmEKugK' },
@@ -1153,7 +1154,7 @@ window.CLIENTS = [
   {
     id: 'dr-aya-aysar', en: 'Dr. Aya Aysar', ar: 'د. آية أيسر',
     sectorEn: 'Dermatology & aesthetics', sectorAr: 'جلدية وتجميل',
-    handle: '', logo: 'logos/color/dr-aya-aysar.png?v=4', logoType: 'mark',
+    handle: '', logo: 'logos/color/dr-aya-aysar.webp', logoType: 'mark',
     reels: [
       { ig: 'DLAPKg_IuKV' },
       { ig: 'DJEdIXFoHCk' },
@@ -1171,7 +1172,7 @@ window.CLIENTS = [
   {
     id: 'cairo-esthetic', en: 'Cairo Esthetic Center', ar: 'مركز القاهرة للتجميل',
     sectorEn: 'Aesthetic & laser center', sectorAr: 'مركز تجميل وليزر',
-    handle: '', logo: 'logos/color/cairo-esthetic.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/cairo-esthetic.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DRm0MEdilxd' },
       { ig: 'DSC4eA4kfjU' },
@@ -1183,7 +1184,7 @@ window.CLIENTS = [
   {
     id: 'candles', en: 'Candles Clinics', ar: 'عيادات كاندلز',
     sectorEn: 'Aesthetic clinics', sectorAr: 'عيادات تجميل',
-    handle: '', logo: 'logos/color/candles.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/candles.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DRaRvzDjuPk' },
       { ig: 'DRcLPUMjJKZ' },
@@ -1202,7 +1203,7 @@ window.CLIENTS = [
   {
     id: 'petamo', en: 'Petamo Clinic', ar: 'عيادة بيتامو',
     sectorEn: 'Hair & skin clinic', sectorAr: 'عيادة شعر وبشرة',
-    handle: '', logo: 'logos/color/petamo.png?v=4', logoType: 'mark', plate: '#f4f1ec',
+    handle: '', logo: 'logos/color/petamo.webp', logoType: 'mark', plate: '#f4f1ec',
     reels: [
       { ig: 'DYC0lvsMCbd' },
       { ig: 'DYKkUwssxDx' },
@@ -1213,7 +1214,7 @@ window.CLIENTS = [
   {
     id: 'dr-nagla', en: 'Dr. Nagla Shalapy', ar: 'د. نجلاء شلبي',
     sectorEn: 'Healthcare', sectorAr: 'رعاية صحية',
-    handle: 'dr.nagla_shalapy', logo: 'logos/dr-nagla.png', logoType: 'mark',
+    handle: 'dr.nagla_shalapy', logo: 'logos/dr-nagla.webp', logoType: 'mark',
     reels: [
       { ig: 'DKHq33MogaC' },
       { ig: 'DKXJ2EaIwfa' },
@@ -1239,7 +1240,7 @@ window.CLIENTS = [
   {
     id: 'dr-ghalia', en: 'Dr. Ghalia El-Desoki', ar: 'د. غالية الدسوقي',
     sectorEn: 'Healthcare', sectorAr: 'رعاية صحية',
-    handle: '', logo: 'logos/dr-ghalia.png', logoType: 'mark',
+    handle: '', logo: 'logos/dr-ghalia.webp', logoType: 'mark',
     reels: [
       { ig: 'DNV56lrtJ66' },
       { ig: 'DNBdGx3N2YI' },
@@ -1282,7 +1283,7 @@ window.CLIENTS = [
   {
     id: 'dr-fadl', en: 'Dr. Mohamed Fadl Clinics', ar: 'عيادات د. محمد فضل',
     sectorEn: 'Hair transplant & skin surgery', sectorAr: 'زراعة الشعر وجراحات الجلد',
-    handle: 'dr.mohamedfadl1', logo: 'logos/color/dr-fadl.png?v=4', logoType: 'mark',
+    handle: 'dr.mohamedfadl1', logo: 'logos/color/dr-fadl.webp', logoType: 'mark',
     reels: [
       { ig: 'DgVVTnZBCVq' },
       { ig: 'Df7VWenxB_y' },
@@ -1308,7 +1309,7 @@ window.CLIENTS = [
   {
     id: 'foly', en: 'Foly Academy', ar: 'فولي أكاديمي',
     sectorEn: 'Sports academy', sectorAr: 'أكاديمية رياضية',
-    handle: 'foly.academy', logo: 'logos/color/foly.png?v=4', logoType: 'mark',
+    handle: 'foly.academy', logo: 'logos/color/foly.webp', logoType: 'mark',
     reels: [
       { ig: 'DgvMcmgDj_k' },
       { ig: 'Dgpmh5-DSes' },
