@@ -108,6 +108,15 @@
     line-height: 1.5;
     font-weight: 400;
 }
+/* Computers: a band in the page, not a pinned screen (js/zone.js opens it by itself) */
+@media (orientation: landscape) {
+    .zone-live .zone-track { height: auto; }
+    .zone-live .zone-pin { position: relative; height: max(66vh, 400px); }
+    .zone-live .zone-say { padding-top: 0; gap: clamp(14px, 2.6vh, 28px); }
+    .zone-live .zone-line { font-size: clamp(2.3rem, min(5.2vw, 10vh), 5rem); }
+    .zone-live .zone-body { margin-top: -2px; }
+}
+
 .zone .zone-story { max-width: 35em; text-align: center; text-wrap: balance; }
 [lang="ar"] .zone-story { line-height: 1.75; }
 

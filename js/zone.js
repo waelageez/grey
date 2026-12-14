@@ -12,6 +12,7 @@
 
     function update() {
         queued = false;
+        if (band.matches) return;
         const room = track.offsetHeight - pin.offsetHeight;
         const done = -track.getBoundingClientRect().top / room;      // 0 when pinned, 1 when released
         document.documentElement.classList.toggle('zone-quiet', done > -.4 && verse.getBoundingClientRect().bottom > 0);
@@ -20,11 +21,40 @@
         zone.style.setProperty('--q', ramp(done, .33, .56).toFixed(4));
         zone.style.setProperty('--r', ramp(done, .5, .72).toFixed(4));
     }
+    /* On computers nothing is pinned and nothing extra has to be scrolled: the band of black and white is
+       part of the page, and the grey opens by itself, once, as soon as it is in view. */
+    const band = matchMedia('(orientation: landscape)');
+    const set = (name, value) => zone.style.setProperty(name, value.toFixed(4));
+    let opened = false;
+    function openGrey() {
+        if (opened) return;
+        opened = true;
+        let from = 0;
+        requestAnimationFrame(function step(now) {
+            if (!band.matches) return update();
+            from = from || now;
+            const s = (now - from) / 1000;                           // .7 s of plain black and white first
+            set('--p', ramp(s, .7, 2.1));
+            set('--q', ramp(s, 1.5, 2.3));
+            set('--r', ramp(s, 2, 2.8));
+            if (s < 2.8) requestAnimationFrame(step);
+        });
+    }
+    function layout() {
+        const v = opened ? 1 : 0;
+        if (band.matches) { set('--p', v); set('--q', v); set('--r', v); } else update();
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+        if (band.matches && e.intersectionRatio >= .6) openGrey();
+    }, { threshold: [0, .6] }).observe(pin);
+    else opened = true;
+    band.addEventListener('change', layout);
+
     function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
 
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
-    update();
+    layout();
 
     /* ── The team photo, through the Grey name ──
        The name is cut out of the grey page and the team moves behind its letters. Once the photo is in view
