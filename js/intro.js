@@ -4,7 +4,7 @@
    The 3D flight itself lives in scene3d.js. This file loads first and works without it,
    so the logo and buttons always appear, even if WebGL or the CDN is unavailable.
 
-   Plays once per visit (per browser tab). To see it again: add ?intro to the address.
+   Plays once per visit (per browser tab), and every time the logo or a Home link is pressed (js/header.js).
    Not played for reduced motion, or when a link lands further down the page.
    ═══════════════════════════════════════════ */
 (function () {
@@ -20,7 +20,15 @@
 
     let seen = false;
     try { seen = sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}
-    const forced = new URLSearchParams(location.search).has('intro');
+    let forced = new URLSearchParams(location.search).has('intro');
+    try {
+        if (sessionStorage.getItem('grey_intro_play')) {             // Home was pressed on this page
+            sessionStorage.removeItem('grey_intro_play');
+            forced = true;
+            history.scrollRestoration = 'manual';
+            scrollTo({ top: 0, behavior: 'instant' });
+        }
+    } catch (e) {}
     const midPage = (location.hash && location.hash !== '#home') || scrollY > 80;
 
     const intro = window.GreyIntro = {
@@ -44,6 +52,7 @@
         intro.done = true;
         try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
         root.classList.remove('intro-on');
+        history.scrollRestoration = 'auto';
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('keydown', onKey);
         hero.removeEventListener('pointerdown', skip);

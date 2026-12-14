@@ -1,7 +1,7 @@
-/* The films on the home page (css/pair.css). The two under the main one play without sound and without end, only
+/* The films on the home page (css/pair.css). The two under the main one, and on phones the main one too, play without sound and without end, only
    while they are on the screen. Computers get them in 1080, phones in 720 (more than a phone's screen can show). */
 (function () {
-    const films = [...document.querySelectorAll('.pair-film')];
+    const films = [...document.querySelectorAll('.pair-film, .rp-mobile-thumb')];
     if (films.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const size = matchMedia('(max-width: 767px)').matches ? 720 : 1080;
         const load = (film) => {
@@ -12,7 +12,7 @@
             v.tabIndex = -1;
             v.disablePictureInPicture = true;
             v.setAttribute('aria-hidden', 'true');
-            v.src = `${film.dataset.loop}-${size}.mp4`;
+            v.src = film.dataset.file || `${film.dataset.loop}-${size}.mp4`;
             v.addEventListener('playing', () => film.classList.add('moving'), { once: true });
             film.querySelector('img').after(v);
             return (film.loop = v);

@@ -647,15 +647,13 @@ textarea:focus {
     display: none;
   }
 
-  /* Show the YouTube thumbnail as a static background instead */
+  /* Show the silent loop instead (css/pair.css, js/pair.js) */
   .rp-mobile-thumb {
     display: block;
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-image: url('https://img.youtube.com/vi/ZhiaRtLEqsE/maxresdefault.jpg');
-    background-size: cover;
-    background-position: center;
+    background: #060606;
     pointer-events: none;
   }
 

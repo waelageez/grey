@@ -56,6 +56,31 @@
     new MutationObserver(() => requestAnimationFrame(underline)).observe(root, { attributes: true, attributeFilter: ['lang'] });
     if (document.fonts) document.fonts.ready.then(underline);
 
+    /* ── Home ──
+       The logo and every Home link play the tunnel again (js/intro.js), from any page. */
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target === '_blank') return;
+        const to = new URL(a.href, location.href);
+        if (to.origin !== location.origin || !/^\/(index(\.html)?)?$/.test(to.pathname) || (to.hash && to.hash !== '#home')) return;
+        try { sessionStorage.removeItem('grey_intro_seen'); } catch (err) {}
+        const intro = window.GreyIntro;
+        if (!intro || intro.reduced) return;                         // another page: the link opens the home page as usual
+        e.preventDefault();
+        e.stopPropagation();
+        if (!intro.done) return;                                     // it is playing already
+        const dark = document.createElement('div');                  // into the dark, and the tunnel begins
+        dark.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;opacity:0;transition:opacity .3s';
+        document.body.append(dark);
+        requestAnimationFrame(() => requestAnimationFrame(() => { dark.style.opacity = 1; }));
+        setTimeout(() => {
+            try { sessionStorage.setItem('grey_intro_play', '1'); } catch (err) {}
+            history.replaceState(null, '', location.pathname);
+            history.scrollRestoration = 'manual';                    // start at the top, not where the visitor was
+            location.reload();
+        }, 330);
+    }, true);
+
     /* ── The menu ── */
     function set(on) {
         if (on === open()) return;
