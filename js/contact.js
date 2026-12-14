@@ -1,105 +1,72 @@
-const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-const mobileMenu = document.getElementById("mobile-menu");
+/* The contact form. It sends in the background and answers on the page.
+   Without this script the form still sends, through FormSubmit's own page.
+   Everything else on the page (menu, scrolling, language) is in main.js. */
+(function () {
+  const form = document.getElementById("contact-form");
+  const success = document.getElementById("success-message");
+  const error = document.getElementById("error-message");
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  /* only this address of FormSubmit may answer a script */
+  const address = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
 
-mobileMenuBtn.addEventListener("click", () => {
-  mobileMenu.classList.toggle("hidden");
-});
+  const show = (box) => {
+    [success, error].forEach((el) => el.classList.toggle("hidden", el !== box));
+    if (box) box.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
 
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => {
-    document.body.style.opacity = "1";
-  }, 100);
-});
+  /* FormSubmit is sometimes unreachable for a moment: try twice. A slow answer is not tried again,
+     because the message may already have gone. */
+  async function send(tries) {
+    const slow = new AbortController();
+    const timer = setTimeout(() => slow.abort(), 25000);
+    let answer;
+    try {
+      answer = await fetch(address, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: slow.signal,
+      });
+      if (answer.status >= 500) throw new Error("FormSubmit " + answer.status);
+    } catch (problem) {
+      if (slow.signal.aborted || tries < 2) throw problem;
+      await new Promise((again) => setTimeout(again, 1500));
+      return send(tries - 1);
+    } finally {
+      clearTimeout(timer);
+    }
+    const result = await answer.json();
+    if (!answer.ok || String(result.success) !== "true") throw new Error(result.message || answer.status);
+  }
 
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -50px 0px",
-};
+  /* if it still fails, the visitor can send the same words on WhatsApp */
+  function offerWhatsApp() {
+    const text = ["name", "email", "phone", "message"].map((id) => form.elements[id].value.trim()).filter(Boolean).join("\n");
+    document.getElementById("error-whatsapp").href = "https://wa.me/966565264415?text=" + encodeURIComponent(text);
+  }
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("active");
-    } else {
-      entry.target.classList.remove("active");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = document.documentElement.lang === "ar" ? "جارٍ الإرسال…" : "Sending…";
+    show(null);
+
+    try {
+      await send(2);
+      form.reset();
+      show(success);
+    } catch (problem) {
+      console.error("Contact form:", problem);
+      offerWhatsApp();
+      show(error); // what the visitor wrote stays in the form
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
     }
   });
-}, observerOptions);
 
-document.querySelectorAll(".reveal").forEach((el) => {
-  observer.observe(el);
-});
-
-const contactForm = document.getElementById("contact-form");
-const successMessage = document.getElementById("success-message");
-const errorMessage = document.getElementById("error-message");
-
-contactForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const formData = new FormData(contactForm);
-  const submitButton = contactForm.querySelector('button[type="submit"]');
-  const originalButtonText = submitButton.textContent;
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending...";
-
-  try {
-    const response = await fetch(contactForm.action, {
-      method: "POST",
-      body: formData,
-      headers: {
-        Accept: "application/json",
-      },
-    });
-
-    if (response.ok) {
-      successMessage.classList.remove("hidden");
-      errorMessage.classList.add("hidden");
-      contactForm.reset();
-
-      setTimeout(() => {
-        successMessage.classList.add("hidden");
-      }, 5000);
-    } else {
-      throw new Error("Form submission failed");
-    }
-  } catch (error) {
-    errorMessage.classList.remove("hidden");
-    successMessage.classList.add("hidden");
-
-    setTimeout(() => {
-      errorMessage.classList.add("hidden");
-    }, 5000);
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = originalButtonText;
-  }
-});
-
-const navbar = document.querySelector("nav");
-
-window.addEventListener("scroll", () => {
-  if (window.pageYOffset > 100) {
-    navbar.classList.add("shadow-lg");
-  } else {
-    navbar.classList.remove("shadow-lg");
-  }
-});
-
-const scrollToTopBtn = document.getElementById("scroll-to-top");
-
-window.addEventListener("scroll", () => {
-  if (window.pageYOffset > 300) {
-    scrollToTopBtn.classList.add("show");
-  } else {
-    scrollToTopBtn.classList.remove("show");
-  }
-});
-
-scrollToTopBtn.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-});
+  form.addEventListener("input", () => show(null));
+})();

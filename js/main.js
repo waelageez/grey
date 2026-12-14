@@ -15,9 +15,10 @@ mobileMenuLinks.forEach((link) => {
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
+    const id = this.getAttribute("href");
+    const target = id === "#" ? document.body : document.querySelector(id); // "#" is the top of the page
     if (target) {
-      const offsetTop = target.offsetTop - 100;
+      const offsetTop = Math.max(0, target.offsetTop - 100);
       window.scrollTo({
         top: offsetTop,
         behavior: "smooth",
@@ -664,6 +665,7 @@ const translations = {
     form_msg_ph: "Tell us about your project...",
     form_submit: "Send Message",
     form_success: "✓ Thank you! Your message has been sent successfully. We'll get back to you soon.",
+    form_whatsapp: "Send it on WhatsApp",
     form_error: "✗ Oops! Something went wrong. Please try again or email us directly.",
     contact_direct: "Or reach us directly:",
     portfolio_title: `<span style="color:#fef7f5;">Our</span> <span class="text-gradient">Portfolio</span>`,
@@ -799,6 +801,7 @@ const translations = {
     form_msg_ph: "أخبرنا عن مشروعك...",
     form_submit: "إرسال الرسالة",
     form_success: "✓ شكراً! تم إرسال رسالتك بنجاح. سنرد عليك قريباً.",
+    form_whatsapp: "أرسلها عبر واتساب",
     form_error: "✗ عذراً! حدث خطأ. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة.",
     contact_direct: "أو تواصل معنا مباشرة:",
     portfolio_title: `<span style="color:#fef7f5;">أعمالنا</span>`,
