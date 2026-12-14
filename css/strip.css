@@ -6,7 +6,6 @@
 .strip-head { width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); margin: 0 auto clamp(28px, 4.5vh, 48px); text-align: center; }
 .strip-head h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 [lang="ar"] .strip-head h2 { letter-spacing: 0; line-height: 1.35; }
-.strip-head p { margin-top: 10px; color: #cbc5c3; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; text-wrap: balance; }
 .strip-more { display: flex; justify-content: center; margin-top: clamp(28px, 4.5vh, 44px) !important; }
 
 .strip-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
