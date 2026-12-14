@@ -228,15 +228,16 @@
         }
         .reel-card.in { opacity: 1; transform: translateY(0) scale(1); }
 
-        /* ── Moving orange + white glow around EACH reel, all sides ── */
+        /* ── Moving orange + white glow: only on the card you point at (quiet border otherwise) ── */
         /* Soft blurred halo */
         .reel-card::before {
             content: ""; position: absolute; inset: -9px; z-index: -1;
             border-radius: 24px;
             background: conic-gradient(from var(--glow-ang),
                 #ff6a00, #ffffff, #ffb24d, #ff5400, #ffffff, #ff7a18, #ff6a00);
-            filter: blur(16px); opacity: 0.85;
-            animation: glowOrbit 4s linear infinite;
+            filter: blur(22px); opacity: 0; pointer-events: none;
+            transition: opacity 0.45s ease, transform 0.5s cubic-bezier(.2,.7,.2,1);
+            animation: glowOrbit 4s linear infinite paused;
         }
         /* Crisp travelling light ring hugging the video edge */
         .reel-card::after {
@@ -246,13 +247,17 @@
                 transparent, #ffffff, #ff8a1e, transparent 38%, #ff5e00, #ffffff, transparent 72%);
             -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
             -webkit-mask-composite: xor; mask-composite: exclude;
-            animation: glowOrbit 4s linear infinite;
+            opacity: 0; transition: opacity 0.45s ease, transform 0.5s cubic-bezier(.2,.7,.2,1);
+            animation: glowOrbit 4s linear infinite paused;
         }
-        /* Offset neighbours so the lights orbit out of phase */
-        .reel-card:nth-child(even)::before,
-        .reel-card:nth-child(even)::after { animation-delay: -2s; }
-        .reel-card:hover { z-index: 5; }
-        .reel-card:hover::before { inset: -13px; opacity: 1; filter: blur(22px); }
+        .reel-card:hover, .reel-card:focus-within { z-index: 5; }
+        .reel-card:hover::before, .reel-card:focus-within::before,
+        .reel-card:hover::after, .reel-card:focus-within::after {
+            opacity: 1; transform: translateY(-4px); animation-play-state: running;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reel-card::before, .reel-card::after { animation: none; }
+        }
 
         /* Borderless window — shows ONLY the video body of the reel.
            Header sits above, footer below, side gutters outside. */
@@ -261,9 +266,10 @@
             width: 100%; max-width: var(--reel-w);
             aspect-ratio: var(--reel-ar);
             overflow: hidden; border-radius: 14px; background: #000;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.14);
             transition: filter 0.5s ease, transform 0.5s cubic-bezier(.2,.7,.2,1);
         }
-        .reel-card:hover .reel-clip { transform: translateY(-4px); filter: brightness(1.06) saturate(1.05); }
+        .reel-card:hover .reel-clip, .reel-card:focus-within .reel-clip { transform: translateY(-4px); filter: brightness(1.06) saturate(1.05); }
 
         /* Over-widen + lift the Instagram iframe so the video fills
            the frame and all chrome falls outside it */
@@ -296,7 +302,19 @@
             box-shadow: none !important;
             background: #000 !important;
         }
+        /* Horizontal video: whole picture, centred, with Instagram's header and footer cut away */
+        .reel-card .reel-clip.is-wide iframe.instagram-media {
+            width: 100% !important; top: calc((100% - var(--wide-h)) / 2 - 54px) !important;
+            height: calc(var(--wide-h) + 254px) !important; clip-path: inset(55px 0 201px 0);
+        }
+        /* TikTok player / Facebook video: their own clean frame, just fill the window */
+        .reel-card .reel-clip iframe.ext,
+        #reel-modal-clip iframe.ext {
+            top: 0 !important; left: 0 !important; transform: none !important;
+            width: 100% !important; height: 100% !important;
+        }
 
+        .work-more { position: relative; z-index: 2; display: flex; justify-content: center; margin: -2rem 0 4rem; }
         /* Skeleton shimmer while the embed loads */
         .reel-skeleton {
             position: absolute; inset: 0; z-index: 0;
@@ -583,6 +601,9 @@
     </button>
 
     <!-- ═══════════ REELS DATA + RENDER ═══════════ -->
+    <!-- every client's reels (js/clients-data.js) join the list below, mixed -->
+    <script src="js/clients-data.js?v=16"></script>
+    <script src="js/work-mix.js?v=8"></script>
     <script>
         /* ───────────────────────────────────────────────
            Add a client reel by dropping a new object here.
@@ -620,10 +641,14 @@
             { id: 'DYuu6BBIZcw', client: 'Dr. Maher Samy', clientAr: 'د. ماهر سامي', handle: '@drmahersamy', tag: 'Nutrition' },
             // { id: 'XXXXXXXXXXX', client: 'Client Name', clientAr: 'اسم العميل', handle: '@handle', tag: 'Beauty' },
         ];
+        // Add every client's reels from js/clients-data.js, mixed in with the picks above
+        if (window.mixClientWork) REELS.splice(0, REELS.length, ...mixClientWork(REELS, 'reels'));
 
         const grid = document.getElementById('reels-grid');
 
         function embedMarkup(reel) {
+            const ext = window.extEmbedMarkup && extEmbedMarkup(reel);   // TikTok / Facebook
+            if (ext) return ext;
             if (reel.platform === 'tiktok') {
                 return `<div class="reel-skeleton"></div>
                     <iframe src="https://www.tiktok.com/embed/v2/${reel.id}"
@@ -691,6 +716,8 @@
             setTimeout(() => { modalClip.innerHTML = ''; }, 320);
         }
 
+        if (window.fitInstagram) fitInstagram(fitWideReel);   // horizontal videos (js/work-mix.js)
+
         function refreshTappable() {
             document.querySelectorAll('.reel-card').forEach((c) => {
                 c.classList.toggle('reels-tappable', isMobile());
@@ -730,6 +757,8 @@
             });
         }, { threshold: 0.5 });
         document.querySelectorAll('.rstat').forEach((s) => statObserver.observe(s));
+
+        if (window.pageWork) pageWork(grid, (card) => lazyObserver.observe(card));   // 24 at a time (js/work-mix.js)
     </script>
 
     <!-- Instagram embed engine -->
@@ -748,7 +777,7 @@
     </script>
 
     <!-- Shared site behaviour (nav, language, scroll-to-top) -->
-    <script src="js/main.js?v=14"></script>
+    <script src="js/main.js?v=15"></script>
     <script src="js/footer.js?v=1" defer></script>
     <script>
         /* Swap client names + active state when language toggles */

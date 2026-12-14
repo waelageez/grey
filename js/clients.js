@@ -169,6 +169,13 @@
     addEventListener('scroll', checkCards, { passive: true });
     addEventListener('resize', checkCards);
 
+    // Frame each Instagram post in its true shape once it reports it (js/work-mix.js)
+    if (window.fitInstagram) fitInstagram((card, ratio) => {
+        if (card.classList.contains('is-reel')) { fitWideReel(card, ratio); return; }
+        card.querySelector('.reel-clip').style.aspectRatio = ratio.toFixed(4);
+        card.style.setProperty('--reel-top', `-${INSTAGRAM_HEADER}px`);
+    });
+
     function renderHead() {
         const c = current, L = t();
         $('cl-logo').innerHTML = logoHtml(c);
