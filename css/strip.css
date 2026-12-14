@@ -1,5 +1,5 @@
-/* Reels on the home page: tall films side by side. All wait in grey; one at a time comes
-   alive in colour (js/strip.js). On upright screens it is a row to swipe. */
+/* Reels on the home page: tall films side by side. All wait a little in the shade; one at a time
+   lights up and plays (js/strip.js). On upright screens it is a row to swipe. */
 #reels.strip { --ink: #fef7f5; position: relative; min-height: 0; padding: clamp(64px, 10vh, 112px) 0; background: #0a0a0a; color: var(--ink); }
 .strip ::selection { background: #d5cfce; color: #111; }
 .strip h2, .strip p { margin: 0; }
@@ -12,12 +12,11 @@
 .strip-row li { min-width: 0; }
 .strip-film { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; overflow: hidden; background: #161515; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .strip .strip-film img, .strip-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; }
-/* the grey lies over the film and lifts, so the picture and the moving film change colour together */
-.strip-film::after { content: ""; position: absolute; inset: 0; background: #0a0a0a; opacity: .38; transition: opacity .6s; pointer-events: none; }
-.strip .strip-film img { opacity: 1 !important; filter: grayscale(1); transition: filter .7s !important; }
+/* the shade over the films that wait */
+.strip-film::after { content: ""; position: absolute; inset: 0; background: #0a0a0a; opacity: .42; transition: opacity .6s; pointer-events: none; }
+.strip .strip-film img { opacity: 1 !important; }
 .strip-film video { opacity: 0; transition: opacity .5s; }
 .strip-film.on::after { opacity: 0; }
-.strip .strip-film.on img { filter: none; }
 .strip-film.on.moving video { opacity: 1; }
 .strip-film:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 

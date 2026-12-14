@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Grey Agency - Creative Marketing Solutions</title>
-    <meta name="description"
-        content="Grey Agency - A modern creative marketing agency that transforms brands through strategic storytelling and innovative design.">
+    <title data-en="Grey Agency - Creative Marketing Solutions">وكالة غراي | حلول تسويق إبداعية</title>
+    <meta name="description" content="وكالة غراي: تسويق وهوية تجارية وإنتاج إعلامي في السعودية ومصر. نحوّل العلامات التجارية بالقصص والتصميم المبتكر.">
 
-    <link rel="icon" type="image/png" href="assets/images/grey logo 2.png">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <!-- The pages are written in Arabic; English only for a visitor who chose it (js/main.js) -->
+    <script>try { if (localStorage.getItem('grey_lang_choice') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}</script>
 
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -60,8 +63,8 @@
     <link rel="stylesheet" href="css/footer.css?v=3">
     <link rel="stylesheet" href="css/wormhole.css?v=14">
     <link rel="stylesheet" href="css/zone.css?v=9">
-    <link rel="stylesheet" href="css/billboard.css?v=2">
-    <link rel="stylesheet" href="css/strip.css?v=6">
+    <link rel="stylesheet" href="css/billboard.css?v=3">
+    <link rel="stylesheet" href="css/strip.css?v=7">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -72,18 +75,18 @@
         <div class="hd-in">
             <a class="hd-logo" href="#home" aria-label="Grey Agency"><i></i></a>
             <ul class="hd-links">
-                <li><a href="#about" data-i18n="nav_about">About</a></li>
-                <li><a href="#services" data-i18n="nav_services">Services</a></li>
-                <li><a href="#partners" data-i18n="nav_partners">Partners</a></li>
-                <li><a href="reels.html" data-i18n="nav_reels">Reels</a></li>
-                <li><a href="designs.html" data-i18n="nav_designs">Designs</a></li>
-                <li><a href="clients.html" data-i18n="nav_clients">Clients</a></li>
-                <li><a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="#services" data-i18n="nav_services">خدماتنا</a></li>
+                <li><a href="#partners" data-i18n="nav_partners">شركاؤنا</a></li>
+                <li><a href="reels.html" data-i18n="nav_reels">ريلز</a></li>
+                <li><a href="designs.html" data-i18n="nav_designs">التصاميم</a></li>
+                <li><a href="clients.html" data-i18n="nav_clients">عملاؤنا</a></li>
+                <li><a href="portfolio.html" data-i18n="nav_portfolio">أعمالنا</a></li>
             </ul>
             <div class="hd-end">
-                <button type="button" class="lang-toggle" aria-label="Switch language">عربي</button>
-                <a class="hd-talk" href="#contact" data-i18n="nav_contact">Contact Us</a>
-                <button type="button" class="hd-open" aria-expanded="false" aria-controls="menu"><b data-i18n="nav_menu">Menu</b><b data-i18n="nav_close">Close</b><i aria-hidden="true"></i></button>
+                <button type="button" class="lang-toggle" aria-label="Switch language">English</button>
+                <a class="hd-talk" href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+                <button type="button" class="hd-open" aria-expanded="false" aria-controls="menu"><b data-i18n="nav_menu">القائمة</b><b data-i18n="nav_close">إغلاق</b><i aria-hidden="true"></i></button>
             </div>
         </div>
     </nav>
@@ -91,18 +94,18 @@
         <div class="mn-grey"></div>
         <div class="mn-in">
             <ul>
-                <li style="--n: 0"><a href="#home" data-i18n="nav_home">Home</a></li>
-                <li style="--n: 1"><a href="#about" data-i18n="nav_about">About</a></li>
-                <li style="--n: 2"><a href="#services" data-i18n="nav_services">Services</a></li>
-                <li style="--n: 3"><a href="#partners" data-i18n="nav_partners">Partners</a></li>
-                <li style="--n: 4"><a href="reels.html" data-i18n="nav_reels">Reels</a></li>
-                <li style="--n: 5"><a href="designs.html" data-i18n="nav_designs">Designs</a></li>
-                <li style="--n: 6"><a href="clients.html" data-i18n="nav_clients">Clients</a></li>
-                <li style="--n: 7"><a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li style="--n: 0"><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li style="--n: 1"><a href="#about" data-i18n="nav_about">من نحن</a></li>
+                <li style="--n: 2"><a href="#services" data-i18n="nav_services">خدماتنا</a></li>
+                <li style="--n: 3"><a href="#partners" data-i18n="nav_partners">شركاؤنا</a></li>
+                <li style="--n: 4"><a href="reels.html" data-i18n="nav_reels">ريلز</a></li>
+                <li style="--n: 5"><a href="designs.html" data-i18n="nav_designs">التصاميم</a></li>
+                <li style="--n: 6"><a href="clients.html" data-i18n="nav_clients">عملاؤنا</a></li>
+                <li style="--n: 7"><a href="portfolio.html" data-i18n="nav_portfolio">أعمالنا</a></li>
             </ul>
             <div class="mn-end" style="--n: 8">
-                <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="cta_whatsapp">Chat on WhatsApp</span></a>
-                <a href="#contact" data-i18n="nav_contact">Contact Us</a>
+                <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="cta_whatsapp">تواصل عبر واتساب</span></a>
+                <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
             </div>
         </div>
     </div>
@@ -121,32 +124,32 @@
              pictures as in Services below; give a changed picture a new file name, so no old copy is shown.
              Order here = order in the tunnel. Timing is in js/scene3d.js. -->
         <div id="service-names" aria-hidden="true">
-            <p data-service="crew"><span class="lang-en">Media production</span><span class="lang-ar" lang="ar" style="display:none">الإنتاج الإعلامي</span></p>
-            <p data-service="social"><span class="lang-en">Digital marketing &amp; ads</span><span class="lang-ar" lang="ar" style="display:none">التسويق الرقمي والإعلانات</span></p>
-            <p data-service="brandset"><span class="lang-en">Branding &amp; design</span><span class="lang-ar" lang="ar" style="display:none">الهوية والتصميم</span></p>
-            <p data-service="devices"><span class="lang-en">Websites &amp; tools</span><span class="lang-ar" lang="ar" style="display:none">المواقع والأدوات</span></p>
-            <p data-service="training"><span class="lang-en">Training &amp; development</span><span class="lang-ar" lang="ar" style="display:none">التدريب والتطوير</span></p>
-            <p data-service="network"><span class="lang-en">Business solutions</span><span class="lang-ar" lang="ar" style="display:none">حلول الأعمال المتكاملة</span></p>
+            <p data-service="crew"><span class="lang-en" style="display:none">Media production</span><span class="lang-ar" lang="ar">الإنتاج الإعلامي</span></p>
+            <p data-service="social"><span class="lang-en" style="display:none">Digital marketing &amp; ads</span><span class="lang-ar" lang="ar">التسويق الرقمي والإعلانات</span></p>
+            <p data-service="brandset"><span class="lang-en" style="display:none">Branding &amp; design</span><span class="lang-ar" lang="ar">الهوية والتصميم</span></p>
+            <p data-service="devices"><span class="lang-en" style="display:none">Websites &amp; tools</span><span class="lang-ar" lang="ar">المواقع والأدوات</span></p>
+            <p data-service="training"><span class="lang-en" style="display:none">Training &amp; development</span><span class="lang-ar" lang="ar">التدريب والتطوير</span></p>
+            <p data-service="network"><span class="lang-en" style="display:none">Business solutions</span><span class="lang-ar" lang="ar">حلول الأعمال المتكاملة</span></p>
         </div>
 
         <!-- ── Cinematic Text Overlay ── -->
         <div id="text-stage">
-            <p id="slogan"><span data-i18n="cin_a1">A New</span> <span data-i18n="cin_a2">Perspective</span></p>
+            <p id="slogan"><span data-i18n="cin_a1">رؤية</span> <span data-i18n="cin_a2">جديدة</span></p>
         </div>
 
         <!-- ── Emergence Reveal ── -->
         <div id="logo-reveal">
-            <div class="bg-word" id="bgWord" data-i18n="hero_bg_word">STORIES</div>
+            <div class="bg-word" id="bgWord" data-i18n="hero_bg_word">قصص</div>
             <img id="hero-logo" src="assets/logo/grey-wordmark.webp" width="1283" height="358" alt="Grey">
             <div class="reveal-line" id="revLine"></div>
-            <div class="reveal-phrase phrase-top" id="ph1" data-i18n="hero_tagline_top">We Don't Create</div>
-            <div class="reveal-phrase phrase-bot" id="ph2" data-i18n="hero_tagline_bot">We Tell <span class="accent">Stories</span></div>
+            <div class="reveal-phrase phrase-top" id="ph1" data-i18n="hero_tagline_top">لا نصنع فحسب</div>
+            <div class="reveal-phrase phrase-bot" id="ph2" data-i18n="hero_tagline_bot">نحن نروي <span class="accent">القصص</span></div>
 
             <div class="reveal-cta-row" id="revCta">
                 <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"
-                   class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="hero_whatsapp">Chat on WhatsApp</span></a>
+                   class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="hero_whatsapp">تواصل عبر واتساب</span></a>
                 <a href="assets/pdf/Portfolio.pdf" download="Grey_Agency_Portfolio.pdf"
-                   class="cta-btn" data-i18n="hero_download">Download Portfolio</a>
+                   class="cta-btn" data-i18n="hero_download">تحميل ملف الأعمال</a>
             </div>
         </div>
 
@@ -160,7 +163,7 @@
 
     <!-- Skip the tunnel intro (shown only while it plays — js/intro.js) -->
     <button type="button" id="intro-skip">
-        <span class="lang-en">Skip intro</span><span class="lang-ar" lang="ar" style="display:none">تخطّي المقدمة</span>
+        <span class="lang-en" style="display:none">Skip intro</span><span class="lang-ar" lang="ar">تخطّي المقدمة</span>
     </button>
 
     <!-- ═══════════════════════════════════════
@@ -205,12 +208,12 @@
             <!-- Section label -->
             <div class="rp-label">
                 <span class="rp-label-rule"></span>
-                <span class="rp-label-text" data-i18n="rp_showreel">SHOWREEL &nbsp;·&nbsp; 2025</span>
+                <span class="rp-label-text" data-i18n="rp_showreel">أحدث أعمالنا &nbsp;·&nbsp; 2025</span>
                 <span class="rp-label-rule"></span>
             </div>
 
             <!-- Title — 3-D character cascade (English) -->
-            <h2 class="rp-title lang-en" aria-label="Recent Projects">
+            <h2 class="rp-title lang-en" aria-label="Recent Projects" style="display:none">
                 <span class="rp-word rp-word-light">
                     <span class="rp-c" style="--i:0">R</span><span class="rp-c" style="--i:1">E</span><span class="rp-c" style="--i:2">C</span><span class="rp-c" style="--i:3">E</span><span class="rp-c" style="--i:4">N</span><span class="rp-c" style="--i:5">T</span>
                 </span>
@@ -220,7 +223,7 @@
                 </span>
             </h2>
             <!-- Title — Arabic (word animation) -->
-            <h2 class="rp-title lang-ar" aria-label="أحدث مشاريعنا" style="display:none">
+            <h2 class="rp-title lang-ar" aria-label="أحدث مشاريعنا">
                 <span class="rp-word rp-word-light">
                     <span class="rp-c" style="--i:0">أحدث</span>
                 </span>
@@ -231,12 +234,12 @@
             </h2>
 
             <!-- Subtitle -->
-            <p class="rp-sub" data-i18n="rp_sub">Transforming visions into extraordinary stories</p>
+            <p class="rp-sub" data-i18n="rp_sub">نحوّل الأفكار إلى قصص استثنائية</p>
 
             <!-- Desktop: pulsing live indicator -->
             <div class="rp-live rp-desktop-only">
                 <span class="rp-live-dot"></span>
-                <span class="rp-live-label" data-i18n="rp_playing">PLAYING NOW</span>
+                <span class="rp-live-label" data-i18n="rp_playing">يُعرض الآن</span>
             </div>
 
             <!-- Mobile: tap-to-watch button (opens YouTube natively) -->
@@ -247,13 +250,13 @@
                         <path d="M8 5v14l11-7z"/>
                     </svg>
                 </span>
-                <span class="rp-watch-label" data-i18n="rp_watch">Watch Now</span>
+                <span class="rp-watch-label" data-i18n="rp_watch">شاهد الآن</span>
             </a>
         </div>
 
         <!-- Scroll cue -->
         <div class="rp-scroll-cue">
-            <span class="rp-scroll-label" data-i18n="rp_scroll">scroll</span>
+            <span class="rp-scroll-label" data-i18n="rp_scroll">اسحب</span>
             <div class="rp-scroll-bar"></div>
         </div>
     </section>
@@ -264,12 +267,12 @@
     <section id="about" class="zone">
         <div class="zone-track">
             <div class="zone-pin">
-                <p class="zone-half zone-black"><span data-i18n="zone_black">Some people see black.</span></p>
-                <p class="zone-half zone-white"><span data-i18n="zone_white">Some people see white.</span></p>
+                <p class="zone-half zone-black"><span data-i18n="zone_black">هناك من يرى الأمور سوداء.</span></p>
+                <p class="zone-half zone-white"><span data-i18n="zone_white">وهناك من يراها بيضاء.</span></p>
                 <div class="zone-fog" aria-hidden="true"></div>
                 <div class="zone-say">
-                    <h2 class="zone-line"><span data-i18n="zone_line">We work in the grey between them.</span></h2>
-                    <p class="zone-story" data-i18n="zone_story">Nothing in life is absolute. Every person carries more than one side, and every story changes with the angle you see it from. Grey was born from that idea.</p>
+                    <h2 class="zone-line"><span data-i18n="zone_line">ونحن نعمل في المنطقة الرمادية بينهما.</span></h2>
+                    <p class="zone-story" data-i18n="zone_story">لا شيء في الحياة مطلق. كل إنسان يحمل أكثر من جانب، وكل قصة تتغيّر بتغيّر الزاوية التي تراها منها. من هذه الفكرة وُلدت غراي.</p>
                 </div>
             </div>
         </div>
@@ -278,27 +281,27 @@
             <figure class="zone-verse">
                 <blockquote>
                     <p lang="ar" dir="rtl">﴿وَنَفْسٍ وَمَا سَوَّاهَا ۝٧ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ۝٨﴾</p>
-                    <p class="zone-translation lang-en">And by the soul and He who proportioned it, and inspired it with discernment of its wickedness and its righteousness.</p>
+                    <p class="zone-translation lang-en" style="display:none">And by the soul and He who proportioned it, and inspired it with discernment of its wickedness and its righteousness.</p>
                 </blockquote>
-                <figcaption data-i18n="zone_ref">Quran, Ash-Shams 91:7–8</figcaption>
+                <figcaption data-i18n="zone_ref">سورة الشمس، الآيتان ٧–٨</figcaption>
             </figure>
 
             <div class="zone-crew">
-                <img src="assets/images/about/crew-1.webp" width="683" height="1027" loading="lazy" data-i18n-alt="zone_alt1" alt="Two of our crew planning a shot beside the camera">
-                <img src="assets/images/about/crew-2.webp" width="684" height="1027" loading="lazy" data-i18n-alt="zone_alt2" alt="Our cameraman holding a stabilised camera">
-                <img src="assets/images/about/crew-3.webp" width="1070" height="1027" loading="lazy" data-i18n-alt="zone_alt3" alt="Our cameraman leaning in to frame a close shot">
+                <img src="assets/images/about/crew-1-colour.webp" width="683" height="1027" loading="lazy" data-i18n-alt="zone_alt1" alt="اثنان من طاقمنا يخططان للقطة بجانب الكاميرا">
+                <img src="assets/images/about/crew-2-colour.webp" width="684" height="1027" loading="lazy" data-i18n-alt="zone_alt2" alt="مصوّرنا يحمل كاميرا على مثبّت">
+                <img src="assets/images/about/crew-3-colour.webp" width="1070" height="1027" loading="lazy" data-i18n-alt="zone_alt3" alt="مصوّرنا ينحني لضبط لقطة قريبة">
             </div>
 
             <!-- from here the page is dark -->
             <div class="zone-night">
             <div class="zone-how">
                 <div>
-                    <h3 data-i18n="zone_how1_t">We look before we shoot.</h3>
-                    <p data-i18n="zone_how1_p">We learn why your business exists before we touch the brand. Then we study the market, the audience and the openings others walk past.</p>
+                    <h3 data-i18n="zone_how1_t">ننظر قبل أن نصوّر.</h3>
+                    <p data-i18n="zone_how1_p">نفهم دوافعك قبل أن نلمس علامتك التجارية، ثم ندرس السوق والجمهور والفرص التي يغفل عنها الآخرون.</p>
                 </div>
                 <div>
-                    <h3 data-i18n="zone_how2_t">Vision first, then skill.</h3>
-                    <p data-i18n="zone_how2_p">More than 25 specialists in marketing, branding and media production, chosen with care and professionally trained.</p>
+                    <h3 data-i18n="zone_how2_t">الرؤية أولاً، ثم المهارة.</h3>
+                    <p data-i18n="zone_how2_p">أكثر من 25 متخصصاً في التسويق والهوية التجارية والإنتاج الإعلامي، اخترناهم بعناية ودرّبناهم باحتراف.</p>
                 </div>
             </div>
 
@@ -307,14 +310,14 @@
             <div class="zone-team">
                 <picture>
                     <source media="(max-width: 767px)" srcset="assets/images/about/team-phone-full.webp" width="1565" height="1000">
-                    <img src="assets/images/about/team-wide-full.webp" width="2000" height="1000" loading="lazy" data-i18n-alt="zone_alt4" alt="People from the Grey team smiling together in the office">
+                    <img src="assets/images/about/team-wide-full.webp" width="2000" height="1000" loading="lazy" data-i18n-alt="zone_alt4" alt="أفراد من فريق غراي يبتسمون معاً في المكتب">
                 </picture>
             </div>
 
             <div class="zone-close">
-                <p data-i18n="zone_close">A new perspective is how we think.</p>
+                <p data-i18n="zone_close">الرؤية الجديدة هي طريقة تفكيرنا.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="zone_cta">Tell us your story</span></a>
+                    class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="zone_cta">احكِ لنا قصتك</span></a>
             </div>
             </div>
         </div>
@@ -329,46 +332,46 @@
              data-lift: brightens a dark picture in the list. -->
         <div class="bill-words">
             <div class="bill-item">
-                <h2 data-i18n="bill_title">Six services under one roof</h2>
-                <p data-i18n="bill_hint">Choose a service to see it.</p>
+                <h2 data-i18n="bill_title">ست خدمات تحت سقف واحد</h2>
+                <p data-i18n="bill_hint">اختر خدمة لتراها.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="crew" data-row="21%" data-slat="38%" data-focus="0.1" data-tall="0.04">
-                <h3 data-i18n="bill_media">Media production</h3>
-                <p data-i18n="bill_media_p">Films, ads, reels, podcasts, photography and events, with our own crew and kit on your location.</p>
+                <h3 data-i18n="bill_media">الإنتاج الإعلامي</h3>
+                <p data-i18n="bill_media_p">أفلام وإعلانات وريلز وبودكاست وتصوير فوتوغرافي وتغطية فعاليات، بطاقمنا ومعدّاتنا في موقعك.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_media" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="social" data-row="66%" data-focus="0.52">
-                <h3 data-i18n="bill_marketing">Digital marketing &amp; ads</h3>
-                <p data-i18n="bill_marketing_p">We run your accounts, content and paid campaigns, and keep improving the results.</p>
+                <h3 data-i18n="bill_marketing">التسويق الرقمي والإعلانات</h3>
+                <p data-i18n="bill_marketing_p">ندير حساباتك ونصنع محتواها، ونطلق حملاتك الممولة ونتابع نتائجها ونحسّنها باستمرار.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_marketing" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="brandset" data-row="52%" data-slat="85%" data-focus="0.62" data-lift="1.25">
-                <h3 data-i18n="bill_branding">Branding &amp; design</h3>
-                <p data-i18n="bill_branding_p">Full visual identities, creative campaigns, print, packaging and giveaways, down to the last detail.</p>
+                <h3 data-i18n="bill_branding">الهوية والتصميم</h3>
+                <p data-i18n="bill_branding_p">هويات بصرية كاملة وحملات إبداعية ومطبوعات وتغليف وهدايا ترويجية، حتى آخر تفصيلة.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_branding" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="devices" data-row="46%" data-slat="40%" data-focus="0.42">
-                <h3 data-i18n="bill_web">Websites &amp; tools</h3>
-                <p data-i18n="bill_web_p">Websites, stores, apps and business systems built around what you need.</p>
+                <h3 data-i18n="bill_web">المواقع والأدوات</h3>
+                <p data-i18n="bill_web_p">مواقع ومتاجر وتطبيقات وأنظمة أعمال تُبنى على احتياجك.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_web" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="training" data-row="73%" data-lift="1.5">
-                <h3 data-i18n="bill_training">Training &amp; development</h3>
-                <p data-i18n="bill_training_p">Hands-on programmes for marketing, media and production teams.</p>
+                <h3 data-i18n="bill_training">التدريب والتطوير</h3>
+                <p data-i18n="bill_training_p">برامج تدريبية عملية لفرق التسويق والإعلام والإنتاج.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_training" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
             <div class="bill-item" data-pic="network" data-row="54%" data-slat="60%" data-lift="1.2" data-focus="0.47">
-                <h3 data-i18n="bill_solutions">Business solutions</h3>
-                <p data-i18n="bill_solutions_p">IT and networks, logistics and supply chain, and market research.</p>
+                <h3 data-i18n="bill_solutions">حلول الأعمال المتكاملة</h3>
+                <p data-i18n="bill_solutions_p">تقنية المعلومات والشبكات، والخدمات اللوجستية وسلاسل الإمداد، وأبحاث السوق.</p>
                 <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_solutions" target="_blank" rel="noopener noreferrer"
-                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">Ask us on WhatsApp</span></a>
+                    class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
             </div>
         </div>
     </section>
@@ -378,7 +381,7 @@
     <section id="reels" class="strip">
         <div class="strip-head">
             <div>
-                <h2 data-i18n="strip_title">Reels people stop for.</h2>
+                <h2 data-i18n="strip_title">ريلز يتوقف عندها الناس.</h2>
             </div>
         </div>
         <ul class="strip-row">
@@ -425,19 +428,15 @@
                 </button>
             </li>
         </ul>
-        <p class="strip-more"><a href="reels.html" class="cta-btn" data-i18n="strip_all">See all reels</a></p>
+        <p class="strip-more"><a href="reels.html" class="cta-btn" data-i18n="strip_all">شاهد كل الريلز</a></p>
     </section>
 
     <section id="partners"
         class="py-20 sm:py-24 bg-dark overflow-hidden scroll-section opacity-0 transition-opacity duration-1000">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 reveal">
-                <h2 class="text-4xl sm:text-5xl font-bold mb-4" data-i18n="partners_heading">
-                    <span style="color: #fef7f5;">Our</span> <span class="text-gradient">Partners</span>
-                </h2>
-                <p class="text-lg max-w-2xl mx-auto" style="color: #6f6c6b;" data-i18n="partners_sub">
-                    Trusted by leading brands and professionals across industries
-                </p>
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4" data-i18n="partners_heading"><span style="color:#fef7f5;">شركاؤنا</span></h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color: #6f6c6b;" data-i18n="partners_sub">يثق بنا كبار العلامات التجارية والمحترفين في مختلف القطاعات</p>
             </div>
 
             <!-- All logos are white, trimmed and sized to look equally large: assets/images/partners/wall/.
@@ -534,21 +533,18 @@
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-4xl mx-auto text-center reveal">
                 <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-                    <span style="color: #fef7f5;" data-i18n="contact_h1">Ready to Elevate</span><br>
-                    <span class="text-gradient" data-i18n="contact_h2">Your Brand?</span>
+                    <span style="color: #fef7f5;" data-i18n="contact_h1">هل أنت مستعد للارتقاء</span><br>
+                    <span class="text-gradient" data-i18n="contact_h2">بعلامتك التجارية؟</span>
                 </h2>
-                <p class="text-xl mb-10 max-w-2xl mx-auto" style="color: #989494;" data-i18n="contact_body">
-                    Let's collaborate to create something extraordinary. Get in touch and let's discuss how we can help
-                    transform your brand into a legend.
-                </p>
+                <p class="text-xl mb-10 max-w-2xl mx-auto" style="color: #989494;" data-i18n="contact_body">دعنا نتعاون لنصنع شيئاً استثنائياً. تواصل معنا لنناقش كيف يمكننا مساعدتك في تحويل علامتك التجارية إلى أسطورة.</p>
                 <div class="cta-group">
                     <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"
-                        class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="cta_whatsapp">Chat on WhatsApp</span></a>
-                    <a href="contact.html" class="cta-btn cta-btn-lg" data-i18n="cta_touch">Get In Touch</a>
-                    <a href="portfolio.html" class="cta-btn cta-btn-lg" data-i18n="cta_portfolio">View Portfolio</a>
+                        class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="cta_whatsapp">تواصل عبر واتساب</span></a>
+                    <a href="contact.html" class="cta-btn cta-btn-lg" data-i18n="cta_touch">أرسل رسالة</a>
+                    <a href="portfolio.html" class="cta-btn cta-btn-lg" data-i18n="cta_portfolio">استعرض الأعمال</a>
                 </div>
                 <a href="assets/pdf/Portfolio.pdf" download="Grey_Agency_Portfolio.pdf"
-                    class="cta-text-link" data-i18n="cta_download">Download Portfolio</a>
+                    class="cta-text-link" data-i18n="cta_download">تحميل ملف الأعمال</a>
             </div>
         </div>
     </section>
@@ -556,9 +552,9 @@
     <footer class="gf">
         <div class="gf-in">
             <div class="gf-top">
-                <a class="gf-mark" href="#"><span data-i18n="footer_top">Grey Agency: back to top</span><i></i></a>
+                <a class="gf-mark" href="#"><span data-i18n="footer_top">وكالة غراي: العودة إلى الأعلى</span><i></i></a>
                 <div>
-                    <p class="gf-line" data-i18n="footer_tagline">Transforming brands through strategic creativity and innovative marketing solutions.</p>
+                    <p class="gf-line" data-i18n="footer_tagline">نحوّل العلامات التجارية من خلال الإبداع الاستراتيجي وحلول التسويق المبتكرة.</p>
                     <ul class="gf-social">
                         <li><a href="https://www.facebook.com/share/17qPzrv846/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li>
                         <li><a href="https://www.instagram.com/grey_agencyy?igsh=MXZvZzYzYXd5cXd1Mg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
@@ -570,25 +566,25 @@
             </div>
             <div class="gf-lists">
                 <div>
-                    <h3 data-i18n="footer_explore">Grey</h3>
+                    <h3 data-i18n="footer_explore">غراي</h3>
                     <ul>
-                        <li><a href="#home" data-i18n="footer_link_home">Home</a></li>
-                        <li><a href="#about" data-i18n="footer_link_about">About</a></li>
-                        <li><a href="#services" data-i18n="footer_link_services">Services</a></li>
-                        <li><a href="#partners" data-i18n="footer_link_partners">Partners</a></li>
+                        <li><a href="#home" data-i18n="footer_link_home">الرئيسية</a></li>
+                        <li><a href="#about" data-i18n="footer_link_about">من نحن</a></li>
+                        <li><a href="#services" data-i18n="footer_link_services">خدماتنا</a></li>
+                        <li><a href="#partners" data-i18n="footer_link_partners">شركاؤنا</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 data-i18n="footer_work">Our work</h3>
+                    <h3 data-i18n="footer_work">معرض الأعمال</h3>
                     <ul>
-                        <li><a href="reels.html" data-i18n="nav_reels">Reels</a></li>
-                        <li><a href="designs.html" data-i18n="nav_designs">Designs</a></li>
-                        <li><a href="clients.html" data-i18n="nav_clients">Clients</a></li>
-                        <li><a href="portfolio.html" data-i18n="footer_link_portfolio">Portfolio</a></li>
+                        <li><a href="reels.html" data-i18n="nav_reels">ريلز</a></li>
+                        <li><a href="designs.html" data-i18n="nav_designs">التصاميم</a></li>
+                        <li><a href="clients.html" data-i18n="nav_clients">عملاؤنا</a></li>
+                        <li><a href="portfolio.html" data-i18n="footer_link_portfolio">أعمالنا</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 data-i18n="footer_talk">Talk to us</h3>
+                    <h3 data-i18n="footer_talk">تواصل معنا</h3>
                     <ul>
                         <li><a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +966 56 526 4415"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><bdi dir="ltr">+966 56 526 4415</bdi></a></li>
                         <li><a href="https://wa.me/966564965702" data-wa="966564965702" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +966 56 496 5702"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><bdi dir="ltr">+966 56 496 5702</bdi></a></li>
@@ -597,18 +593,18 @@
                     </ul>
                 </div>
                 <div>
-                    <h3 data-i18n="footer_where">Where we are</h3>
+                    <h3 data-i18n="footer_where">أين نحن</h3>
                     <ul>
-                        <li data-i18n="city_cairo">Cairo</li>
-                        <li data-i18n="city_mansoura">Mansoura</li>
-                        <li data-i18n="city_riyadh">Riyadh</li>
-                        <li data-i18n="city_jeddah">Jeddah</li>
+                        <li data-i18n="city_cairo">القاهرة</li>
+                        <li data-i18n="city_mansoura">المنصورة</li>
+                        <li data-i18n="city_riyadh">الرياض</li>
+                        <li data-i18n="city_jeddah">جدة</li>
                     </ul>
                 </div>
             </div>
             <div class="gf-end">
                 <a href="mailto:info@greymarketingsolutions.com">info@greymarketingsolutions.com</a>
-                <p data-i18n="footer_copy">&copy; 2026 Grey Agency. All rights reserved.</p>
+                <p data-i18n="footer_copy">© 2026 وكالة غراي. جميع الحقوق محفوظة.</p>
             </div>
         </div>
     </footer>
@@ -622,12 +618,12 @@
     </button>
 
     <script src="js/header.js?v=2"></script>
-    <script src="js/main.js?v=19"></script>
+    <script src="js/main.js?v=20"></script>
     <script src="js/footer.js?v=1" defer></script>
 
     <script src="js/zone.js?v=6"></script>
     <script src="js/billboard.js?v=4"></script>
-    <script src="js/strip.js?v=3"></script>
+    <script src="js/strip.js?v=4"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
     <script src="js/intro.js?v=4"></script>

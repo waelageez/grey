@@ -6,4 +6,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
-    - /bin/cp -R *.html .htaccess css js fonts assets 3d $DEPLOYPATH
+    - /bin/cp -R *.html favicon.ico .htaccess css js fonts assets 3d $DEPLOYPATH

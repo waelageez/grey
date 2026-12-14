@@ -768,7 +768,7 @@ const translations = {
   },
 };
 
-let currentLang = "en";
+let currentLang = "ar";
 
 function applyLanguage(lang) {
   currentLang = lang;
@@ -826,8 +826,12 @@ function applyLanguage(lang) {
     btn.textContent = t.lang_btn;
   });
 
-  // Save to localStorage
-  try { localStorage.setItem("grey_lang", lang); } catch (e) {}
+  // Title of the tab: written in Arabic in the page, the English one beside it
+  const title = document.querySelector("title[data-en]");
+  if (title) {
+    title.dataset.ar = title.dataset.ar || title.textContent;
+    document.title = isAr ? title.dataset.ar : title.dataset.en;
+  }
 }
 
 (function initLangSwitcher() {
@@ -835,11 +839,13 @@ function applyLanguage(lang) {
   document.querySelectorAll(".lang-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       applyLanguage(currentLang === "en" ? "ar" : "en");
+      // only a choice is remembered (the old "grey_lang" was saved on every visit, chosen or not)
+      try { localStorage.setItem("grey_lang_choice", currentLang); } catch (e) {}
     });
   });
 
-  // Load saved preference
-  let saved = "en";
-  try { saved = localStorage.getItem("grey_lang") || "en"; } catch (e) {}
+  // Arabic, unless the visitor chose English before
+  let saved = "ar";
+  try { saved = localStorage.getItem("grey_lang_choice") || "ar"; } catch (e) {}
   applyLanguage(saved);
 })();

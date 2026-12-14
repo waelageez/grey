@@ -3,6 +3,7 @@
 !/.gitignore
 !/.htaccess
 !/*.html
+!/favicon.ico
 !/css/
 !/js/
 !/fonts/

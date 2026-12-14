@@ -1,4 +1,4 @@
-/* Reels on the home page (css/strip.css). Each film waits as a grey still. On wide screens a short silent
+/* Reels on the home page (css/strip.css). Each film waits as a still in the shade. On wide screens a short silent
    part of each plays in turn; on upright screens the one in the middle plays. A tap plays it from the start
    with sound. Only the film being shown is ever loaded. data-from: the second where its short part begins. */
 (function () {
