@@ -1,17 +1,3 @@
-const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-const mobileMenu = document.getElementById("mobile-menu");
-
-mobileMenuBtn.addEventListener("click", () => {
-  mobileMenu.classList.toggle("hidden");
-});
-
-const mobileMenuLinks = mobileMenu.querySelectorAll("a");
-mobileMenuLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.classList.add("hidden");
-  });
-});
-
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
     e.preventDefault();
@@ -67,43 +53,6 @@ document.querySelectorAll("section").forEach((section) => {
   // these manage their own animations — skip them here
   if (section.classList.contains("rp-section") || section.classList.contains("zone")) return;
   sectionObserver.observe(section);
-});
-
-let lastScroll = 0;
-const navbar = document.querySelector("nav");
-
-window.addEventListener("scroll", () => {
-  const currentScroll = window.pageYOffset;
-
-  if (currentScroll > 100) {
-    navbar.classList.add("shadow-lg");
-  } else {
-    navbar.classList.remove("shadow-lg");
-  }
-
-  lastScroll = currentScroll;
-});
-
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-link");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    if (window.pageYOffset >= sectionTop - 200) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navLinks.forEach((link) => {
-    link.classList.remove("text-primary", "border-b-2", "border-primary");
-    if (link.getAttribute("href") === `#${current}`) {
-      link.classList.add("text-primary", "border-b-2", "border-primary");
-    }
-  });
 });
 
 const scrollToTopBtn = document.getElementById("scroll-to-top");
@@ -541,6 +490,8 @@ const translations = {
     nav_services: "Services",
     nav_partners: "Partners",
     nav_portfolio: "Portfolio",
+    nav_menu: "Menu",
+    nav_close: "Close",
     nav_reels: "Reels",
     show_more: "Show more",
     nav_designs: "Designs",
@@ -681,6 +632,8 @@ const translations = {
     nav_services: "خدماتنا",
     nav_partners: "شركاؤنا",
     nav_portfolio: "أعمالنا",
+    nav_menu: "القائمة",
+    nav_close: "إغلاق",
     nav_reels: "ريلز",
     show_more: "عرض المزيد",
     nav_designs: "التصاميم",

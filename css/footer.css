@@ -51,8 +51,6 @@
     .gf-social a:hover { background: var(--paper); color: var(--ink); }
     .gf-lists li a:hover { text-decoration-color: currentColor; }
 }
-/* the menu's full-width shadow draws a line across the grey */
-#main-nav.shadow-lg { box-shadow: none !important; }
 /* the name is the way back to the top here, so the round "up" button steps aside */
 .foot-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 

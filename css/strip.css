@@ -3,12 +3,11 @@
 #reels.strip { --ink: #fef7f5; position: relative; min-height: 0; padding: clamp(64px, 10vh, 112px) 0; background: #0a0a0a; color: var(--ink); }
 .strip ::selection { background: #d5cfce; color: #111; }
 .strip h2, .strip p { margin: 0; }
-.strip-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 48px; width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); margin: 0 auto clamp(28px, 4.5vh, 48px); text-align: start; }
+.strip-head { width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); margin: 0 auto clamp(28px, 4.5vh, 48px); text-align: center; }
 .strip-head h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 [lang="ar"] .strip-head h2 { letter-spacing: 0; line-height: 1.35; }
-.strip-head p { margin-top: 10px; color: #cbc5c3; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; }
-
-.strip-more { display: none; }
+.strip-head p { margin-top: 10px; color: #cbc5c3; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; text-wrap: balance; }
+.strip-more { display: flex; justify-content: center; margin-top: clamp(28px, 4.5vh, 44px) !important; }
 
 .strip-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .strip-row li { min-width: 0; }
@@ -39,9 +38,6 @@
     .strip-row::-webkit-scrollbar { display: none; }
     .strip-row li { flex: 0 0 var(--film); scroll-snap-align: center; }
     .strip-film { border-radius: 10px; }
-    .strip-head { align-items: start; flex-direction: column; }
-    .strip-head .cta-btn { display: none; }
-    .strip-more { display: flex; justify-content: center; margin-top: 28px !important; }
     /* the round "up" button would sit on the sound button */
     .strip-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 }

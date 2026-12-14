@@ -96,12 +96,10 @@
 }
 
 /* ── On the grey ── */
-/* the menu's full-width shadow is invisible on black, but draws a line across the grey */
-#main-nav.shadow-lg { box-shadow: none !important; }
 .zone-body { position: relative; margin-top: -2px; background: var(--grey); padding: clamp(48px, 8vh, 96px) 0 clamp(140px, 24vh, 240px); }
 .zone-verse, .zone-how, .zone-close { width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px)); margin-inline: auto !important; }
 /* the last part of the pinned grey screen is empty: the page moves up over it */
-.zone-live .zone-body { padding-top: 0; margin-top: -11vh; }
+.zone-live .zone-body { padding-top: 0; margin-top: -14vh; }
 
 .zone-story {
     font-size: clamp(1.35rem, 2.5vw, 2.25rem);
@@ -111,7 +109,7 @@
 /* Computers: a band in the page, not a pinned screen (js/zone.js opens it by itself) */
 @media (orientation: landscape) {
     .zone-live .zone-track { height: auto; }
-    .zone-live .zone-pin { position: relative; height: max(66vh, 400px); }
+    .zone-live .zone-pin { position: relative; height: max(57vh, 380px); }
     .zone-live .zone-say { padding-top: 0; gap: clamp(14px, 2.6vh, 28px); }
     .zone-live .zone-line { font-size: clamp(2.3rem, min(5.2vw, 10vh), 5rem); }
     .zone-live .zone-body { margin-top: -2px; }
@@ -120,7 +118,12 @@
 .zone .zone-story { max-width: 35em; text-align: center; text-wrap: balance; }
 [lang="ar"] .zone-story { line-height: 1.75; }
 
-.zone-verse { padding-block: 0 clamp(56px, 9vh, 96px); text-align: center; }
+/* the same space above the verse as below it: --up takes back what the line above leaves free */
+.zone-verse { --up: 24px; padding-block: 0 clamp(56px, 9vh, 96px); text-align: center; }
+[lang="ar"] .zone-verse { --up: 20px; }
+@media (orientation: landscape) { [lang="ar"] .zone-verse { --up: 14px; } }
+@media (orientation: landscape) and (max-width: 1100px) { html .zone-verse { --up: 36px; } [lang="ar"] .zone-verse { --up: 26px; } }
+.zone-live .zone-verse { transform: translateY(calc(-1 * var(--up))); }
 .zone-verse [lang="ar"] {
     font-family: 'Amiri Quran', 'Amiri', serif;
     font-size: clamp(1.7rem, 3.7vw, 3.3rem);

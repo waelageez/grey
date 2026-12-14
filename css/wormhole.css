@@ -120,17 +120,6 @@
     opacity: 1; transform: translateY(0);
 }
 
-/* Main Navigation — always visible, even during the tunnel intro */
-#main-nav {
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity 1.5s ease;
-}
-#main-nav.show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
 /* ═══ MOBILE RESPONSIVE ═══ */
 @media (max-width: 768px) {
     #hero-logo { width: min(66vw, 380px); }
