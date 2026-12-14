@@ -211,7 +211,7 @@
             grid.innerHTML = '';   // stops any playing video
             detail.hidden = true;
             index.hidden = false;
-            document.title = 'Clients - Grey Agency';
+            document.title = document.documentElement.lang === 'ar' ? 'شركاؤنا | وكالة غراي' : 'Partners - Grey Agency';
             if (was) scrollTo(0, lastScroll);
         }
     }

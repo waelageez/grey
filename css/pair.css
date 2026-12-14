@@ -1,0 +1,17 @@
+/* Two more films under the main one on the home page (js/pair.js): silent, and they never stop.
+   Side by side on wide screens, one above the other on upright ones. */
+.pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding-block: 3px; background: #060606; }
+.pair-film { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; color: #fef7f5; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pair .pair-film img, .pair-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; opacity: 1 !important; transition: transform 1.6s cubic-bezier(.16, 1, .3, 1) !important; }
+.pair .pair-film video { opacity: 0 !important; transition: opacity .6s, transform 1.6s cubic-bezier(.16, 1, .3, 1) !important; }
+.pair .pair-film.moving video { opacity: 1 !important; }
+.pair-film::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, #000c, #0005 45%, #0000); pointer-events: none; }
+.pair-name { position: absolute; inset: auto 0 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 28px; padding: clamp(18px, 2.4vw, 44px); }
+.pair-name b { font-size: clamp(1.7rem, 3.1vw, 3.4rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+[lang="ar"] .pair-name b { letter-spacing: 0; line-height: 1.3; }
+.pair-watch { display: flex; align-items: center; gap: 10px; flex: none; padding-bottom: .45em; font-size: 1rem; font-weight: 600; }
+.pair-watch svg { width: 15px; height: 15px; fill: currentColor; }
+.pair-film:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+@media (hover: hover) and (pointer: fine) { .pair .pair-film:hover img, .pair .pair-film:hover video { transform: scale(1.035); } }
+@media (max-width: 767px) { .pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pair .pair-film img, .pair .pair-film video { transition: none !important; transform: none !important; } }

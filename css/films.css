@@ -4,16 +4,29 @@
 .films { --paper: #fef7f5; background: #050505; color: var(--paper); overflow: clip; }
 .films ::selection { background: #d5cfce; color: #111; }
 .films h1, .films h2, .films p { margin: 0; }
-.films-open { display: grid; place-items: center; min-height: 46vh; padding: 128px 20px 5vh; text-align: center; }
+.films-open { display: grid; place-content: center; justify-items: center; gap: clamp(26px, 4.6vh, 48px); min-height: 62vh; padding: 118px 20px 6vh; text-align: center; }
 .films-open h1 { max-width: 12em; font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 [lang="ar"] .films-open h1 { letter-spacing: 0; line-height: 1.3; }
+/* the studio's mark: a beam of light passes over it once, and it stays lit */
+.films-mark {
+    display: block;
+    width: clamp(150px, 15.5vw, 250px);
+    aspect-ratio: 1275 / 550;
+    background: linear-gradient(105deg, #fef7f5 0 38%, #fff 46%, #fff 52%, #4d4947 62%, #2f2c2b 100%) 100% 0 / 340% 100% no-repeat;
+    -webkit-mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat;
+    animation: films-beam 2.6s .5s cubic-bezier(.3, 0, .15, 1) forwards;
+}
+@keyframes films-beam { to { background-position: 0 0; } }
 
-.film { position: relative; margin: 0 0 clamp(64px, 13vh, 150px); }
+.film { position: relative; scroll-margin-top: 4vh; margin: 0 0 clamp(64px, 13vh, 150px); }
 /* the light of the screen in the room */
 .film-glow { position: absolute; inset: -9% -4%; z-index: 0; background-size: cover; background-position: center; filter: blur(70px) saturate(1.35); opacity: 0; transform: translateZ(0); transition: opacity 1.8s ease-out; pointer-events: none; }
 .film.lit .film-glow { opacity: .5; }
 .film-screen { position: relative; z-index: 1; width: min(100%, 92vh * 16 / 9); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; background: #000; clip-path: inset(17% 5%); transition: clip-path 1.5s cubic-bezier(.16, 1, .3, 1); }
 .film.lit .film-screen { clip-path: inset(0); }
+/* the edge of the screen: one fine line of light, not a frame */
+.film-screen::after { content: ""; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 1px #ffffff2e; pointer-events: none; }
 .film-still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .5s; }
 .films .film-still img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; opacity: 1 !important; filter: brightness(.3); transform: scale(1.09); transition: filter 1.7s ease-out, transform 2.4s cubic-bezier(.16, 1, .3, 1) !important; }
 .films .film.lit .film-still img { filter: none; transform: none; }
@@ -37,7 +50,8 @@
 [lang="ar"] .films-end h2 { letter-spacing: 0; line-height: 1.35; }
 
 @media (max-width: 700px) {
-    .films-open { min-height: 34vh; padding-top: 120px; }
+    .films-open { min-height: 48vh; padding-top: 112px; }
+    .film-screen::after { inset: 0 0 auto; aspect-ratio: 16 / 9; box-shadow: inset 0 1px 0 #ffffff2e, inset 0 -1px 0 #ffffff2e; }
     .film { margin-bottom: 76px; }
     .film-glow { filter: blur(42px) saturate(1.35); inset: -14% -8%; }
     /* a wide picture is small on a phone: its name and button stand under the screen */
@@ -56,6 +70,7 @@
 }
 @media (min-width: 701px) { .film-frame { position: absolute; inset: 0; } }
 @media (prefers-reduced-motion: reduce) {
+    .films-mark { animation: none; background: #fef7f5; }
     .film-screen, .film-frame, .film-glow, .films .film-still img { transition: none !important; }
 }
 /* nothing beside the play buttons: the logo in the footer leads back to the top */

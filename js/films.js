@@ -2,6 +2,15 @@
    YouTube, in data-player) is loaded only when its film is started, and leaves when the visitor has gone on. */
 (function () {
     const films = [...document.querySelectorAll('.film')];
+    // The players choose the quality by their own size: on a computer they get a true 1080 screen, fitted to the page.
+    const fit = (film) => {
+        const player = film.querySelector('iframe');
+        if (!player) return;
+        const box = film.querySelector('.film-screen').clientWidth, full = 1920 / (devicePixelRatio || 1);
+        player.style.cssText = innerWidth > 700 && box < full
+            ? `inset: 0 auto auto 0; width: ${full}px; height: ${full * 9 / 16}px; transform: scale(${box / full}); transform-origin: 0 0` : '';
+    };
+    addEventListener('resize', () => films.forEach(fit));
     const stop = (film) => {
         const player = film.querySelector('iframe');
         if (!player) return;
@@ -19,6 +28,7 @@
             player.allowFullscreen = true;
             player.referrerPolicy = 'strict-origin-when-cross-origin';
             film.querySelector('.film-screen').append(player);
+            fit(film);
             film.classList.add('playing', 'lit');
             player.focus();
             document.getElementById('main-nav').classList.add('away');   // nothing over the picture; it returns on scrolling up
@@ -30,4 +40,5 @@
         if (!e.isIntersecting && !document.fullscreenElement) stop(e.target);
     }), { threshold: [0, .45] });
     films.forEach((film) => lights.observe(film));
+    setTimeout(() => films[0].classList.add('lit'), 1700);           // the logo lights up first, then the first screen
 })();
