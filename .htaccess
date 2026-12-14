@@ -1,5 +1,8 @@
 Options -Indexes
 
+# "Our Work" became "Our Productions" (December 2026)
+Redirect 301 /portfolio.html /productions.html
+
 # Pages: browsers keep a copy but check for a newer one on every visit, so updates show at once.
 # CSS, JS and images keep their longer cache; their ?v= number changes when they do.
 <IfModule mod_headers.c>
