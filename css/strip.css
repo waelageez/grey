@@ -1,4 +1,4 @@
-/* Reels on the home page: five tall films side by side. All wait in grey; one at a time comes
+/* Reels on the home page: tall films side by side. All wait in grey; one at a time comes
    alive in colour (js/strip.js). On upright screens it is a row to swipe. */
 #reels.strip { --ink: #fef7f5; position: relative; min-height: 0; padding: clamp(64px, 10vh, 112px) 0; background: #0a0a0a; color: var(--ink); }
 .strip ::selection { background: #d5cfce; color: #111; }
@@ -10,7 +10,7 @@
 
 .strip-more { display: none; }
 
-.strip-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.strip-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .strip-row li { min-width: 0; }
 .strip-film { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; overflow: hidden; background: #161515; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .strip .strip-film img, .strip-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; }
@@ -21,6 +21,12 @@
 .strip-film.on::after { opacity: 0; }
 .strip .strip-film.on img { filter: none; }
 .strip-film.on.moving video { opacity: 1; }
+/* no film file: the cover breathes while its turn lasts, and a tap brings Instagram's own player */
+.strip .strip-film.on.cover img { animation: strip-near 7s ease-out both; }
+@keyframes strip-near { to { transform: scale(1.07); } }
+/* Instagram: a 54px header, then the film in a 4:5 box; this shows just the film */
+.strip-film iframe { position: absolute; top: calc(-55px - 2%); left: 50%; width: 150%; height: 230%; max-width: none; border: 0; transform: translateX(-50%); background: #000; }
+.strip-film.playing-insta .strip-sound, .strip-film.playing-insta .strip-run { display: none; }
 .strip-film:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 
 /* sound, and how far the film has run */
@@ -47,4 +53,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .strip-film::after, .strip .strip-film img, .strip-film video { transition: none !important; }
+    .strip .strip-film.on.cover img { animation: none; }
 }
