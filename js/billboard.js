@@ -5,12 +5,12 @@
     const box = document.getElementById('services');
     if (!box) return;
     const items = [...box.querySelectorAll('.bill-item')];          // [0] is the opening text, then the six
-    const services = items.slice(1).map((el) => ({ el, title: el.querySelector('h3'), pic: el.dataset.pic, focus: +(el.dataset.focus || .5), row: el.dataset.row || '50%', slat: el.dataset.slat || '50%', lift: el.dataset.lift || 1 }));
+    const services = items.slice(1).map((el) => ({ el, title: el.querySelector('h3'), pic: el.dataset.pic, focus: +(el.dataset.focus || .5), tall: +(el.dataset.tall || .5), row: el.dataset.row || '50%', slat: el.dataset.slat || '50%', lift: el.dataset.lift || 1 }));
     const N = services.length;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const phone = matchMedia('(max-width: 760px)');
     /* the tunnel's square pictures, except where this board has a better one */
-    const own = (i) => ({ web: 'web-square', solutions: 'solutions-wide' })[services[i].pic];
+    const own = (i) => ({ crew: 'crew-square', web: 'web-square', solutions: 'solutions-wide' })[services[i].pic];
     const square = (i) => (own(i) ? `assets/images/services/${own(i)}.webp` : `assets/images/intro/${services[i].pic}.webp`);
     const shape = (i) => (!phone.matches || services[i].pic === 'solutions' ? 2.5 : 1);
     const wide = (i) => `assets/images/services/${services[i].pic}-wide.webp`;
@@ -80,7 +80,7 @@
         }
         /* one picture cut across the six panels */
         const down = phone.matches, ratio = shape(i);
-        const w = Math.max(W, H * ratio), h = w / ratio, x = (W - w) * (down ? 1 : .5), y = (H - h) * (down ? .5 : services[i].focus), shift = place(slat.k) * slat.size;
+        const w = Math.max(W, H * ratio), h = w / ratio, x = (W - w) * (down ? 1 : .5), y = (H - h) * (down ? services[i].tall : services[i].focus), shift = place(slat.k) * slat.size;
         pic.style.backgroundImage = `url(${down ? square(i) : wide(i)})`;
         pic.style.backgroundSize = `${w}px ${h}px`;
         pic.style.backgroundPosition = `${x - (down ? 0 : shift)}px ${y - (down ? shift : 0)}px`;

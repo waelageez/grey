@@ -136,13 +136,17 @@
 [lang="ar"] .zone-how h3 { line-height: 1.45; }
 [lang="ar"] .zone-how p { line-height: 1.9; }
 
+/* the people behind the 25, right before the invitation to write to them */
+.zone-team { display: block; width: min(1200px, 100% - 2 * clamp(20px, 5vw, 72px)); margin: clamp(56px, 9vh, 110px) auto 0; }
+.zone-team img { display: block; width: 100%; height: auto; }
+
 .zone-close {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 32px 48px;
-    padding-top: clamp(88px, 15vh, 180px);
+    padding-top: clamp(44px, 7vh, 80px);
 }
 .zone-close p { flex: 1 1 10em; max-width: 12em; font-size: clamp(2.1rem, 5vw, 4.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 [lang="ar"] .zone-close p { letter-spacing: 0; line-height: 1.4; }
@@ -167,6 +171,7 @@
     .zone-crew img { flex: 1 1 40%; }
     .zone-crew img:last-child { order: -1; flex: 1 1 100%; }
     .zone-how { grid-template-columns: 1fr; gap: 48px; }
+    .zone-team { width: 100%; }
     .zone-close { flex-direction: column; align-items: stretch; }
     .zone-close p { flex: none; max-width: none; }
 }
