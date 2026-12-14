@@ -77,22 +77,14 @@
 .zone-live .zone-story { opacity: var(--r); transform: translateY(calc((1 - var(--r)) * 22px)); }
 .zone-line span { display: block; max-width: 13em; }
 
-/* Upright screens: black above, white below, and the grey opens like a horizon */
+/* Upright screens: also side by side, and the grey opens from the middle to both edges */
 @media (orientation: portrait) {
-    .zone-pin { grid-template-columns: 1fr; grid-auto-rows: auto; }
-    .zone-half { min-height: 220px; font-size: clamp(2rem, 8.8vw, 3.4rem); font-weight: 700; }
+    .zone-half { min-height: 300px; padding-inline: 14px; font-size: clamp(1.6rem, 7.6vw, 3.4rem); font-weight: 700; }
     /* the words give the block its height, so no screen is ever larger than what is written on it */
-    .zone-live .zone-pin { grid-template-rows: 1fr 1fr; min-height: 440px; }
+    .zone-live .zone-pin { min-height: 420px; }
     .zone-live .zone-black { grid-area: 1 / 1; }
-    .zone-live .zone-white { grid-area: 2 / 1; }
-    .zone-live .zone-say { grid-area: 1 / 1 / 3 / 2; position: relative; gap: 20px; padding-block: 52px 12px; }
-    .zone-live .zone-black span, [dir="rtl"] .zone-live .zone-black span { transform: translateY(calc(var(--p) * -120px)); }
-    .zone-live .zone-white span, [dir="rtl"] .zone-live .zone-white span { transform: translateY(calc(var(--p) * 120px)); }
-    .zone-live .zone-fog, [dir="rtl"] .zone-live .zone-fog {
-        inset: -100% 0;
-        transform: scaleY(var(--p));
-        background: linear-gradient(to bottom, var(--opening));
-    }
+    .zone-live .zone-white { grid-area: 1 / 2; }
+    .zone-live .zone-say { grid-area: 1 / 1 / 2 / 3; position: relative; gap: 20px; padding-block: 52px 12px; }
     .zone-live .zone-line { filter: none; }
     .zone-line { font-size: clamp(2.4rem, min(11.4vw, 7.4vh), 5rem); }
 }
