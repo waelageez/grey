@@ -1,0 +1,55 @@
+/* Reels on the home page: five tall films side by side. All wait in grey; one at a time comes
+   alive in colour (js/strip.js). On upright screens it is a row to swipe. */
+#reels.strip { --ink: #fef7f5; position: relative; min-height: 0; padding: clamp(64px, 10vh, 112px) 0; background: #0a0a0a; color: var(--ink); }
+.strip ::selection { background: #d5cfce; color: #111; }
+.strip h2, .strip p { margin: 0; }
+.strip-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 48px; width: min(1240px, 100% - 2 * clamp(20px, 5vw, 72px)); margin: 0 auto clamp(28px, 4.5vh, 48px); text-align: start; }
+.strip-head h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+[lang="ar"] .strip-head h2 { letter-spacing: 0; line-height: 1.35; }
+.strip-head p { margin-top: 10px; color: #cbc5c3; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; }
+
+.strip-more { display: none; }
+
+.strip-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.strip-row li { min-width: 0; }
+.strip-film { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; overflow: hidden; background: #161515; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.strip .strip-film img, .strip-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; }
+/* the grey lies over the film and lifts, so the picture and the moving film change colour together */
+.strip-film::after { content: ""; position: absolute; inset: 0; background: #0a0a0a; opacity: .38; transition: opacity .6s; pointer-events: none; }
+.strip .strip-film img { opacity: 1 !important; filter: grayscale(1); transition: filter .7s !important; }
+.strip-film video { opacity: 0; transition: opacity .5s; }
+.strip-film.on::after { opacity: 0; }
+.strip .strip-film.on img { filter: none; }
+.strip-film.on.moving video { opacity: 1; }
+.strip-film:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+/* sound, and how far the film has run */
+.strip-sound { position: absolute; inset-inline-end: 12px; bottom: 16px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0a0a0ab3; opacity: 0; transition: opacity .4s, background .25s, color .25s; }
+.strip-sound svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.strip-sound .loud { display: none; }
+.strip-film.on .strip-sound { opacity: 1; }
+.strip-film.heard .strip-sound { background: var(--ink); color: #0f0f0f; }
+.strip-film.heard .loud { display: block; }
+.strip-film.heard .quiet { display: none; }
+.strip-run { position: absolute; inset: auto 0 0; z-index: 2; height: 4px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+[dir="rtl"] .strip-run { transform-origin: 100% 50%; }
+
+.strip-name { padding: 14px 14px 0; text-align: start; line-height: 1.45; }
+.strip-name b { display: block; font-size: 1.125rem; font-weight: 700; }
+.strip-name span { color: #cbc5c3; font-size: 1rem; }
+
+@media (max-width: 900px) {
+    .strip-row { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc(50% - var(--film) / 2); --film: min(70vw, 330px); }
+    .strip-row::-webkit-scrollbar { display: none; }
+    .strip-row li { flex: 0 0 var(--film); scroll-snap-align: center; }
+    .strip-film { border-radius: 10px; }
+    .strip-name { padding-inline: 4px; }
+    .strip-head { align-items: start; flex-direction: column; }
+    .strip-head .cta-btn { display: none; }
+    .strip-more { display: flex; justify-content: center; margin-top: 28px !important; }
+    /* the round "up" button would sit on the sound button */
+    .strip-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .strip-film::after, .strip .strip-film img, .strip-film video { transition: none !important; }
+}
