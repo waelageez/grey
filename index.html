@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="css/wormhole.css?v=12">
     <link rel="stylesheet" href="css/zone.css?v=7">
     <link rel="stylesheet" href="css/billboard.css?v=1">
-    <link rel="stylesheet" href="css/strip.css?v=3">
+    <link rel="stylesheet" href="css/strip.css?v=4">
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
@@ -393,9 +393,7 @@
     </section>
 
     <!-- Reels: films from our clients (js/strip.js, css/strip.css). To change one, replace its .mp4 (9:16) and
-         .webp still in assets/reels under a new name; data-from is the second where its silent part starts.
-         data-insta: no film file yet, only the cover; a tap opens Instagram's player in place (data-plays), or the
-         post itself where Instagram does not allow that. With a file, give it data-film and data-from instead. -->
+         .webp still in assets/reels under a new name; data-from is the second where its silent part starts. -->
     <section id="reels" class="strip">
         <div class="strip-head">
             <div>
@@ -420,9 +418,9 @@
                 </button>
             </li>
             <li>
-                <button type="button" class="strip-film" aria-pressed="false" aria-label="Reel 3" data-insta="Dg2upoYo9BB">
-                    <img src="assets/reels/chmc-implants.webp" width="576" height="1024" loading="lazy" alt="">
-                    <span class="strip-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+                <button type="button" class="strip-film" aria-pressed="false" aria-label="Reel 3" data-film="assets/reels/chmc.mp4" data-from="1">
+                    <img src="assets/reels/chmc.webp" width="576" height="1024" loading="lazy" alt="">
+                    <span class="strip-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.500L11 19z"/><path class="loud" d="M15 9.200a4 4 0 0 1 0 5.600M17.8 6.500a8 8 0 0 1 0 11"/><path class="quiet" d="m15.5 9.5 5 5m0-5-5 5"/></svg></span>
                     <span class="strip-run"></span>
                 </button>
             </li>
@@ -434,9 +432,9 @@
                 </button>
             </li>
             <li>
-                <button type="button" class="strip-film" aria-pressed="false" aria-label="Reel 5" data-insta="DgApfj4IMrG" data-plays>
-                    <img src="assets/reels/refit-training.webp" width="576" height="1024" loading="lazy" alt="">
-                    <span class="strip-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+                <button type="button" class="strip-film" aria-pressed="false" aria-label="Reel 5" data-film="assets/reels/refit.mp4" data-from="2">
+                    <img src="assets/reels/refit.webp" width="576" height="1024" loading="lazy" alt="">
+                    <span class="strip-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.500L11 19z"/><path class="loud" d="M15 9.200a4 4 0 0 1 0 5.600M17.8 6.500a8 8 0 0 1 0 11"/><path class="quiet" d="m15.5 9.5 5 5m0-5-5 5"/></svg></span>
                     <span class="strip-run"></span>
                 </button>
             </li>
@@ -656,7 +654,7 @@
 
     <script src="js/zone.js?v=5"></script>
     <script src="js/billboard.js?v=4"></script>
-    <script src="js/strip.js?v=2"></script>
+    <script src="js/strip.js?v=3"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
     <script src="js/intro.js?v=4"></script>

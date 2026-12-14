@@ -21,12 +21,6 @@
 .strip-film.on::after { opacity: 0; }
 .strip .strip-film.on img { filter: none; }
 .strip-film.on.moving video { opacity: 1; }
-/* no film file: the cover breathes while its turn lasts, and a tap brings Instagram's own player */
-.strip .strip-film.on.cover img { animation: strip-near 7s ease-out both; }
-@keyframes strip-near { to { transform: scale(1.07); } }
-/* Instagram: a 54px header, then the film in a 4:5 box; this shows just the film */
-.strip-film iframe { position: absolute; top: calc(-55px - 2%); left: 50%; width: 150%; height: 230%; max-width: none; border: 0; transform: translateX(-50%); background: #000; }
-.strip-film.playing-insta .strip-sound, .strip-film.playing-insta .strip-run { display: none; }
 .strip-film:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 
 /* sound, and how far the film has run */
@@ -53,5 +47,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .strip-film::after, .strip .strip-film img, .strip-film video { transition: none !important; }
-    .strip .strip-film.on.cover img { animation: none; }
 }

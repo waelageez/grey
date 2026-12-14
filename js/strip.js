@@ -8,7 +8,7 @@
     const swipe = matchMedia('(max-width: 900px)');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PART = 7;                                                  // seconds of each in the silent round
-    let at = -1, heard = false, inside = false, hover = false, turn = 0;
+    let at = -1, heard = false, inside = false, hover = false;
 
     function video(film) {
         if (film.video) return film.video;
@@ -25,9 +25,7 @@
         return (film.video = v);
     }
     function rest(film) {
-        film.classList.remove('on', 'moving', 'heard', 'cover', 'playing-insta');
-        const player = film.querySelector('iframe');
-        if (player) player.remove();
+        film.classList.remove('on', 'moving', 'heard');
         film.setAttribute('aria-pressed', 'false');
         film.querySelector('.strip-run').style.transform = '';
         if (!film.video) return;
@@ -44,8 +42,6 @@
         film.classList.add('on');
         film.classList.toggle('heard', heard);
         film.setAttribute('aria-pressed', heard);
-        cancelAnimationFrame(turn);
-        if (film.dataset.insta) return cover(film, heard);
         if (still && !loud) return;
         const v = video(film), from = heard ? 0 : +film.dataset.from;
         v.muted = !heard;
@@ -53,38 +49,6 @@
         if (v.readyState) place(); else v.addEventListener('loadedmetadata', place, { once: true });
         const going = v.play();                                      // straight from the tap, or phones refuse the sound
         if (going) going.catch(() => {});
-    }
-    /* a reel we have no file of: its cover for one turn; after a tap, Instagram's player */
-    function cover(film, tapped) {
-        if (tapped) {
-            if (!('plays' in film.dataset)) {
-                heard = false;
-                film.classList.remove('heard');
-                film.setAttribute('aria-pressed', 'false');
-                window.open(`https://www.instagram.com/reel/${film.dataset.insta}/`, '_blank', 'noopener');
-            } else {
-                const player = document.createElement('iframe');
-                player.src = `https://www.instagram.com/reel/${film.dataset.insta}/embed/`;
-                player.allow = 'autoplay; encrypted-media; picture-in-picture';
-                player.title = 'Instagram';
-                player.scrolling = 'no';
-                film.classList.add('playing-insta');
-                film.append(player);
-                return;
-            }
-        }
-        film.classList.add('cover');
-        if (still) return;
-        const run = film.querySelector('.strip-run');
-        let from = 0;
-        turn = requestAnimationFrame(function step(now) {
-            if (films[at] !== film || heard) return;
-            from = from || now;
-            const u = (now - from) / 1000 / 5;                       // five seconds each
-            run.style.transform = `scaleX(${Math.min(1, u)})`;
-            if (u < 1) turn = requestAnimationFrame(step);
-            else if (!swipe.matches && !hover) next(film);
-        });
     }
     function next(film) {
         if (films[at] !== film) return;
@@ -99,7 +63,7 @@
 
     films.forEach((film, i) => {
         film.addEventListener('click', () => {
-            if (at === i && heard) { if (!film.dataset.insta) show(i, false); }   // a second tap: silent again
+            if (at === i && heard) show(i, false);                   // a second tap: silent again
             else {
                 show(i, true);
                 if (swipe.matches) film.parentNode.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
@@ -110,10 +74,7 @@
             hover = true;
             if (!heard && inside && at !== i) show(i, false);
         });
-        film.addEventListener('pointerleave', () => {
-            hover = false;
-            if (at === i && film.classList.contains('cover') && inside && !swipe.matches) show(i, false);   // its turn runs again, then the next
-        });
+        film.addEventListener('pointerleave', () => { hover = false; });
     });
 
     /* upright screens: the film in the middle */
