@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="css/zone.css?v=12">
     <link rel="stylesheet" href="css/billboard.css?v=3">
     <link rel="stylesheet" href="css/strip.css?v=7">
-    <link rel="stylesheet" href="css/pair.css?v=6">
+    <link rel="stylesheet" href="css/pair.css?v=7">
     <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
     <link rel="stylesheet" href="css/tailwind.css?v=1">
 </head>
@@ -267,6 +267,27 @@
             <span class="pod-wave" aria-hidden="true"></span>
         </div>
     </div>
+
+    <!-- Behind the scenes: a strip of film that drifts by on its own (css/pair.css, js/pair.js). Its pictures are in assets/images/bts,
+         cut from the portfolio (assets/pdf/Portfolio.pdf), at 800 pixels. -->
+    <section class="bts" aria-labelledby="bts-title">
+        <div class="bts-head">
+            <h2 id="bts-title" data-i18n="bts_title">خلف الكواليس</h2>
+            <p data-i18n="bts_sub">الضوء، والكاميرا، والناس: هكذا نصنع ما تراه.</p>
+        </div>
+        <div class="bts-film" dir="ltr">
+        <ul class="bts-row">
+            <li><img src="assets/images/bts/light-test-800.webp" width="800" height="532" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/camera-monitor-800.webp" width="598" height="800" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/green-set-800.webp" width="800" height="445" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/podcast-set-800.webp" width="800" height="356" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/interview-monitor-800.webp" width="448" height="800" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/gimbal-setup-800.webp" width="800" height="528" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/candles-opening-800.webp" width="800" height="376" alt="" loading="lazy"></li>
+            <li><img src="assets/images/bts/cleo-anniversary-800.webp" width="800" height="447" alt="" loading="lazy"></li>
+        </ul>
+        </div>
+    </section>
 
     <!-- ═══════════════════════ ABOUT: between black and white ═══════════════════════
          The screen is split black and white; scrolling opens grey between them (js/zone.js, css/zone.css).
@@ -625,12 +646,12 @@
     </button>
 
     <script src="js/header.js?v=4"></script>
-    <script src="js/main.js?v=27"></script>
+    <script src="js/main.js?v=28"></script>
     <script src="js/footer.js?v=1" defer></script>
 
     <script src="js/zone.js?v=8"></script>
     <script src="js/billboard.js?v=4"></script>
-    <script src="js/pair.js?v=5"></script>
+    <script src="js/pair.js?v=6"></script>
     <script src="js/strip.js?v=4"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->

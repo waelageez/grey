@@ -614,6 +614,8 @@ const translations = {
     pod_show: "Dayf Sharaf",
     pod_watch: "Watch the episode",
     pod_all: "All podcast episodes",
+    bts_title: "Behind the scenes",
+    bts_sub: "The light, the camera and the people: this is how we make what you see.",
     films_end: "The next film is your story.",
   },
   ar: {
@@ -772,6 +774,8 @@ const translations = {
     pod_show: "ضيف شرف",
     pod_watch: "شاهد الحلقة",
     pod_all: "كل حلقات البودكاست",
+    bts_title: "خلف الكواليس",
+    bts_sub: "الضوء، والكاميرا، والناس: هكذا نصنع ما تراه.",
     films_end: "الفيلم القادم قصتك.",
   },
 };

@@ -81,7 +81,7 @@
 .pod-wave { position: absolute; inset: auto 0 0; z-index: 3; display: flex; align-items: flex-end; gap: 3px; height: var(--wave); padding: 0 3px 3px; pointer-events: none; }
 .pod-wave i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(to top, #fef7f5, #fef7f566); transform-origin: 50% 100%; transform: scaleY(var(--lo, .2)); animation: pod-voice var(--t, 1s) ease-in-out var(--w, 0s) infinite alternate; }
 @keyframes pod-voice { to { transform: scaleY(var(--hi, .8)); } }
-.pod.off .pod-pic img, .pod.off .pod-rays, .pod.off .pod-wave i, .pod.off .pf-rec i, .pod.off .pf-meters i { animation-play-state: paused; }
+.pod.off .pod-pic img, .pod.off .pod-rays, .bts.off .bts-row, .pod.off .pod-wave i, .pod.off .pf-rec i, .pod.off .pf-meters i { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
     .pod:has(.pod-link:hover) .pod-pic { transform: scale(1.025); }
     .pod:has(.pod-link:hover) .pod-play i { transform: scale(1.1); }
@@ -108,6 +108,25 @@
     .pair .pod-pic img, .pod-rays, .pf-rec i { animation: none; }
     .pf-meters i { animation: none; clip-path: inset(30% 0 0); }
     .pod-wave i { animation: none; transform: scaleY(calc(var(--hi, .8) * .7)); }
+}
+
+/* ── Behind the scenes (js/pair.js): a strip of film drifting by, its sprocket holes moving with it ── */
+.bts { --tall: clamp(220px, 30vw, 430px); position: relative; overflow: hidden; padding: clamp(70px, 10vw, 140px) 0 clamp(60px, 9vw, 120px); background: #060606; color: #fef7f5; }
+.bts-head { display: grid; gap: 14px; width: min(1400px, 100% - 2 * clamp(20px, 4vw, 56px)); margin: 0 auto clamp(30px, 4vw, 56px); }
+.bts-head h2 { margin: 0; font-size: clamp(2.4rem, 5.6vw, 5.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
+[lang="ar"] .bts-head h2 { letter-spacing: 0; line-height: 1.3; }
+.bts-head p { margin: 0; max-width: 36em; font-size: clamp(1.05rem, 1.4vw, 1.35rem); line-height: 1.6; opacity: .75; }
+.bts-row { --holes: linear-gradient(90deg, #fef7f540 0 14px, #0000 14px) 0 0 / 30px 9px repeat-x; display: flex; gap: 10px; width: max-content; margin: 0; padding: 26px 5px; list-style: none; direction: ltr; background: var(--holes), var(--holes), #0d0d0d; background-position: 0 9px, 0 calc(100% - 8px); animation: bts-drift var(--long, 80s) linear infinite; }
+.bts-row li { flex: none; height: var(--tall); overflow: hidden; border-radius: 3px; background: #161616; }
+.bts .bts-row img { display: block; width: auto; height: 100% !important; max-width: none; opacity: 1 !important; filter: saturate(.85); transition: filter .6s, transform 1.2s cubic-bezier(.16, 1, .3, 1) !important; }
+@keyframes bts-drift { to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) {
+    .bts-row:hover { animation-play-state: paused; }
+    .bts .bts-row li:hover img { filter: none; transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bts { overflow-x: auto; }
+    .bts-row { animation: none; }
 }
 
 /* the main film on phones: the same kind of loop, filling the section (shown by styles.css up to 767px) */

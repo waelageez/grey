@@ -81,6 +81,21 @@
         else show(true);
     }
 
+    // Behind the scenes: the strip is doubled so it can drift without end, at the same pace on every screen.
+    const strip = document.querySelector('.bts-row');
+    if (strip) {
+        const section = strip.closest('.bts');
+        [...strip.children].forEach((li) => { const copy = li.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); strip.append(copy); });
+        const pace = () => strip.style.setProperty('--long', `${Math.round(strip.scrollWidth / 2 / 45)}s`);
+        pace();
+        addEventListener('resize', pace);
+        strip.querySelectorAll('img').forEach((img) => img.addEventListener('load', pace, { once: true }));
+        if ('IntersectionObserver' in window) {
+            section.classList.add('off');
+            new IntersectionObserver(([e]) => section.classList.toggle('off', !e.isIntersecting)).observe(section);
+        }
+    }
+
     // YouTube chooses the quality by the size of its player: give it a true 1080 one, and fit that to the section.
     const main = document.querySelector('.rp-video-bg iframe');
     if (!main) return;
