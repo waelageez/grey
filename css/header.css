@@ -63,10 +63,28 @@
 .mn::after { bottom: 0; height: 50.1%; background: #fff; transform: translateY(100%); }
 .mn-grey { inset-block: 0; z-index: 1; background: #aaa6a4; transform: scaleY(0); }
 .mn-in { position: absolute; inset: 68px 0 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; width: min(1400px, 100% - 2 * clamp(20px, 4vw, 56px)); margin-inline: auto; padding: clamp(8px, 2.4vh, 28px) 0 max(24px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-.mn ul { margin: 0; padding: 0; list-style: none; }
-.mn li a { display: block; width: fit-content; padding-block: .06em; font-size: clamp(1.9rem, min(10.4vw, 6.9vh), 4.2rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
-[lang="ar"] .mn li a { letter-spacing: 0; line-height: 1.38; font-size: clamp(1.75rem, min(9.6vw, 6.2vh), 4rem); }
+/* The pages as the chapters of a film: a number, the name, an arrow, and a fine line drawn under each.
+   The page the visitor is on is "recording": a red dot in place of its number. */
+.mn ul { margin: 0; padding: 0; list-style: none; counter-reset: mn; }
+.mn li { position: relative; counter-increment: mn; }
+.mn li::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #0f0f0f33; transform-origin: 0 0; }
+[dir="rtl"] .mn li::after { transform-origin: 100% 0; }
+.mn li a { display: flex; align-items: center; gap: clamp(14px, 4vw, 26px); width: 100%; padding-block: clamp(.1em, 1vh, .22em); font-size: clamp(1.75rem, min(9vw, 5.6vh), 3.8rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+[lang="ar"] .mn li a { letter-spacing: 0; line-height: 1.38; font-size: clamp(1.65rem, min(8.6vw, 5.3vh), 3.6rem); }
+.mn li a::before { content: counter(mn, decimal-leading-zero); flex: none; width: 1.6rem; font: 600 .8rem/1 Cairo, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .06em; opacity: .55; }
+.mn li a::after { content: ""; flex: none; width: .62em; aspect-ratio: 1; margin-inline-start: auto; background: currentColor; opacity: .3; transition: opacity .3s, transform .45s cubic-bezier(.16, 1, .3, 1);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+[dir="rtl"] .mn li a::after { transform: scaleX(-1); }
+.mn li a:active::after { opacity: 1; transform: translateX(6px); }
+[dir="rtl"] .mn li a:active::after { transform: scaleX(-1) translateX(6px); }
 .mn a[aria-current] { color: #fef7f5; }
+.mn a[aria-current]::before { content: ""; width: 9px; height: 9px; margin-inline-end: calc(1.6rem - 9px); border-radius: 50%; background: #e0362f; opacity: 1; box-shadow: 0 0 0 0 #e0362f80; animation: mn-rec 1.6s ease-out infinite; }
+.mn a[aria-current]::after { opacity: .8; }
+@keyframes mn-rec { 0% { box-shadow: 0 0 0 0 #e0362f80; } 70%, 100% { box-shadow: 0 0 0 9px #e0362f00; } }
+/* the studio's mark, large and only a shade darker than the grey, in the room left above the buttons */
+.mn-in::before { content: ""; position: absolute; inset: auto -6% calc(max(24px, env(safe-area-inset-bottom)) + 66px); z-index: -1; aspect-ratio: 1275 / 550; background: #9d9997; pointer-events: none;
+    -webkit-mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat; mask: url(../assets/images/grey-agency.svg) 0 0 / 100% 100% no-repeat; }
 .mn-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .mn-end a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex: 1 1 auto; max-width: 320px; min-height: 54px; padding: 0 16px; white-space: nowrap; border: 1.5px solid #0f0f0f; border-radius: 99px; font-size: 1.0625rem; font-weight: 600; }
 .mn-end a:first-child { background: #0f0f0f; color: #fef7f5; }
@@ -74,17 +92,25 @@
 .menu-open .mn::before, .menu-open .mn::after { animation: mn-meet .3s cubic-bezier(.2, 0, .1, 1) forwards; }
 .menu-open .mn-grey { animation: mn-grey .42s .26s cubic-bezier(.5, 0, .1, 1) forwards; }
 .menu-open .mn li, .menu-open .mn-end { animation: mn-line .5s calc(.4s + var(--n, 0) * 35ms) cubic-bezier(.16, 1, .3, 1) backwards; }
+.menu-open .mn li::after { animation: mn-rule .8s calc(.5s + var(--n, 0) * 45ms) cubic-bezier(.65, 0, .2, 1) backwards; }
+.menu-open .mn-in::before { animation: mn-mark 1.2s .55s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes mn-rule { from { transform: scaleX(0); } }
+@keyframes mn-mark { from { opacity: 0; transform: translateY(40px); } }
+@media (max-height: 700px) { .mn-in::before { display: none; } }   /* only where there is room for it under the list */
 @keyframes mn-meet { to { transform: none; } }
 @keyframes mn-grey { to { transform: none; } }
 @keyframes mn-line { from { opacity: 0; transform: translateY(26px); filter: blur(5px); } }
 @media (max-width: 1079px) and (orientation: landscape), (min-width: 700px) and (max-width: 1079px) {
-    .mn ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; justify-content: start; column-gap: clamp(60px, 14vw, 160px); }
+    .mn ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: clamp(40px, 8vw, 110px); }
+    .mn-in::before { inset-inline: auto -4%; width: 62%; }
 }
 @media (hover: hover) and (pointer: fine) {
-    .mn li a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: .14em; }
+    .mn li a:hover::after { opacity: 1; transform: translateX(6px); }
+    [dir="rtl"] .mn li a:hover::after { transform: scaleX(-1) translateX(6px); }
     .hd-talk:hover { transform: translateY(-1px); }
 }
 @media (prefers-reduced-motion: reduce) {
     .hd, .hd-links::after { transition: none; }
-    .menu-open .mn::before, .menu-open .mn::after, .menu-open .mn-grey, .menu-open .mn li, .menu-open .mn-end { animation-duration: 1ms; animation-delay: 0s; }
+    .menu-open .mn::before, .menu-open .mn::after, .menu-open .mn-grey, .menu-open .mn li, .menu-open .mn-end, .menu-open .mn li::after, .menu-open .mn-in::before { animation-duration: 1ms; animation-delay: 0s; }
+    .mn a[aria-current]::before { animation: none; }
 }
