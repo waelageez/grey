@@ -1,4 +1,4 @@
-/* Clients page: the logo wall, and one client's reels + designs (clients.html#client-id). */
+/* Clients page: the logo wall, and one client's reels + designs (/clients#client-id). */
 (function () {
     const CLIENTS = window.CLIENTS || [];
     const $ = (id) => document.getElementById(id);

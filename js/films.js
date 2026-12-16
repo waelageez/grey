@@ -34,7 +34,7 @@
             document.getElementById('main-nav').classList.add('away');   // nothing over the picture; it returns on scrolling up
         });
     });
-    // Films and Podcast: one shelf at a time. A link to productions.html#podcast, or to one of its episodes, opens it.
+    // Films and Podcast: one shelf at a time. A link to /productions#podcast, or to one of its episodes, opens it.
     const tabs = [...document.querySelectorAll('.films-tabs [role="tab"]')];
     const first = () => document.querySelector('.films-shelf:not([hidden]) .film');
     const show = (tab, keep) => {

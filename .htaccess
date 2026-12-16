@@ -1,7 +1,31 @@
 Options -Indexes
 
-# "Our Work" became "Our Productions" (December 2026)
-Redirect 301 /portfolio.html /productions.html
+# Clean addresses: /productions shows productions.html, and Home is /.
+# An old address (/productions.html, /index.html) moves to the clean one, so each page has one address.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # "Our Work" became "Our Productions" (December 2026)
+  RewriteRule ^portfolio(\.html)?$ /productions [R=301,L]
+
+  # /index.html or /index -> /
+  RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?]
+  RewriteRule ^index(\.html)?$ / [R=301,L]
+
+  # /reels.html -> /reels (only what the browser asked for, never the rewrite below)
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?]
+  RewriteRule ^([^/]+)\.html$ /$1 [R=301,L,NE]
+
+  # /reels/ -> /reels
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([^/.]+)/$ /$1 [R=301,L]
+
+  # /reels shows reels.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^([^/.]+)$ $1.html [L]
+</IfModule>
 
 # Pages: browsers may reuse a copy for one minute, so a page fetched just before the tap opens at once (js/header.js).
 # CSS, JS and fonts are kept for a year: their ?v= number, or their name, changes when they do.
