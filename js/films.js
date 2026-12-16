@@ -17,16 +17,52 @@
         player.remove();
         film.classList.remove('playing');
     };
+    const make = (film, title) => {
+        const player = document.createElement('iframe');
+        player.src = film.dataset.player;
+        player.title = title;
+        player.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        return player;
+    };
+    /* On a phone a film plays on the whole screen: the players (Drive's above all, on an iPhone) put their
+       controls around the picture, and a strip as wide as the phone has no room for them.
+       Its name and a close button above; the back button closes it too. */
+    const phone = matchMedia('(max-width: 700px)');
+    let cinema = null;
+    const leave = () => {
+        if (!cinema) return;
+        cinema.remove();
+        cinema = null;
+        document.documentElement.classList.remove('cinema-open');
+    };
+    const close = () => (history.state && history.state.cinema ? history.back() : leave());
+    addEventListener('popstate', leave);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && cinema) close(); });
+    const watch = (film, title) => {
+        const ar = document.documentElement.lang === 'ar';
+        cinema = document.createElement('div');
+        cinema.className = 'cinema';
+        cinema.setAttribute('role', 'dialog');
+        cinema.setAttribute('aria-modal', 'true');
+        cinema.setAttribute('aria-label', title);
+        cinema.innerHTML = `<div class="cinema-bar"><b></b><button type="button" class="cinema-close" aria-label="${ar ? 'إغلاق' : 'Close'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>`;
+        cinema.querySelector('b').textContent = title;
+        cinema.querySelector('.cinema-close').addEventListener('click', close);
+        cinema.append(make(film, title));
+        document.body.append(cinema);
+        document.documentElement.classList.add('cinema-open');
+        history.pushState({ cinema: true }, '');
+        film.classList.add('lit');
+        cinema.querySelector('.cinema-close').focus();
+    };
     films.forEach((film) => {
         const button = film.querySelector('.film-still'), title = film.querySelector('b');
         button.addEventListener('click', () => {
             films.forEach(stop);
-            const player = document.createElement('iframe');
-            player.src = film.dataset.player;
-            player.title = title.textContent;
-            player.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-            player.allowFullscreen = true;
-            player.referrerPolicy = 'strict-origin-when-cross-origin';
+            if (phone.matches) return watch(film, title.textContent);
+            const player = make(film, title.textContent);
             film.querySelector('.film-screen').append(player);
             fit(film);
             film.classList.add('playing', 'lit');

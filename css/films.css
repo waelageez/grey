@@ -82,11 +82,20 @@
     .film iframe { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; z-index: 2; }
     .film.playing .film-still { opacity: 1; visibility: visible; pointer-events: none; }
     .film.playing .film-play { visibility: hidden; }
-    /* the player on an iPhone puts its controls under the picture: give it that room, and the name moves down */
-    .film.playing .film-frame { aspect-ratio: auto; height: calc(56.25vw + 76px); }
-    .film.playing iframe, .film.playing .film-screen::after { aspect-ratio: auto; height: calc(56.25vw + 76px); }
 }
 @media (min-width: 701px) { .film-frame { position: absolute; inset: 0; } }
+/* a film on a phone: the whole screen (js/films.js) */
+.cinema { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); background: #000; color: #fef7f5; animation: cinema-in .35s ease-out; }
+@keyframes cinema-in { from { opacity: 0; } }
+.cinema-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px 20px; }
+[dir="rtl"] .cinema-bar { padding-inline: 20px 16px; }
+.cinema-bar b { overflow: hidden; font-size: 1.2rem; font-weight: 700; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
+.cinema-close { display: grid; flex: none; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cinema-close:active { background: #ffffff33; }
+.cinema-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cinema-close svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.cinema iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
+html.cinema-open, html.cinema-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .films-mark { animation: none; background: #fef7f5; }
     .films-tabs { animation: none; opacity: 1; }
