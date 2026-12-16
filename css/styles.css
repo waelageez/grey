@@ -24,7 +24,7 @@
 
 /* ── Global font override for Cairo ── */
 html, body {
-  font-family: "Naveid Arabic", 'Cairo', 'Hacen Maghreb', sans-serif;
+  font-family: "Somar Sans", 'Cairo', 'Hacen Maghreb', sans-serif;
 }
 
 * {
@@ -45,7 +45,7 @@ body {
   max-width: 100vw;
   margin: 0;
   padding: 0;
-  font-family: "Naveid Arabic", 'Cairo', 'Hacen Maghreb', sans-serif;
+  font-family: "Somar Sans", 'Cairo', 'Hacen Maghreb', sans-serif;
 }
 
 img {
@@ -1050,7 +1050,7 @@ textarea:focus {
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  font-family: "Naveid Arabic", 'Cairo', sans-serif;
+  font-family: "Somar Sans", 'Cairo', sans-serif;
   line-height: 1.6;
   flex-shrink: 0;
 }
@@ -1062,7 +1062,7 @@ textarea:focus {
 
 /* ── RTL layout overrides ── */
 html[dir="rtl"] body {
-  font-family: "Naveid Arabic", 'Cairo', sans-serif;
+  font-family: "Somar Sans", 'Cairo', sans-serif;
 }
 
 /* RTL social icons */
@@ -1213,7 +1213,7 @@ html[dir="rtl"] nav .space-x-8 > * + * {
 }
 
 .hct-brand {
-  font-family: "Naveid Arabic", 'Cairo', sans-serif;
+  font-family: "Somar Sans", 'Cairo', sans-serif;
   font-size: clamp(2.2rem, 5.5vw, 4.8rem);
   font-weight: 300;
   line-height: 1.05;

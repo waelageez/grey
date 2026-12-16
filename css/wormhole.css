@@ -10,7 +10,7 @@
 #slogan {
     position: absolute; inset: 0; margin: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: "Naveid Arabic", 'Cairo', sans-serif; text-transform: uppercase; text-align: center;
+    font-family: "Somar Sans", 'Cairo', sans-serif; text-transform: uppercase; text-align: center;
     color: #f6f8ff;
     opacity: 0;
 }
@@ -38,7 +38,7 @@
 .bg-word {
     position:absolute; top:50%; left:50%;
     transform: translate(-50%,-50%) scale(.85);
-    font-family:"Naveid Arabic", 'Cairo',sans-serif; font-weight:900;
+    font-family:"Somar Sans", 'Cairo',sans-serif; font-weight:900;
     font-size: clamp(70px, 22vw, 300px);
     text-transform:uppercase; white-space:nowrap;
     color: transparent; letter-spacing:.1em;
@@ -84,7 +84,7 @@
 
 /* Two-phrase tagline */
 .reveal-phrase {
-    font-family:"Naveid Arabic", 'Cairo',sans-serif; font-weight:700;
+    font-family:"Somar Sans", 'Cairo',sans-serif; font-weight:700;
     text-transform:uppercase; letter-spacing:.3em;
     text-align:center; z-index:4;
     opacity:0; transform:translateY(12px);
@@ -157,7 +157,7 @@
     border: 1px solid rgba(213,207,206,.45);
     background: rgba(15,15,15,.72);
     color: #fef7f5;
-    font: 600 15px/1.2 "Naveid Arabic", 'Cairo', sans-serif;
+    font: 600 15px/1.2 "Somar Sans", 'Cairo', sans-serif;
     cursor: pointer;
     opacity: 0;
     visibility: hidden;

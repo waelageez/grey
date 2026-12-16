@@ -336,7 +336,7 @@
 
     function buildNames() {
         const arabic = document.documentElement.lang === 'ar';
-        const font = `${NAME.weight} 180px "Naveid Arabic", Cairo`;
+        const font = `${NAME.weight} 180px "Somar Sans", Cairo`;
         return document.fonts.load(font, arabic ? 'غراي' : 'Grey').then(() => {
             services.forEach((el, i) => {
                 const words = el.querySelector(arabic ? '.lang-ar' : '.lang-en').textContent.trim();

@@ -88,7 +88,7 @@
             s.onerror = () => reveal('quick');
             document.body.append(s);
         };
-        add('js/three-tunnel.r128.js?v=1', () => add('js/scene3d.js?v=33'));
+        add('js/three-tunnel.r128.js?v=1', () => add('js/scene3d.js?v=34'));
     }
     const painted = (then) => requestAnimationFrame(() => setTimeout(then, 0));
     if (!reduced) {

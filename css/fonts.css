@@ -1,24 +1,92 @@
-/* Arabic letters in Naveid Arabic, on every page. The site's licence was confirmed by the owner (December 2026).
-   These are the DEMO files: they have no "؟ ، +" and show a DEMO stamp instead of numbers, so unicode-range
-   takes only the letters from them and Cairo draws the rest. With the full font, replace the two .woff2 files
-   (under new names) and add U+060C, U+061B, U+061F, U+0660-0669 to the range.
-   Only two weights: normal text, and headings. Ascent and descent are Cairo's, so mixed lines keep their height. */
+/* Arabic letters in Somar Sans (Baianat), on every page, in nine weights; a page downloads only the weights it uses.
+   unicode-range keeps it to Arabic: English, Latin digits and the rest stay in Cairo below.
+   Ascent and descent are Cairo's, so mixed lines keep the height they had. */
 @font-face {
-    font-family: "Naveid Arabic";
-    src: url(../fonts/naveid-arabic-regular.woff2) format("woff2");
-    font-weight: 100 600;
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-100.woff2) format("woff2");
+    font-weight: 100;
     font-display: swap;
-    unicode-range: U+0615, U+0621-063A, U+0640-0656, U+0658, U+066E-0671, U+0679, U+067E, U+0686, U+0688, U+068A, U+068E, U+0691, U+0698, U+069C, U+069F-06A1, U+06A4-06A5, U+06A7-06A9, U+06AF, U+06BA, U+06BD-06BE, U+06C1-06C3, U+06CC, U+06D2-06D3;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
     ascent-override: 130.3%;
     descent-override: 57.1%;
     line-gap-override: 0%;
 }
 @font-face {
-    font-family: "Naveid Arabic";
-    src: url(../fonts/naveid-arabic-extrabold.woff2) format("woff2");
-    font-weight: 700 900;
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-200.woff2) format("woff2");
+    font-weight: 200;
     font-display: swap;
-    unicode-range: U+0615, U+0621-063A, U+0640-0656, U+0658, U+066E-0671, U+0679, U+067E, U+0686, U+0688, U+068A, U+068E, U+0691, U+0698, U+069C, U+069F-06A1, U+06A4-06A5, U+06A7-06A9, U+06AF, U+06BA, U+06BD-06BE, U+06C1-06C3, U+06CC, U+06D2-06D3;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-300.woff2) format("woff2");
+    font-weight: 300;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-400.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-500.woff2) format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-600.woff2) format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-700.woff2) format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-800.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+    ascent-override: 130.3%;
+    descent-override: 57.1%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Somar Sans";
+    src: url(../fonts/somar-sans-900.woff2) format("woff2");
+    font-weight: 900;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
     ascent-override: 130.3%;
     descent-override: 57.1%;
     line-gap-override: 0%;

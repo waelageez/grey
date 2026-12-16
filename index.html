@@ -13,19 +13,19 @@
     <!-- The pages are written in Arabic; English only for a visitor who chose it (js/main.js) -->
     <script>try { if (localStorage.getItem('grey_lang_choice') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}</script>
 
-    <link rel="preload" href="fonts/naveid-arabic-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/naveid-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/somar-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/somar-sans-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="js/three-tunnel.r128.js?v=1" as="script" fetchpriority="low">
 
 
 
 
-    <link rel="stylesheet" href="css/naveid.css?v=2">
-    <link rel="stylesheet" href="css/styles.css?v=15">
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+    <link rel="stylesheet" href="css/styles.css?v=16">
     <link rel="stylesheet" href="css/header.css?v=3">
     <link rel="stylesheet" href="css/footer.css?v=3">
-    <link rel="stylesheet" href="css/wormhole.css?v=14">
+    <link rel="stylesheet" href="css/wormhole.css?v=15">
     <link rel="stylesheet" href="css/zone.css?v=12">
     <link rel="stylesheet" href="css/billboard.css?v=3">
     <link rel="stylesheet" href="css/strip.css?v=7">
@@ -35,7 +35,7 @@
 </head>
 
 <body class="bg-dark text-white font-sans antialiased"
-    style="font-family: 'Naveid Arabic', 'Cairo', 'Hacen Maghreb', sans-serif; color: #fef7f5;">
+    style="font-family: 'Somar Sans', 'Cairo', 'Hacen Maghreb', sans-serif; color: #fef7f5;">
 
     <!-- Header and menu: the same on every page (css/header.css, js/header.js) -->
     <nav id="main-nav" class="hd" aria-label="Main">
@@ -607,7 +607,7 @@
     <script src="js/strip.js?v=4"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
-    <script src="js/intro.js?v=6"></script>
+    <script src="js/intro.js?v=7"></script>
 
     <!-- Three.js r128 (exact same version as tunnel.html) -->
     <!-- js/three-tunnel.r128.js (three.js and its bloom, one file) and js/scene3d.js are added by js/intro.js, once the page is on the screen -->
