@@ -34,11 +34,42 @@
             document.getElementById('main-nav').classList.add('away');   // nothing over the picture; it returns on scrolling up
         });
     });
+    // Films and Podcast: one shelf at a time. A link to productions.html#podcast, or to one of its episodes, opens it.
+    const tabs = [...document.querySelectorAll('.films-tabs [role="tab"]')];
+    const first = () => document.querySelector('.films-shelf:not([hidden]) .film');
+    const show = (tab, keep) => {
+        tabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on);
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        films.forEach(stop);
+        if (!keep) history.replaceState(null, '', tab === tabs[0] ? location.pathname : '#' + tab.getAttribute('aria-controls'));
+        if (keep || !first()) return;
+        first().classList.add('lit');                                // the first screen of a shelf is already in view
+    };
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => show(tab));
+        tab.addEventListener('keydown', (e) => {                    // arrows move between the tabs (right to left in Arabic)
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            const next = tabs[(i + (document.dir === 'rtl' ? -step : step) + tabs.length) % tabs.length];
+            next.focus();
+            show(next);
+        });
+    });
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    const shelf = target && target.closest('.films-shelf');
+    if (shelf && shelf.hidden) {
+        show(tabs.find((t) => t.getAttribute('aria-controls') === shelf.id), true);
+        if (target !== shelf) target.scrollIntoView();
+    }
     if (!('IntersectionObserver' in window)) { films.forEach((f) => f.classList.add('lit')); return; }
     const lights = new IntersectionObserver((list) => list.forEach((e) => {
         if (e.intersectionRatio >= .45) e.target.classList.add('lit');
         if (!e.isIntersecting && !document.fullscreenElement) stop(e.target);
     }), { threshold: [0, .45] });
     films.forEach((film) => lights.observe(film));
-    setTimeout(() => films[0].classList.add('lit'), 1700);           // the logo lights up first, then the first screen
+    setTimeout(() => first() && first().classList.add('lit'), 1700);           // the logo lights up first, then the first screen
 })();

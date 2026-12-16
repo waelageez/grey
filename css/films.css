@@ -19,6 +19,15 @@
 }
 @keyframes films-beam { to { background-position: 0 0; } }
 
+/* Films and Podcast: two shelves on one page, one shown at a time (js/films.js) */
+.films-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px #ffffff2e; opacity: 0; animation: films-tabs-in .9s 1.6s ease-out forwards; }
+@keyframes films-tabs-in { to { opacity: 1; } }
+.films-tabs button { min-width: 7.5em; padding: .7em 1.6em; border: 0; border-radius: 999px; background: none; color: #fef7f5a6; font: inherit; font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .4s, color .4s; }
+.films-tabs [aria-selected="true"] { background: var(--paper); color: #0a0a0a; }
+.films-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .films-tabs [aria-selected="false"]:hover { color: var(--paper); } }
+.films-shelf[hidden] { display: none; }
+
 .film { position: relative; scroll-margin-top: 4vh; margin: 0 0 clamp(64px, 13vh, 150px); }
 /* the light of the screen in the room */
 .film-glow { position: absolute; inset: -9% -4%; z-index: 0; background-size: cover; background-position: center; filter: blur(70px) saturate(1.35); opacity: 0; transform: translateZ(0); transition: opacity 1.8s ease-out; pointer-events: none; }
@@ -34,6 +43,10 @@
 .film-title { position: absolute; inset: auto 0 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: clamp(20px, 4vw, 64px); }
 .film-title b { font-size: clamp(2rem, 6vw, 5.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 [lang="ar"] .film-title b { letter-spacing: 0; line-height: 1.3; }
+/* a name with a line under it (an episode) */
+.film-name { display: grid; gap: .35em; }
+.film-name small { max-width: 34em; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 500; line-height: 1.45; opacity: .8; text-wrap: balance; }
+.film-still:has(.film-name small)::after { inset: 22% 0 0; background: linear-gradient(to top, #000f, #000c 40%, #0000); }   /* its picture often has words of its own */
 .film-play { display: flex; align-items: center; gap: 16px; flex: none; font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 600; font-variant-numeric: tabular-nums; }
 .film-play i { display: grid; place-items: center; width: clamp(64px, 6.6vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--paper); color: #0a0a0a; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .film-play svg { width: 36%; fill: currentColor; transform: translateX(7%); }
@@ -62,6 +75,8 @@
     .film-still::after { display: none; }
     .film-title { position: relative; align-items: center; padding: 18px 20px 0; }
     .film-title b { font-size: clamp(1.75rem, 8.2vw, 2.6rem); }
+    .film-name small { font-size: .95rem; }
+    .films-tabs button { min-width: 6.5em; padding-inline: 1.3em; }
     .film-play { flex-direction: row-reverse; gap: 12px; }
     .film-play i { width: 60px; }
     .film iframe { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; z-index: 2; }
@@ -71,6 +86,7 @@
 @media (min-width: 701px) { .film-frame { position: absolute; inset: 0; } }
 @media (prefers-reduced-motion: reduce) {
     .films-mark { animation: none; background: #fef7f5; }
+    .films-tabs { animation: none; opacity: 1; }
     .film-screen, .film-frame, .film-glow, .films .film-still img { transition: none !important; }
 }
 /* nothing beside the play buttons: the logo in the footer leads back to the top */
