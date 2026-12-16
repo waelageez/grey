@@ -39,6 +39,30 @@
         addEventListener('touchend', again, { passive: true });
     }
 
+    // The podcast across the width (css/pair.css): a bar of the voice every nine pixels or so, each with its own
+    // pace and reach, louder in the middle like a voice; and everything rests while it is off the screen.
+    const pod = document.querySelector('.pod');
+    if (pod) {
+        const wave = pod.querySelector('.pod-wave');
+        let count = 0;
+        const bars = () => {
+            const n = Math.max(24, Math.min(160, Math.round(wave.clientWidth / 9)));
+            if (n === count) return;
+            count = n;
+            wave.replaceChildren(...Array.from({ length: n }, (_, i) => {
+                const bar = document.createElement('i'), middle = Math.sin(Math.PI * (i + .5) / n);
+                const hi = .3 + .7 * (.35 + .65 * middle) * (.45 + .55 * Math.random());
+                bar.style.cssText = `--lo:${(.06 + .14 * Math.random()).toFixed(2)};--hi:${hi.toFixed(2)};--t:${(.45 + .9 * Math.random()).toFixed(2)}s;--w:${(-2 * Math.random()).toFixed(2)}s`;
+                return bar;
+            }));
+        };
+        bars();
+        addEventListener('resize', bars);
+        pod.classList.add('off');
+        if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => pod.classList.toggle('off', !e.isIntersecting)).observe(pod);
+        else pod.classList.remove('off');
+    }
+
     // YouTube chooses the quality by the size of its player: give it a true 1080 one, and fit that to the section.
     const main = document.querySelector('.rp-video-bg iframe');
     if (!main) return;

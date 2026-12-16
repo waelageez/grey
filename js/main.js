@@ -608,6 +608,11 @@ const translations = {
     film_motakhases_sub: "The psychological side of a cross-eyed patient, with Dr. Mostafa Gomaa Siam",
     film_dayf: "Dayf Sharaf Podcast",
     film_dayf_sub: "The Scary Ones Ltd. (Derma Edition), with Dr. Ayman Amer",
+    film_habiba_sub: "A special episode with the world-renowned Dr. Ahmed Habiba",
+    pod_label: "Podcast",
+    pod_air: "On air",
+    pod_show: "Dayf Sharaf",
+    pod_watch: "Watch the episode",
     films_end: "The next film is your story.",
   },
   ar: {
@@ -760,6 +765,11 @@ const translations = {
     film_motakhases_sub: "المشاكل النفسية لمريض حول العين، مع د. مصطفى جمعة صيام",
     film_dayf: "بودكاست ضيف شرف",
     film_dayf_sub: "حلقة شركة المرعبين المحدودة (Derma Edition)، مع د. أيمن عامر",
+    film_habiba_sub: "حلقة مميزة ومختلفة مع العالمي د. أحمد حبيبة",
+    pod_label: "بودكاست",
+    pod_air: "على الهواء",
+    pod_show: "ضيف شرف",
+    pod_watch: "شاهد الحلقة",
     films_end: "الفيلم القادم قصتك.",
   },
 };

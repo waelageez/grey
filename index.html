@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="css/zone.css?v=12">
     <link rel="stylesheet" href="css/billboard.css?v=3">
     <link rel="stylesheet" href="css/strip.css?v=7">
-    <link rel="stylesheet" href="css/pair.css?v=3">
+    <link rel="stylesheet" href="css/pair.css?v=4">
     <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
     <link rel="stylesheet" href="css/tailwind.css?v=1">
 </head>
@@ -238,6 +238,20 @@
         <a class="pair-film" href="productions.html#integrated-solutions" data-loop="assets/films/integrated-solutions-loop">
             <img src="assets/films/integrated-solutions-loop.webp" width="1280" height="720" alt="" loading="lazy">
             <span class="pair-name"><b data-i18n="film_isc">الحلول المتكاملة</b><span class="pair-watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z"/></svg><span data-i18n="pair_watch">شاهد الفيلم</span></span></span>
+        </a>
+        <!-- A podcast across the whole width, its cover as if on air: the light, the turning rays of its picture, and a
+             voice along the bottom (css/pair.css, js/pair.js). It leads to the episode in the Podcast tab of productions.html. -->
+        <a class="pod" href="productions.html#habiba">
+            <span class="pod-pic"><img src="assets/images/films/habiba.webp" srcset="assets/images/films/habiba-960.webp 960w, assets/images/films/habiba.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy"></span>
+            <span class="pod-rays" aria-hidden="true"></span>
+            <span class="pod-air"><i></i><span data-i18n="pod_air">على الهواء</span></span>
+            <span class="pod-text">
+                <span class="pod-kicker" data-i18n="pod_label">بودكاست</span>
+                <b data-i18n="pod_show">ضيف شرف</b>
+                <span class="pod-sub" data-i18n="film_habiba_sub">حلقة مميزة ومختلفة مع العالمي د. أحمد حبيبة</span>
+            </span>
+            <span class="pod-play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12z"/></svg></i><span><span data-i18n="pod_watch">شاهد الحلقة</span><bdi dir="ltr">51:37</bdi></span></span>
+            <span class="pod-wave" aria-hidden="true"></span>
         </a>
     </div>
 
@@ -598,12 +612,12 @@
     </button>
 
     <script src="js/header.js?v=4"></script>
-    <script src="js/main.js?v=25"></script>
+    <script src="js/main.js?v=26"></script>
     <script src="js/footer.js?v=1" defer></script>
 
     <script src="js/zone.js?v=8"></script>
     <script src="js/billboard.js?v=4"></script>
-    <script src="js/pair.js?v=3"></script>
+    <script src="js/pair.js?v=4"></script>
     <script src="js/strip.js?v=4"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->

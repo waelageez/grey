@@ -14,6 +14,57 @@
 .pair-film:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
 @media (hover: hover) and (pointer: fine) { .pair .pair-film:hover img, .pair .pair-film:hover video { transform: scale(1.035); } }
 @media (max-width: 767px) { .pair { grid-template-columns: 1fr; } }
+
+/* ── A podcast across the whole width (js/pair.js) ──
+   Its cover is "on air": a red light, the rays of the picture turning slowly behind the microphone,
+   a slow push in, and a voice along the bottom. Everything rests while it is off the screen. */
+.pod { --wave: clamp(46px, 7.5vw, 104px); position: relative; isolation: isolate; grid-column: 1 / -1; display: block; aspect-ratio: 21 / 9; min-height: 440px; overflow: hidden; background: #0a0a0a; color: #fef7f5; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pod-pic { position: absolute; inset: 0; overflow: hidden; transition: transform 1.6s cubic-bezier(.16, 1, .3, 1); }
+.pair .pod-pic img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; object-position: 50% 40%; opacity: 1 !important; transition: none !important; filter: brightness(.86) contrast(1.05); transform-origin: 49% 64%; animation: pod-push 28s ease-in-out infinite alternate; }
+@keyframes pod-push { from { transform: scale(1.03); } to { transform: scale(1.15) translate(-1.2%, -.8%); } }
+/* the rays of the cover, turning: they meet behind the microphone */
+.pod-rays { position: absolute; left: 49%; top: 64%; z-index: 1; width: 190vmax; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(#fff 0 5deg, #0000 5deg 15deg); mix-blend-mode: soft-light; opacity: .55; pointer-events: none;
+    -webkit-mask: radial-gradient(closest-side, #000 6%, #0000 62%); mask: radial-gradient(closest-side, #000 6%, #0000 62%); animation: pod-turn 80s linear infinite; }
+@keyframes pod-turn { to { rotate: 1turn; } }
+.pod::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, #000 0, #000d calc(var(--wave) + 2%), #0006 52%, #0000 72%); pointer-events: none; }
+.pod-air { position: absolute; inset-block-start: clamp(18px, 2.4vw, 40px); inset-inline-start: clamp(18px, 2.4vw, 44px); z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 99px; background: #0a0a0acc; font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pod-air i { width: 9px; height: 9px; border-radius: 50%; background: #e0362f; animation: pod-light 1.6s ease-out infinite; }
+@keyframes pod-light { 0% { box-shadow: 0 0 0 0 #e0362f99; } 70%, 100% { box-shadow: 0 0 0 9px #e0362f00; } }
+.pod-text { position: absolute; inset-block-end: calc(var(--wave) + clamp(14px, 1.6vw, 26px)); inset-inline-start: clamp(18px, 2.4vw, 44px); z-index: 3; display: grid; gap: .3em; max-width: min(46rem, 70%); }
+.pod-kicker { font-size: clamp(.85rem, 1vw, 1rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+[lang="ar"] .pod-kicker { letter-spacing: 0; }
+.pod-text b { font-size: clamp(2.6rem, 6.6vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
+[lang="ar"] .pod-text b { letter-spacing: 0; line-height: 1.2; }
+.pod-sub { font-size: clamp(1rem, 1.45vw, 1.4rem); font-weight: 500; line-height: 1.5; opacity: .88; text-wrap: balance; }
+.pod-play { position: absolute; inset-block-end: calc(var(--wave) + clamp(14px, 1.6vw, 26px)); inset-inline-end: clamp(18px, 2.4vw, 44px); z-index: 3; display: flex; align-items: center; gap: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 600; }
+.pod-play > span { display: grid; gap: 2px; }
+.pod-play bdi { font-variant-numeric: tabular-nums; opacity: .7; }
+.pod-play i { display: grid; place-items: center; width: clamp(62px, 6vw, 96px); aspect-ratio: 1; border-radius: 50%; background: #fef7f5; color: #0a0a0a; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.pod-play svg { width: 34%; fill: currentColor; translate: 7% 0; }
+/* the voice: bars made by js/pair.js, each breathing at its own pace */
+.pod-wave { position: absolute; inset: auto 0 0; z-index: 3; display: flex; align-items: flex-end; gap: 3px; height: var(--wave); padding: 0 3px 3px; pointer-events: none; }
+.pod-wave i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(to top, #fef7f5, #fef7f566); transform-origin: 50% 100%; transform: scaleY(var(--lo, .2)); animation: pod-voice var(--t, 1s) ease-in-out var(--w, 0s) infinite alternate; }
+@keyframes pod-voice { to { transform: scaleY(var(--hi, .8)); } }
+.pod.off .pod-pic img, .pod.off .pod-rays, .pod.off .pod-wave i, .pod.off .pod-air i { animation-play-state: paused; }
+.pod:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+@media (hover: hover) and (pointer: fine) {
+    .pod:hover .pod-pic { transform: scale(1.03); }
+    .pod:hover .pod-play i { transform: scale(1.1); }
+}
+.pod:active .pod-play i { transform: scale(.94); }
+@media (max-width: 767px) {
+    .pod { --wave: 54px; aspect-ratio: 4 / 5; min-height: 0; }
+    /* an upright screen cannot hold both faces: it holds the guest, and the rays come from the microphone at its edge */
+    .pair .pod-pic img { object-position: 90% 40%; transform-origin: 78% 35%; }
+    .pod-rays { top: 62%; left: -3%; }
+    .pod-text { max-width: none; inset-inline-end: 20px; inset-block-end: calc(var(--wave) + 96px); }
+    .pod-play { inset-inline: 20px auto; inset-block-end: calc(var(--wave) + 18px); }
+    .pod-play i { width: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pair .pod-pic img, .pod-rays, .pod-air i { animation: none; }
+    .pod-wave i { animation: none; transform: scaleY(calc(var(--hi, .8) * .7)); }
+}
 @media (prefers-reduced-motion: reduce) { .pair .pair-film img, .pair .pair-film video { transition: none !important; transform: none !important; } }
 
 /* the main film on phones: the same kind of loop, filling the section (shown by styles.css up to 767px) */
