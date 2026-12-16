@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=1">
     <link rel="stylesheet" href="css/styles.css?v=16">
     <link rel="stylesheet" href="css/header.css?v=4">
-    <link rel="stylesheet" href="css/films.css?v=3">
+    <link rel="stylesheet" href="css/films.css?v=4">
     <link rel="stylesheet" href="css/footer.css?v=3">
     <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
     <link rel="stylesheet" href="css/tailwind.css?v=1">
@@ -146,6 +146,26 @@
             </div>
         </article>
 
+        <!-- Behind the scenes: a strip of film that drifts by on its own (css/pair.css, js/pair.js). Its pictures are in assets/images/bts,
+             cut from the portfolio (assets/pdf/Portfolio.pdf), at 800 pixels. -->
+        <div class="bts" role="group" aria-labelledby="bts-title">
+            <div class="bts-head">
+                <h2 id="bts-title" data-i18n="bts_title">خلف الكواليس</h2>
+                <p data-i18n="bts_sub">الضوء، والكاميرا، والناس: هكذا نصنع ما تراه.</p>
+            </div>
+            <div class="bts-film" dir="ltr">
+            <ul class="bts-row">
+                <li><img src="assets/images/bts/light-test-800.webp" width="800" height="532" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/camera-monitor-800.webp" width="598" height="800" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/green-set-800.webp" width="800" height="445" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/podcast-set-800.webp" width="800" height="356" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/interview-monitor-800.webp" width="448" height="800" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/gimbal-setup-800.webp" width="800" height="528" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/candles-opening-800.webp" width="800" height="376" alt="" loading="lazy"></li>
+                <li><img src="assets/images/bts/cleo-anniversary-800.webp" width="800" height="447" alt="" loading="lazy"></li>
+            </ul>
+            </div>
+        </div>
         </section>
 
         <div class="films-end">
@@ -221,10 +241,10 @@
         </svg>
     </button>
 
-    <script src="js/header.js?v=4"></script>
+    <script src="js/header.js?v=5"></script>
     <script src="js/main.js?v=28"></script>
     <script src="js/footer.js?v=1" defer></script>
-    <script src="js/films.js?v=4"></script>
+    <script src="js/films.js?v=5"></script>
 </body>
 
 </html>

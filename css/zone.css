@@ -1,6 +1,8 @@
 /* ═══ ABOUT: BETWEEN BLACK AND WHITE ═══
    --p  how far the grey has opened, 0 → 1   (played once by js/zone.js)
-   --q  how visible the main line is, 0 → 1; --r the story under it */
+   --q  how visible the main line is, 0 → 1; --r the story under it
+   --d  how far the grey has gone dark again as the visitor scrolls on, 0 → 1: the page turns black
+        and the words keep the grey (js/zone.js) */
 .zone {
     --grey: #aaa6a4;
     --ink: #0f0f0f;
@@ -9,12 +11,20 @@
     --p: 0;
     --q: 0;
     --r: 0;
+    --d: 0;
     position: relative;
     animation: none;
     background: var(--grey);
     color: var(--ink);
 }
 .zone ::selection { background: var(--ink); color: #fef7f5; }
+/* the grey goes dark, the words take the grey: from grey with black words to black with grey words */
+@supports (color: color-mix(in srgb, red, blue)) {
+    .zone { --dim: color-mix(in srgb, var(--grey), #050505 calc(var(--d) * 100%)); background: var(--dim); color: color-mix(in srgb, var(--ink), var(--grey) calc(var(--d) * 100%)); }
+    .zone .zone-body { background: var(--dim); }
+    .zone .zone-verse figcaption { color: color-mix(in srgb, #2a2726, #8a8685 calc(var(--d) * 100%)); }
+}
+.zone-live .zone-fog { filter: brightness(calc(1 - var(--d) * .97)); }
 .zone p, .zone h2, .zone h3, .zone figure, .zone blockquote { margin: 0; }
 
 /* ── The split ── */

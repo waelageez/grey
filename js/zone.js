@@ -27,6 +27,20 @@
         else if (e.intersectionRatio >= share) { arrive.disconnect(); openGrey(); }
     }, { threshold: [0, .2, .4, share] });
     arrive.observe(pin);
+    /* Once the grey has opened, it holds while the visitor stays; as they scroll on it goes dark,
+       and the words keep the grey. Scrolling back brings the grey back. */
+    let dimQueued = false;
+    function dim() {
+        dimQueued = false;
+        const r = pin.getBoundingClientRect(), from = innerHeight * .08, to = -r.height * .5;
+        const p = +zone.style.getPropertyValue('--p') || 0;
+        const d = (ramp(r.top, from, to) * p).toFixed(4);
+        if (zone.style.getPropertyValue('--d') !== d) zone.style.setProperty('--d', d);
+    }
+    const queueDim = () => { if (!dimQueued) { dimQueued = true; requestAnimationFrame(dim); } };
+    addEventListener('scroll', queueDim, { passive: true });
+    addEventListener('resize', queueDim);
+    new MutationObserver(queueDim).observe(zone, { attributes: true, attributeFilter: ['style'] });
     /* nothing lies over these words, or over the verse */
     const shown = new Set();
     const quiet = new IntersectionObserver((list) => {

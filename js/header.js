@@ -11,6 +11,7 @@
         const line = bar.offsetHeight / 2, under = (el) => { const r = el.getBoundingClientRect(); return r.top <= line && r.bottom > line + 40; };
         if (!about || !under(about) || about.querySelector('.zone-night').getBoundingClientRect().top <= line) return false;
         const p = about.style.getPropertyValue('--p');               // About begins black and white: grey once it has opened
+        if (+about.style.getPropertyValue('--d') > .5) return false;  // and dark again once the grey has gone black
         return +p > .5 || about.querySelector('.zone-body').getBoundingClientRect().top <= line;
     }
     let last = scrollY, queued = false;

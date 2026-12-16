@@ -65,6 +65,19 @@
         show(tabs.find((t) => t.getAttribute('aria-controls') === shelf.id), true);
         if (target !== shelf) target.scrollIntoView();
     }
+    // Behind the scenes, in the Podcast tab: the strip is doubled so it drifts without end, at the same pace on every screen.
+    // Its pace is measured whenever its size changes: the tab may be hidden when the page opens.
+    const strip = document.querySelector('.bts-row');
+    if (strip) {
+        const room = strip.closest('.bts');
+        [...strip.children].forEach((li) => { const copy = li.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); strip.append(copy); });
+        const pace = () => { if (strip.scrollWidth) strip.style.setProperty('--long', `${Math.round(strip.scrollWidth / 2 / 45)}s`); };
+        if ('ResizeObserver' in window) new ResizeObserver(pace).observe(strip); else pace();
+        if ('IntersectionObserver' in window) {
+            room.classList.add('off');
+            new IntersectionObserver(([e]) => room.classList.toggle('off', !e.isIntersecting)).observe(room);
+        }
+    }
     if (!('IntersectionObserver' in window)) { films.forEach((f) => f.classList.add('lit')); return; }
     const lights = new IntersectionObserver((list) => list.forEach((e) => {
         if (e.intersectionRatio >= .45) e.target.classList.add('lit');
