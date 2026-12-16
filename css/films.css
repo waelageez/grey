@@ -82,6 +82,9 @@
     .film iframe { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; z-index: 2; }
     .film.playing .film-still { opacity: 1; visibility: visible; pointer-events: none; }
     .film.playing .film-play { visibility: hidden; }
+    /* the player on an iPhone puts its controls under the picture: give it that room, and the name moves down */
+    .film.playing .film-frame { aspect-ratio: auto; height: calc(56.25vw + 76px); }
+    .film.playing iframe, .film.playing .film-screen::after { aspect-ratio: auto; height: calc(56.25vw + 76px); }
 }
 @media (min-width: 701px) { .film-frame { position: absolute; inset: 0; } }
 @media (prefers-reduced-motion: reduce) {
