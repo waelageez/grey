@@ -33,6 +33,7 @@
     let cinema = null;
     const leave = () => {
         if (!cinema) return;
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         cinema.remove();
         cinema = null;
         document.documentElement.classList.remove('cinema-open');
@@ -47,9 +48,20 @@
         cinema.setAttribute('role', 'dialog');
         cinema.setAttribute('aria-modal', 'true');
         cinema.setAttribute('aria-label', title);
-        cinema.innerHTML = `<div class="cinema-bar"><b></b><button type="button" class="cinema-close" aria-label="${ar ? 'إغلاق' : 'Close'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>`;
+        // A full screen button where the phone allows it (Android). An iPhone lets only its own video player fill the
+        // screen, and the players keep theirs inside; there, turning the phone sideways gives the film the screen (css).
+        const full = document.fullscreenEnabled && cinema.requestFullscreen
+            ? `<button type="button" class="cinema-full" aria-label="${ar ? 'ملء الشاشة' : 'Full screen'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>` : '';
+        cinema.innerHTML = `<div class="cinema-bar"><b></b><span class="cinema-tools">${full}<button type="button" class="cinema-close" aria-label="${ar ? 'إغلاق' : 'Close'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></span></div>`;
         cinema.querySelector('b').textContent = title;
         cinema.querySelector('.cinema-close').addEventListener('click', close);
+        const fullButton = cinema.querySelector('.cinema-full');
+        if (fullButton) fullButton.addEventListener('click', () => {
+            if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+            cinema.requestFullscreen().then(() => {
+                if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+            }).catch(() => {});
+        });
         cinema.append(make(film, title));
         document.body.append(cinema);
         document.documentElement.classList.add('cinema-open');

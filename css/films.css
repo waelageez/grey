@@ -90,12 +90,23 @@
 .cinema-bar { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: calc(env(safe-area-inset-top) + 10px) 16px 10px 20px; }
 [dir="rtl"] .cinema-bar { padding-inline: 20px 16px; }
 .cinema-bar b { overflow: hidden; font-size: 1.2rem; font-weight: 700; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
-.cinema-close { display: grid; flex: none; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cinema-close:active { background: #ffffff33; }
-.cinema-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.cinema-close svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.cinema-tools { display: flex; flex: none; gap: 10px; }
+.cinema-close, .cinema-full { display: grid; flex: none; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cinema-close:active, .cinema-full:active { background: #ffffff33; }
+.cinema-close:focus-visible, .cinema-full:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cinema-close svg, .cinema-full svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cinema:fullscreen .cinema-full svg { transform: rotate(180deg); }
 .cinema iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
 html.cinema-open, html.cinema-open body { overflow: hidden; }
+/* the phone turned sideways: the film takes the screen; the bar becomes a narrow strip at its side, with its buttons only */
+@media (orientation: landscape) and (max-height: 520px) {
+    .cinema { flex-direction: row; padding-bottom: 0; }
+    .cinema-bar { flex-direction: column; justify-content: flex-start; padding: 12px max(8px, env(safe-area-inset-left)) 12px 8px; }
+    [dir="rtl"] .cinema-bar { padding-inline: 8px max(8px, env(safe-area-inset-right)); }
+    .cinema-bar b { display: none; }
+    .cinema-tools { flex-direction: column-reverse; }
+    .cinema iframe { height: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
     .films-mark { animation: none; background: #fef7f5; }
     .films-tabs { animation: none; opacity: 1; }
