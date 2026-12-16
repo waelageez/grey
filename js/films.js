@@ -1,5 +1,7 @@
-/* Our Work (css/films.css): the lights of each screen, and one film at a time. The player (Google Drive or
-   YouTube, in data-player) is loaded only when its film is started, and leaves when the visitor has gone on. */
+/* Our Work (css/films.css): the lights of each screen, and one film at a time.
+   Grey's own films are on this website (data-video: assets/films/<name>-1080.mp4 and -720.mp4) and play in the
+   browser's own player: at once, full screen on any phone, and from where the visitor stopped last time.
+   The others play in YouTube's player (data-player), loaded only when the film is started. */
 (function () {
     const films = [...document.querySelectorAll('.film')];
     // The players choose the quality by their own size: on a computer they get a true 1080 screen, fitted to the page.
@@ -12,11 +14,74 @@
     };
     addEventListener('resize', () => films.forEach(fit));
     const stop = (film) => {
-        const player = film.querySelector('iframe');
+        const player = film.querySelector('iframe, video');
         if (!player) return;
         player.remove();
         film.classList.remove('playing');
     };
+
+    /* ── Our own films ── */
+    const ar = () => document.documentElement.lang === 'ar';
+    const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    // a phone, or a slow or saving connection, gets 720; a computer 1080
+    const size = () => {
+        const c = navigator.connection;
+        return innerWidth <= 700 || (c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))) ? 720 : 1080;
+    };
+    const remember = (film) => {
+        try { return +localStorage.getItem('grey_film_' + film.id) || 0; } catch (err) { return 0; }
+    };
+    const keep = (film, t) => {
+        try { t ? localStorage.setItem('grey_film_' + film.id, Math.floor(t)) : localStorage.removeItem('grey_film_' + film.id); } catch (err) {}
+    };
+    // The film is asked for as soon as a finger or the pointer reaches it, so it is ready by the tap.
+    const prime = (film) => {
+        if (!film.dataset.video || film.primed) return film.primed;
+        const video = document.createElement('video');
+        video.preload = 'auto';
+        video.src = `${film.dataset.video}-${size()}.mp4`;
+        return (film.primed = video);
+    };
+    const play = (film, title) => {
+        const video = prime(film);
+        film.primed = null;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.title = title;
+        const still = film.querySelector('.film-frame img');
+        if (still) video.poster = still.currentSrc || still.src;
+        // where the visitor stopped last time: the film goes on from there, and one tap starts it over
+        const saved = remember(film);
+        const resume = () => {
+            if (!(saved > 15 && saved < video.duration - 30)) return;
+            video.currentTime = saved;
+            const over = document.createElement('button');
+            over.type = 'button';
+            over.className = 'film-resume';
+            over.innerHTML = ar() ? `نكمل من <bdi dir="ltr">${clock(saved)}</bdi> · <u>ابدأ من البداية</u>` : `Continuing from ${clock(saved)} · <u>Start over</u>`;
+            over.addEventListener('click', () => { video.currentTime = 0; video.play().catch(() => {}); over.remove(); });
+            film.querySelector('.film-screen').append(over);
+            setTimeout(() => over.classList.add('gone'), 7000);
+            setTimeout(() => over.remove(), 7700);
+        };
+        if (video.readyState >= 1) resume(); else video.addEventListener('loadedmetadata', resume, { once: true });
+        let last = 0;
+        video.addEventListener('timeupdate', () => {
+            if (Math.abs(video.currentTime - last) < 4) return;
+            last = video.currentTime;
+            keep(film, last);
+        });
+        video.addEventListener('ended', () => keep(film, 0));
+        film.querySelector('.film-screen').append(video);
+        video.play().catch(() => {});
+        return video;
+    };
+    films.forEach((film) => {
+        if (!film.dataset.video) return;
+        const still = film.querySelector('.film-still');
+        ['pointerenter', 'touchstart', 'focus'].forEach((type) => still.addEventListener(type, () => prime(film), { passive: true }));
+    });
     const make = (film, title) => {
         const player = document.createElement('iframe');
         player.src = film.dataset.player;
@@ -73,10 +138,15 @@
         const button = film.querySelector('.film-still'), title = film.querySelector('b');
         button.addEventListener('click', () => {
             films.forEach(stop);
-            if (phone.matches) return watch(film, title.textContent);
-            const player = make(film, title.textContent);
-            film.querySelector('.film-screen').append(player);
-            fit(film);
+            film.querySelectorAll('.film-resume').forEach((b) => b.remove());
+            let player;
+            if (film.dataset.video) player = play(film, title.textContent);   // full width on a phone too: its own player fits
+            else if (phone.matches) return watch(film, title.textContent);
+            else {
+                player = make(film, title.textContent);
+                film.querySelector('.film-screen').append(player);
+                fit(film);
+            }
             film.classList.add('playing', 'lit');
             player.focus();
             document.getElementById('main-nav').classList.add('away');   // nothing over the picture; it returns on scrolling up
@@ -129,7 +199,10 @@
     if (!('IntersectionObserver' in window)) { films.forEach((f) => f.classList.add('lit')); return; }
     const lights = new IntersectionObserver((list) => list.forEach((e) => {
         if (e.intersectionRatio >= .45) e.target.classList.add('lit');
-        if (!e.isIntersecting && !document.fullscreenElement) stop(e.target);
+        if (e.isIntersecting || document.fullscreenElement) return;
+        const video = e.target.querySelector('video');
+        if (video) { if (!video.webkitDisplayingFullscreen) video.pause(); }   // ours waits where it is
+        else stop(e.target);
     }), { threshold: [0, .45] });
     films.forEach((film) => lights.observe(film));
     setTimeout(() => first() && first().classList.add('lit'), 1700);           // the logo lights up first, then the first screen

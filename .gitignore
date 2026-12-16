@@ -12,6 +12,8 @@
 !/tools/
 
 # never publish
+# the full films: too big for GitHub, uploaded straight to the server
+/assets/video/
 .DS_Store
 __MACOSX/
 Thumbs.db

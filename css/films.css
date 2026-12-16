@@ -32,7 +32,7 @@
 /* the light of the screen in the room */
 .film-glow { position: absolute; inset: -9% -4%; z-index: 0; background-size: cover; background-position: center; filter: blur(70px) saturate(1.35); opacity: 0; transform: translateZ(0); transition: opacity 1.8s ease-out; pointer-events: none; }
 .film.lit .film-glow { opacity: .5; }
-.film-screen { position: relative; z-index: 1; width: min(100%, 92vh * 16 / 9); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; background: #000; clip-path: inset(17% 5%); transition: clip-path 1.5s cubic-bezier(.16, 1, .3, 1); }
+.film-screen { position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; background: #000; clip-path: inset(17% 5%); transition: clip-path 1.5s cubic-bezier(.16, 1, .3, 1); }
 .film.lit .film-screen { clip-path: inset(0); }
 /* the edge of the screen: one fine line of light, not a frame */
 .film-screen::after { content: ""; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 1px #ffffff2e; pointer-events: none; }
@@ -54,7 +54,12 @@
 .film-still:active .film-play i { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .film-still:hover .film-play i { transform: scale(1.1); } }
 
-.film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.film iframe, .film video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.film video { z-index: 2; object-fit: contain; }
+/* "continuing from 4:12 · start over", for a few seconds */
+.film-resume { position: absolute; inset-block-start: clamp(12px, 2vw, 24px); inset-inline-start: clamp(12px, 2vw, 24px); z-index: 4; padding: .6em 1.1em; border: 0; border-radius: 999px; background: #0a0a0acc; color: #fef7f5; font: inherit; font-size: clamp(.85rem, 1vw, 1rem); font-weight: 600; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: cinema-in .4s ease-out; transition: opacity .6s; }
+.film-resume u { text-underline-offset: 3px; }
+.film-resume.gone { opacity: 0; pointer-events: none; }
 .film.playing .film-still { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .film.playing .film-glow { opacity: .28; }
 
@@ -79,7 +84,7 @@
     .films-tabs button { min-width: 6.5em; padding-inline: 1.3em; }
     .film-play { flex-direction: row-reverse; gap: 12px; }
     .film-play i { width: 60px; }
-    .film iframe { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; z-index: 2; }
+    .film iframe, .film video { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 9; z-index: 2; }
     .film.playing .film-still { opacity: 1; visibility: visible; pointer-events: none; }
     .film.playing .film-play { visibility: hidden; }
 }
