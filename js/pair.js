@@ -58,9 +58,27 @@
         };
         bars();
         addEventListener('resize', bars);
+        // the camera's timecode runs at 25 frames a second, only while the cover is on the screen
+        const tc = pod.querySelector('.pf-tc'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const pad = (n) => String(n).padStart(2, '0');
+        let frames = (17 * 60 + 42) * 25 + 10, from = 0, shown = 0;
+        const run = (now) => {
+            if (pod.classList.contains('off')) return;
+            const f = frames + Math.floor((now - from) / 40);
+            if (f !== shown) {
+                shown = f;
+                tc.textContent = `${pad(Math.floor(f / 90000) % 24)}:${pad(Math.floor(f / 1500) % 60)}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`;
+            }
+            requestAnimationFrame(run);
+        };
+        const show = (on) => {
+            if (on === !pod.classList.contains('off')) return;
+            pod.classList.toggle('off', !on);
+            if (on && !still) { from = performance.now(); frames = shown || frames; requestAnimationFrame(run); }
+        };
         pod.classList.add('off');
-        if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => pod.classList.toggle('off', !e.isIntersecting)).observe(pod);
-        else pod.classList.remove('off');
+        if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => show(e.isIntersecting)).observe(pod);
+        else show(true);
     }
 
     // YouTube chooses the quality by the size of its player: give it a true 1080 one, and fit that to the section.

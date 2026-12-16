@@ -613,6 +613,7 @@ const translations = {
     pod_air: "On air",
     pod_show: "Dayf Sharaf",
     pod_watch: "Watch the episode",
+    pod_all: "All podcast episodes",
     films_end: "The next film is your story.",
   },
   ar: {
@@ -770,6 +771,7 @@ const translations = {
     pod_air: "على الهواء",
     pod_show: "ضيف شرف",
     pod_watch: "شاهد الحلقة",
+    pod_all: "كل حلقات البودكاست",
     films_end: "الفيلم القادم قصتك.",
   },
 };

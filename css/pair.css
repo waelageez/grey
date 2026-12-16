@@ -16,72 +16,96 @@
 @media (max-width: 767px) { .pair { grid-template-columns: 1fr; } }
 
 /* ── A podcast across the whole width (js/pair.js) ──
-   Its cover is "on air": a red light, the rays of the picture turning slowly behind the microphone,
-   a slow push in, and a voice along the bottom. Everything rests while it is off the screen. */
-.pod { --wave: clamp(46px, 7.5vw, 104px); position: relative; isolation: isolate; grid-column: 1 / -1; display: block; aspect-ratio: 21 / 9; min-height: 440px; overflow: hidden; background: #0a0a0a; color: #fef7f5; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+   The whole cover, seen through the viewfinder of the camera filming it: corners, REC and a running timecode,
+   the thirds and a cross, sound meters; the rays of the picture turn behind the microphone, and a voice runs
+   along the bottom. Everything rests while it is off the screen. */
+.pod { --wave: clamp(46px, 6.5vw, 96px); --edge: clamp(18px, 2.6vw, 46px); position: relative; isolation: isolate; grid-column: 1 / -1; aspect-ratio: 16 / 9; overflow: hidden; background: #070707; color: #fef7f5; }
+.pod-screen { position: absolute; inset: 0; overflow: hidden; }
 .pod-pic { position: absolute; inset: 0; overflow: hidden; transition: transform 1.6s cubic-bezier(.16, 1, .3, 1); }
-.pair .pod-pic img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; object-position: 50% 40%; opacity: 1 !important; transition: none !important; filter: brightness(.86) contrast(1.05); transform-origin: 49% 64%; animation: pod-push 28s ease-in-out infinite alternate; }
-@keyframes pod-push { from { transform: scale(1.03); } to { transform: scale(1.15) translate(-1.2%, -.8%); } }
+.pair .pod-pic img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none; object-fit: cover; opacity: 1 !important; transition: none !important; filter: brightness(.9) contrast(1.04); transform-origin: 48% 60%; animation: pod-push 30s ease-in-out infinite alternate; }
+@keyframes pod-push { from { transform: none; } to { transform: scale(1.05); } }
 /* the rays of the cover, turning: they meet behind the microphone */
-.pod-rays { position: absolute; left: 49%; top: 64%; z-index: 1; width: 190vmax; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(#fff 0 5deg, #0000 5deg 15deg); mix-blend-mode: soft-light; opacity: .55; pointer-events: none;
-    -webkit-mask: radial-gradient(closest-side, #000 6%, #0000 62%); mask: radial-gradient(closest-side, #000 6%, #0000 62%); animation: pod-turn 80s linear infinite; }
+.pod-rays { position: absolute; left: 48%; top: 60%; width: 190vmax; aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(#fff 0 5deg, #0000 5deg 15deg); mix-blend-mode: soft-light; opacity: .5; pointer-events: none;
+    -webkit-mask: radial-gradient(closest-side, #000 6%, #0000 60%); mask: radial-gradient(closest-side, #000 6%, #0000 60%); animation: pod-turn 80s linear infinite; }
 @keyframes pod-turn { to { rotate: 1turn; } }
-.pod::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, #000 0, #000d calc(var(--wave) + 2%), #0006 52%, #0000 72%); pointer-events: none; }
-.pod-air { position: absolute; inset-block-start: clamp(18px, 2.4vw, 40px); inset-inline-start: clamp(18px, 2.4vw, 44px); z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 99px; background: #0a0a0acc; font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.pod-air i { width: 9px; height: 9px; border-radius: 50%; background: #e0362f; animation: pod-light 1.6s ease-out infinite; }
-@keyframes pod-light { 0% { box-shadow: 0 0 0 0 #e0362f99; } 70%, 100% { box-shadow: 0 0 0 9px #e0362f00; } }
-.pod-text { position: absolute; inset-block-end: calc(var(--wave) + clamp(14px, 1.6vw, 26px)); inset-inline-start: clamp(18px, 2.4vw, 44px); z-index: 3; display: grid; gap: .3em; max-width: min(46rem, 70%); }
+.pod::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, #000 0, #000d calc(var(--wave) + 3%), #0007 44%, #0000 64%); pointer-events: none; }
+
+/* the viewfinder */
+.pod-finder { position: absolute; inset: 0; z-index: 3; pointer-events: none; font: 600 clamp(.7rem, .95vw, .95rem)/1 Cairo, sans-serif; letter-spacing: .12em; font-variant-numeric: tabular-nums;
+    background: linear-gradient(#fef7f51f, #fef7f51f) 33.33% 0 / 1px 100% no-repeat, linear-gradient(#fef7f51f, #fef7f51f) 66.66% 0 / 1px 100% no-repeat,
+        linear-gradient(#fef7f51f, #fef7f51f) 0 33.33% / 100% 1px no-repeat, linear-gradient(#fef7f51f, #fef7f51f) 0 66.66% / 100% 1px no-repeat; }
+.pf-corner { --c: clamp(22px, 3vw, 52px); position: absolute; width: var(--c); height: var(--c); border: 2px solid #fef7f5d9; }
+.pf-corner:nth-child(1) { top: var(--edge); left: var(--edge); border-width: 2px 0 0 2px; }
+.pf-corner:nth-child(2) { top: var(--edge); right: var(--edge); border-width: 2px 2px 0 0; }
+.pf-corner:nth-child(3) { bottom: calc(var(--wave) + var(--edge)); left: var(--edge); border-width: 0 0 2px 2px; }
+.pf-corner:nth-child(4) { bottom: calc(var(--wave) + var(--edge)); right: var(--edge); border-width: 0 2px 2px 0; }
+.pf-rec, .pf-cam { position: absolute; top: calc(var(--edge) + clamp(10px, 1.2vw, 20px)); display: flex; align-items: center; gap: .7em; padding: .55em .8em; border-radius: 4px; background: #0a0a0a99; }
+.pf-rec { left: calc(var(--edge) + clamp(10px, 1.2vw, 20px)); }
+.pf-cam { right: calc(var(--edge) + clamp(10px, 1.2vw, 20px)); opacity: .85; }
+.pf-rec i { width: .8em; height: .8em; border-radius: 50%; background: #e0362f; box-shadow: 0 0 10px #e0362f; animation: pf-blink 1s steps(1) infinite; }
+@keyframes pf-blink { 50% { opacity: .15; } }
+.pf-rec b { font-weight: 600; letter-spacing: .08em; }
+.pf-cross { position: absolute; left: 50%; top: 50%; width: clamp(18px, 2vw, 30px); aspect-ratio: 1; translate: -50% -50%; opacity: .6;
+    background: linear-gradient(#fef7f5, #fef7f5) center / 1px 100% no-repeat, linear-gradient(#fef7f5, #fef7f5) center / 100% 1px no-repeat; }
+/* sound meters: two columns of segments, the top ones red */
+.pf-meters { position: absolute; right: calc(var(--edge) + clamp(10px, 1.2vw, 20px)); top: 40%; display: flex; gap: 4px; height: clamp(90px, 16vw, 230px); translate: 0 -50%; padding: 5px; border-radius: 4px; background: #0a0a0a80; }
+.pf-meters i { width: clamp(5px, .5vw, 8px); background: linear-gradient(to top, #fef7f5 0 74%, #f2b33d 74% 87%, #e0362f 87%);
+    -webkit-mask: repeating-linear-gradient(to top, #000 0 5px, #0000 5px 7px); mask: repeating-linear-gradient(to top, #000 0 5px, #0000 5px 7px);
+    clip-path: inset(55% 0 0); animation: pf-level 1.3s steps(9) infinite; }
+.pf-meters i + i { animation-duration: 1.07s; animation-delay: -.4s; }
+/* on the side away from the words */
+[dir="rtl"] .pf-meters { right: auto; left: calc(var(--edge) + clamp(10px, 1.2vw, 20px)); }
+@keyframes pf-level { 0% { clip-path: inset(62% 0 0); } 18% { clip-path: inset(24% 0 0); } 34% { clip-path: inset(48% 0 0); } 52% { clip-path: inset(9% 0 0); } 70% { clip-path: inset(40% 0 0); } 86% { clip-path: inset(18% 0 0); } 100% { clip-path: inset(62% 0 0); } }
+
+/* the words, and the two ways in */
+.pod-text { position: absolute; inset-block-end: calc(var(--wave) + var(--edge) + clamp(14px, 2vw, 34px)); inset-inline-start: calc(var(--edge) + clamp(14px, 2vw, 34px)); z-index: 3; display: grid; gap: .3em; max-width: min(46rem, 58%); pointer-events: none; }
 .pod-kicker { font-size: clamp(.85rem, 1vw, 1rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 [lang="ar"] .pod-kicker { letter-spacing: 0; }
-.pod-text b { font-size: clamp(2.6rem, 6.6vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
+.pod-text b { font-size: clamp(2.6rem, 6.4vw, 7rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; }
 [lang="ar"] .pod-text b { letter-spacing: 0; line-height: 1.2; }
 .pod-sub { font-size: clamp(1rem, 1.45vw, 1.4rem); font-weight: 500; line-height: 1.5; opacity: .88; text-wrap: balance; }
-.pod-play { position: absolute; inset-block-end: calc(var(--wave) + clamp(14px, 1.6vw, 26px)); inset-inline-end: clamp(18px, 2.4vw, 44px); z-index: 3; display: flex; align-items: center; gap: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 600; }
+.pod-link { position: absolute; inset: 0; z-index: 4; -webkit-tap-highlight-color: transparent; }
+.pod-link:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+.pod-actions { position: absolute; inset-block-end: calc(var(--wave) + var(--edge) + clamp(14px, 2vw, 34px)); inset-inline-end: calc(var(--edge) + clamp(14px, 2vw, 34px)); z-index: 5; display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); pointer-events: none; }   /* above the cover's link: only its button takes a tap */
+.pod-play { display: flex; align-items: center; gap: 14px; font-size: clamp(.95rem, 1.1vw, 1.1rem); font-weight: 600; }
 .pod-play > span { display: grid; gap: 2px; }
 .pod-play bdi { font-variant-numeric: tabular-nums; opacity: .7; }
 .pod-play i { display: grid; place-items: center; width: clamp(62px, 6vw, 96px); aspect-ratio: 1; border-radius: 50%; background: #fef7f5; color: #0a0a0a; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .pod-play svg { width: 34%; fill: currentColor; translate: 7% 0; }
+.pod-all { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border: 1.5px solid #fef7f5b3; border-radius: 99px; background: #0a0a0a8c; color: #fef7f5; font-size: clamp(.95rem, 1.05vw, 1.05rem); font-weight: 600; text-decoration: none; white-space: nowrap; pointer-events: auto; transition: background-color .3s, color .3s, border-color .3s; -webkit-tap-highlight-color: transparent; }
+.pod-all svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+[dir="rtl"] .pod-all svg { transform: scaleX(-1); }
+.pod-all:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pod-all:active { background: #fef7f5; color: #0a0a0a; }
 /* the voice: bars made by js/pair.js, each breathing at its own pace */
 .pod-wave { position: absolute; inset: auto 0 0; z-index: 3; display: flex; align-items: flex-end; gap: 3px; height: var(--wave); padding: 0 3px 3px; pointer-events: none; }
 .pod-wave i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(to top, #fef7f5, #fef7f566); transform-origin: 50% 100%; transform: scaleY(var(--lo, .2)); animation: pod-voice var(--t, 1s) ease-in-out var(--w, 0s) infinite alternate; }
 @keyframes pod-voice { to { transform: scaleY(var(--hi, .8)); } }
-.pod.off .pod-pic img, .pod.off .pod-rays, .pod.off .pod-wave i, .pod.off .pod-air i { animation-play-state: paused; }
-.pod:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+.pod.off .pod-pic img, .pod.off .pod-rays, .pod.off .pod-wave i, .pod.off .pf-rec i, .pod.off .pf-meters i { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
-    .pod:hover .pod-pic { transform: scale(1.03); }
-    .pod:hover .pod-play i { transform: scale(1.1); }
+    .pod:has(.pod-link:hover) .pod-pic { transform: scale(1.025); }
+    .pod:has(.pod-link:hover) .pod-play i { transform: scale(1.1); }
+    .pod-all:hover { background: #fef7f5; border-color: #fef7f5; color: #0a0a0a; }
+    .pod-all:hover svg { transform: translateX(4px); }
+    [dir="rtl"] .pod-all:hover svg { transform: scaleX(-1) translateX(4px); }
 }
-.pod:active .pod-play i { transform: scale(.94); }
-@media (max-width: 767px) {
-    .pod { --wave: 54px; aspect-ratio: 4 / 5; min-height: 0; }
-    /* an upright screen cannot hold both faces: it holds the guest, and the rays come from the microphone at its edge */
-    .pair .pod-pic img { object-position: 90% 40%; transform-origin: 78% 35%; }
-    .pod-rays { top: 62%; left: -3%; }
-    .pod-text { max-width: none; inset-inline-end: 20px; inset-block-end: calc(var(--wave) + 96px); }
-    .pod-play { inset-inline: 20px auto; inset-block-end: calc(var(--wave) + 18px); }
-    .pod-play i { width: 60px; }
+.pod:has(.pod-link:active) .pod-play i { transform: scale(.94); }
+/* below 1100px the words would cover the cover: the picture stays whole at the top and the words go under it */
+@media (max-width: 1099px) {
+    .pod { --wave: 50px; --edge: 14px; aspect-ratio: auto; display: flex; flex-direction: column; padding-bottom: calc(var(--wave) + 6px); }
+    .pod-screen { position: relative; aspect-ratio: 16 / 9; }
+    .pod::after { display: none; }
+    .pod-screen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, #070707, #07070700); }
+    .pf-corner:nth-child(3), .pf-corner:nth-child(4) { bottom: var(--edge); }
+    .pf-cam { display: none; }
+    .pf-meters { height: 38%; }
+    .pod-text { position: relative; inset: auto; max-width: none; margin-top: -8px; padding: 0 20px; }
+    .pod-actions { position: relative; inset: auto; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 0 20px; }
+    .pod-play i { width: 56px; }
+    .pod-all { min-height: 46px; padding: 0 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .pair .pod-pic img, .pod-rays, .pod-air i { animation: none; }
+    .pair .pod-pic img, .pod-rays, .pf-rec i { animation: none; }
+    .pf-meters i { animation: none; clip-path: inset(30% 0 0); }
     .pod-wave i { animation: none; transform: scaleY(calc(var(--hi, .8) * .7)); }
-}
-@media (prefers-reduced-motion: reduce) { .pair .pair-film img, .pair .pair-film video { transition: none !important; transform: none !important; } }
-
-/* the main film on phones: the same kind of loop, filling the section (shown by styles.css up to 767px) */
-.rp-mobile-thumb { overflow: hidden; }
-.rp-section .rp-mobile-thumb img, .rp-section .rp-mobile-thumb video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; transform: scale(1.02) !important; }
-.rp-section .rp-mobile-thumb img { opacity: 1 !important; }
-.rp-section .rp-mobile-thumb video { opacity: 0 !important; transition: opacity .6s !important; }
-.rp-section .rp-mobile-thumb.moving video { opacity: 1 !important; }
-/* on phones the words stand at the bottom, over the dark, and leave the film and the faces free */
-@media (max-width: 767px) {
-    .rp-section { justify-content: flex-end !important; }
-    .rp-section .rp-vignette { background: linear-gradient(to top, #060606 0%, #060606e6 18%, #06060699 38%, #06060600 60%), linear-gradient(to bottom, #06060680, #06060600 18%); }
-    .rp-section .rp-content { width: 100%; padding-bottom: 54px; }
-    .rp-section .rp-label, .rp-section .rp-live, .rp-section .rp-scroll-cue, .rp-section .rp-scanline, .rp-section .rp-hline { display: none; }
-    .rp-section .rp-title { margin-bottom: 12px; font-size: clamp(2.5rem, 12vw, 3.8rem); line-height: 1; }
-    [lang="ar"] .rp-section .rp-title { line-height: 1.22; }
-    .rp-section .rp-sub { margin-bottom: 22px; font-size: 1.0625rem; letter-spacing: 0; color: #fef7f5; }
-    .rp-section .rp-watch-label { font-size: .95rem; letter-spacing: 0; color: #fef7f5; }
-    .rp-section .rp-watch-circle { width: 64px; height: 64px; }
 }
