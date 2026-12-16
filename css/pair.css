@@ -109,3 +109,22 @@
     .pf-meters i { animation: none; clip-path: inset(30% 0 0); }
     .pod-wave i { animation: none; transform: scaleY(calc(var(--hi, .8) * .7)); }
 }
+
+/* the main film on phones: the same kind of loop, filling the section (shown by styles.css up to 767px) */
+.rp-mobile-thumb { overflow: hidden; }
+.rp-section .rp-mobile-thumb img, .rp-section .rp-mobile-thumb video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; transform: scale(1.02) !important; }
+.rp-section .rp-mobile-thumb img { opacity: 1 !important; }
+.rp-section .rp-mobile-thumb video { opacity: 0 !important; transition: opacity .6s !important; }
+.rp-section .rp-mobile-thumb.moving video { opacity: 1 !important; }
+/* on phones the words stand at the bottom, over the dark, and leave the film and the faces free */
+@media (max-width: 767px) {
+    .rp-section { justify-content: flex-end !important; }
+    .rp-section .rp-vignette { background: linear-gradient(to top, #060606 0%, #060606e6 18%, #06060699 38%, #06060600 60%), linear-gradient(to bottom, #06060680, #06060600 18%); }
+    .rp-section .rp-content { width: 100%; padding-bottom: 54px; }
+    .rp-section .rp-label, .rp-section .rp-live, .rp-section .rp-scroll-cue, .rp-section .rp-scanline, .rp-section .rp-hline { display: none; }
+    .rp-section .rp-title { margin-bottom: 12px; font-size: clamp(2.5rem, 12vw, 3.8rem); line-height: 1; }
+    [lang="ar"] .rp-section .rp-title { line-height: 1.22; }
+    .rp-section .rp-sub { margin-bottom: 22px; font-size: 1.0625rem; letter-spacing: 0; color: #fef7f5; }
+    .rp-section .rp-watch-label { font-size: .95rem; letter-spacing: 0; color: #fef7f5; }
+    .rp-section .rp-watch-circle { width: 64px; height: 64px; }
+}
