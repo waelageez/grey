@@ -61,6 +61,12 @@
 
     /* ── Websites ── */
     .ws-steps li p, .ws-sys-words > p { font-size: 1rem; }
+    /* each site: "visit the site" beside its number, not in a row of its own */
+    .ws-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+    .ws-info > * { grid-column: 1 / -1; }
+    .ws-info > .ws-num { grid-column: 1; grid-row: 1; }
+    .ws-info > .ws-visit { grid-column: 2; grid-row: 1; align-self: center; margin-top: 0; padding-block: 4px; gap: 10px; font-size: .95rem; }
+    .ws-visit i { width: 34px; }
     /* the steps: a timeline, the number beside its words, one line joining them */
     .ws-steps h2 { margin-bottom: 28px !important; }
     .ws-steps ol { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
