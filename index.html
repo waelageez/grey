@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="css/billboard.css?v=4">
     <link rel="stylesheet" href="css/strip.css?v=7">
     <link rel="stylesheet" href="css/pair.css?v=8">
+    <link rel="stylesheet" href="css/sites.css?v=1">
     <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
     <link rel="stylesheet" href="css/tailwind.css?v=1">
 </head>
@@ -442,6 +443,75 @@
         <p class="strip-more"><a href="/reels" class="cta-btn" data-i18n="strip_all">شاهد كل الريلز</a></p>
     </section>
 
+    <!-- The websites we built: the scroll moves a row of browser windows past in depth (css/sites.css, js/sites.js).
+         Pictures: assets/images/websites/<id>-home.webp (the top of each site, 960×2400). The full list is on /websites. -->
+    <section id="sites" class="sites" aria-labelledby="sites-title">
+        <div class="sites-pin">
+            <div class="sites-glow" aria-hidden="true"></div>
+            <header class="sites-head">
+                <p class="sites-eyebrow" style="--i: 0"><span data-i18n="ws_eyebrow">المواقع والأدوات</span></p>
+                <h2 id="sites-title" style="--i: 1" data-i18n="sites_title">من المواقع التي بنيناها</h2>
+            </header>
+            <div class="sites-deck">
+                <a class="sites-card" href="https://qtlaboratory.com/" target="_blank" rel="noopener" style="--c: #a3122a" aria-label="qtlaboratory.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>qtlaboratory.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/qtl-home.webp" data-phone="assets/images/websites/qtl-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_qtl_name">مختبر اختبارات الجودة</span><span class="sites-k" data-i18n="ws_qtl_kind">مختبر هندسي · ينبع</span>
+                </a>
+                <a class="sites-card" href="https://ebdaaelaj.com/" target="_blank" rel="noopener" style="--c: #d2541f" aria-label="ebdaaelaj.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>ebdaaelaj.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/ebdaa-home.webp" data-phone="assets/images/websites/ebdaa-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_ebdaa_name">إبداع العاج للمقاولات</span><span class="sites-k" data-i18n="ws_ebdaa_kind">مقاولات إنشائية · الرياض</span>
+                </a>
+                <a class="sites-card" href="https://refit.sa/?lang=en" target="_blank" rel="noopener" style="--c: #7b3fe4" aria-label="refit.sa">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>refit.sa</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/refit-home.webp" data-phone="assets/images/websites/refit-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_refit_name">REFIT</span><span class="sites-k" data-i18n="ws_refit_kind">نادٍ رياضي نسائي · المدينة المنورة</span>
+                </a>
+                <a class="sites-card" href="https://communityhealth-sa.com/" target="_blank" rel="noopener" style="--c: #2f5fd0" aria-label="communityhealth-sa.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>communityhealth-sa.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/communityhealth-home.webp" data-phone="assets/images/websites/communityhealth-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_communityhealth_name">مجمع صحة المجتمع الطبي</span><span class="sites-k" data-i18n="ws_communityhealth_kind">مجمع طبي · ينبع</span>
+                </a>
+                <a class="sites-card" href="https://cleoclinicseg.com/" target="_blank" rel="noopener" style="--c: #b8925a" aria-label="cleoclinicseg.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>cleoclinicseg.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/cleo-home.webp" data-phone="assets/images/websites/cleo-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_cleo_name">Cléo Clinics</span><span class="sites-k" data-i18n="ws_cleo_kind">عيادات جلدية وتجميل · مصر</span>
+                </a>
+                <a class="sites-card" href="https://1center.refit.sa/" target="_blank" rel="noopener" style="--c: #1f8f7e" aria-label="1center.refit.sa">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>1center.refit.sa</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/onecenter-home.webp" data-phone="assets/images/websites/onecenter-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_onecenter_name">مركز وان للتأهيل الحركي</span><span class="sites-k" data-i18n="ws_onecenter_kind">علاج طبيعي وتأهيل · المدينة المنورة</span>
+                </a>
+                <a class="sites-card" href="https://azzamallammedical.com/" target="_blank" rel="noopener" style="--c: #139aa6" aria-label="azzamallammedical.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>azzamallammedical.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/azzamallam-home.webp" data-phone="assets/images/websites/azzamallam-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_azzamallam_name">مجمع د. عزام علام الطبي</span><span class="sites-k" data-i18n="ws_azzamallam_kind">مجمع طبي · المدينة المنورة</span>
+                </a>
+                <a class="sites-card" href="https://beactive.sa/" target="_blank" rel="noopener" style="--c: #2b4cc4" aria-label="beactive.sa">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>beactive.sa</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/beactive-home.webp" data-phone="assets/images/websites/beactive-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_beactive_name">بي أكتيف</span><span class="sites-k" data-i18n="ws_beactive_kind">متجر إلكتروني · المدينة المنورة</span>
+                </a>
+                <a class="sites-card" href="https://nayamedical.org/" target="_blank" rel="noopener" style="--c: #0a84d0" aria-label="nayamedical.org">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>nayamedical.org</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/naya-home.webp" data-phone="assets/images/websites/naya-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_naya_name">أكاديمية نايا الطبية</span><span class="sites-k" data-i18n="ws_naya_kind">أكاديمية تدريب طبي · المدينة المنورة</span>
+                </a>
+                <a class="sites-card" href="https://lms.azzamallammedical.com/" target="_blank" rel="noopener" style="--c: #1b6fc2" aria-label="lms.azzamallammedical.com">
+                    <div class="sites-bar"><i></i><i></i><i></i><span>lms.azzamallammedical.com</span></div>
+                    <div class="sites-screen"><img data-src="assets/images/websites/azzamallam-lms-home.webp" data-phone="assets/images/websites/azzamallam-lms-home-phone.webp" width="960" height="2400" alt="" decoding="async"></div>
+                    <span class="sites-n" data-i18n="ws_azzamallam_lms_name">مركز عزام علام للتدريب الصحي</span><span class="sites-k" data-i18n="ws_azzamallam_lms_kind">منصة تدريب · المدينة المنورة</span>
+                </a>
+            </div>
+            <div class="sites-foot">
+                <p class="sites-name" aria-live="polite"></p>
+                <div class="sites-meter" aria-hidden="true"><p class="sites-count"><b>01</b> / 10</p><div class="sites-line"><i></i></div></div>
+                <a href="/websites" class="cta-btn" data-i18n="sites_all">شاهد كل المواقع</a>
+            </div>
+        </div>
+    </section>
+
     <section id="partners"
         class="py-20 sm:py-24 bg-dark overflow-hidden scroll-section opacity-0 transition-opacity duration-1000">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -632,13 +702,14 @@
     </button>
 
     <script src="js/header.js?v=6"></script>
-    <script src="js/main.js?v=33"></script>
+    <script src="js/main.js?v=34"></script>
     <script src="js/footer.js?v=1" defer></script>
 
     <script src="js/zone.js?v=9"></script>
     <script src="js/billboard.js?v=5"></script>
     <script src="js/pair.js?v=7"></script>
     <script src="js/strip.js?v=4"></script>
+    <script src="js/sites.js?v=1"></script>
 
     <!-- Homepage intro: plays once per visit, can be skipped. Must load before the 3D scene. -->
     <script src="js/intro.js?v=9"></script>
