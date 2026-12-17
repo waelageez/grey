@@ -1,0 +1,67 @@
+/* Loaded last on every page.
+   1. Arabic letters join, so they are never spaced apart (on every screen): spacing slices the words.
+   2. Phones: tighter. The spacing and type of every page were drawn for computers; on a phone the same
+      room reads as empty black. Only for narrow screens, so computers are untouched. */
+
+[lang="ar"] .bg-word, [lang="ar"] .rp-label-text, [lang="ar"] .rp-sub, [lang="ar"] .rp-live-label,
+[lang="ar"] .rp-watch-label, [lang="ar"] .rp-scroll-label, [lang="ar"] .reels-stat-label,
+[lang="ar"] .pd-seg, [lang="ar"] .pd-seg span { letter-spacing: 0 !important; }
+
+@media (max-width: 760px) {
+
+    /* ── Top bar and menu (every page) ── */
+    .hd-in { height: 60px; }
+    .hd-logo i { width: 88px; }
+    .hd-open { font-size: 1rem !important; }
+    .mn-in { inset-block-start: 60px; }
+    [lang] .mn li a { padding-block: .38em; font-size: clamp(1.2rem, 5.6vw, 1.5rem); line-height: 1.35; }
+    .mn li a::before { width: 1.5rem; font-size: .72rem; }
+    .mn li a::after { width: .55em; }
+    .mn-in::before { inset-inline: 22%; bottom: calc(max(24px, env(safe-area-inset-bottom)) + 74px); opacity: .9; }   /* the mark: a signature, not a wall */
+    .mn-end a { min-height: 48px; font-size: 1rem; }
+
+    /* ── Footer (every page) ── */
+    .gf { font-size: 1rem; }
+    .gf-in { padding-block: 40px 18px; }
+    .gf-top { gap: 18px; }
+    .gf-mark i { width: min(100%, 300px); }
+    .gf-line { font-size: 1.0625rem; }
+    [lang="ar"] .gf-line { line-height: 1.65; }
+    .gf .gf-social { margin-top: 16px; }
+    .gf-social a { width: 44px; height: 44px; }
+    .gf-lists { margin-top: 30px; row-gap: 22px; }
+    .gf-lists h3 { margin-bottom: 2px; font-size: 1.125rem; }
+    .gf-lists li, .gf-lists li a { min-height: 36px; }
+    .gf-end { margin-top: 22px; padding-top: 12px; }
+
+    /* ── Home ── */
+    #services.bill { padding-top: 84px; padding-bottom: 24px; }
+    .bill-item p { font-size: 1rem; margin-bottom: 14px; }
+    #reels.strip { padding-block: 40px; }
+    .strip-head { margin-bottom: 22px; }
+    .strip-more { margin-top: 22px !important; }
+    #partners { padding-block: 44px !important; }
+    #partners .mb-16 { margin-bottom: 26px; }
+    #partners h2 { font-size: 1.875rem !important; line-height: 1.3; }
+    #partners p { font-size: 1rem !important; }
+    #contact { padding-block: 48px !important; }
+    #contact h2 { font-size: 1.875rem !important; line-height: 1.35 !important; }
+    #contact p { font-size: 1rem !important; }
+    #contact .mb-6 { margin-bottom: 14px; }
+    #contact .mb-10 { margin-bottom: 24px; }
+
+    .zone-close p { font-size: min(2rem, 7.6vw); }
+    [lang="ar"] .zone-close p { font-size: min(1.6rem, 5.9vw); white-space: nowrap; }   /* one line */
+
+    /* ── Reels, Designs, Partners ── */
+    .reels-hero { padding-top: 7.25rem !important; padding-bottom: 1.75rem !important; }
+    .reels-stats { padding-bottom: 2.25rem !important; }
+    .cl-stats { padding-bottom: 1.75rem; }
+    .cl-detail { padding-top: 6.75rem !important; }
+    .reels-cta-band { padding: 2.25rem 1.25rem 3.25rem !important; }
+    .reels-cta-band h2 { font-size: 1.75rem !important; line-height: 1.3 !important; }
+    .reels-cta-band p { margin: .75rem auto 1.4rem !important; font-size: 1rem; }
+
+    /* ── Websites ── */
+    .ws-steps li p, .ws-sys-words > p { font-size: 1rem; }
+}

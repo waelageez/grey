@@ -141,7 +141,7 @@
 
 
 /* Arabic letters must stay joined */
-[lang="ar"] .reveal-phrase { letter-spacing: 0; }
+[lang="ar"] .reveal-phrase { letter-spacing: 0 !important; word-spacing: .22em; }   /* Arabic letters join: never spread them apart (that slices the words) */
 [lang="ar"] .reveal-phrase.phrase-top { font-size: clamp(15px, 1.35vw, 20px) !important; }
 [lang="ar"] .reveal-phrase.phrase-bot { font-size: clamp(19px, 1.8vw, 27px) !important; }
 
