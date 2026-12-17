@@ -1,0 +1,104 @@
+/* Home page reels (js/reels-ring.js): a ring of phones that turns. The reel in front comes forward and plays;
+   its colours light the room around it; hearts rise beside it, as on the apps; the word REELS drifts behind. */
+.rr { --ink: #fef7f5; --soft: #b9b3b1; --out: cubic-bezier(.16, 1, .3, 1); --w: clamp(190px, 17vw, 270px);
+    position: relative; isolation: isolate; overflow: hidden; overflow: clip; padding: clamp(70px, 11vh, 120px) 0 clamp(50px, 8vh, 90px); background: #050505; color: var(--ink); }
+.rr ::selection { background: #d5cfce; color: #111; }
+.rr h2, .rr p, .rr ul { margin: 0; padding: 0; list-style: none; }
+
+/* the room takes the colours of the reel that plays */
+.rr-glow { position: absolute; inset: 18% -10% 0; z-index: -2; opacity: 0; transition: opacity 1.4s; pointer-events: none; }
+.rr.lit .rr-glow { opacity: .6; }
+.rr-glow canvas { width: 100%; height: 100%; filter: blur(70px) saturate(1.6); transform: scaleX(1.4); }
+.rr::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 50% 45% at 50% 58%, #05050500, #050505cc 75%, #050505 100%); pointer-events: none; }
+
+/* REELS, large and outlined, drifting behind */
+.rr-word { position: absolute; top: 47%; left: 0; z-index: -1; display: flex; width: max-content; transform: translateY(-50%); animation: rr-drift 70s linear infinite; pointer-events: none; user-select: none; }
+.rr-word span { padding-inline-end: .3em; font-family: 'Cairo', 'Somar Sans', sans-serif; font-size: clamp(6rem, 17vw, 16rem); font-weight: 800; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #fef7f52e; }
+@keyframes rr-drift { to { transform: translate(-50%, -50%); } }
+
+.rr-head { display: grid; justify-items: center; gap: 14px; padding-inline: 20px; text-align: center; }
+.rr-head > * { opacity: 0; transform: translateY(24px); transition: opacity .9s calc(var(--i, 0) * .12s) ease-out, transform 1.2s calc(var(--i, 0) * .12s) var(--out); }
+.rr.on .rr-head > * { opacity: 1; transform: none; }
+.rr-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); font-size: clamp(.9rem, 1.1vw, 1rem); font-weight: 600; }
+.rr-rec { width: 9px; aspect-ratio: 1; border-radius: 50%; background: #e5483b; box-shadow: 0 0 0 0 #e5483b88; animation: rr-rec 1.6s ease-out infinite; }
+@keyframes rr-rec { 70%, 100% { box-shadow: 0 0 0 9px #e5483b00; } }
+.rr-head h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+[lang="ar"] .rr-head h2 { line-height: 1.35; letter-spacing: 0; }
+.rr-stats { display: flex; justify-content: center; gap: clamp(22px, 5vw, 64px); margin-top: 6px !important; }
+.rr-stats li { display: grid; justify-items: center; gap: 2px; }
+.rr-stats b { font-family: 'Cairo', sans-serif; font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rr-stats li > span { color: var(--soft); font-size: .88rem; }
+
+/* the ring */
+.rr-stage { position: relative; height: calc(var(--w) * 2.05 + 60px); margin-top: clamp(26px, 5vh, 50px); perspective: 1500px; perspective-origin: 50% 40%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.rr-ring { position: absolute; inset: 0; transform-style: preserve-3d; opacity: 0; transform: translateY(70px) scale(.92); transition: opacity 1.2s .3s ease-out, transform 1.6s .3s var(--out); }
+.rr.on .rr-ring { opacity: 1; transform: none; }
+.rr-phone {
+    position: absolute; top: 30px; left: 50%; width: var(--w); aspect-ratio: 9 / 19.2; margin-left: calc(var(--w) / -2);
+    padding: calc(var(--w) * .035); border: 0; border-radius: calc(var(--w) * .16);
+    background: linear-gradient(150deg, #3a3a40, #0e0e10 45%, #1d1d22); color: var(--ink); font: inherit; cursor: pointer;
+    box-shadow: inset 0 0 0 1px #ffffff30, 0 0 0 1px #000, 0 40px 80px -24px #000e;
+    transform-style: preserve-3d; backface-visibility: hidden; will-change: transform, opacity; -webkit-tap-highlight-color: transparent;
+}
+.rr-phone::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #050505; opacity: var(--dim, 0); pointer-events: none; }
+.rr-phone:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+.rr-screen { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * .13); background: #111; }
+.rr-screen::before { content: ""; position: absolute; top: 2.2%; left: 36%; right: 36%; z-index: 4; height: 3%; border-radius: 99px; background: #000; }   /* the island */
+.rr .rr-screen img, .rr-screen video { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; max-width: none; object-fit: cover; }
+.rr-screen video { opacity: 0; transition: opacity .5s; }
+.rr-phone.moving video { opacity: 1; }
+
+/* the app's own things, on the reel in front */
+.rr-ui { position: absolute; inset: 0; z-index: 3; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.rr-phone.on .rr-ui { opacity: 1; }
+.rr-ui::before { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, #000a, #0000); }
+.rr-side { position: absolute; right: 6%; bottom: 17%; display: grid; gap: calc(var(--w) * .06); }
+.rr-side i { position: relative; display: grid; place-items: center; width: calc(var(--w) * .12); aspect-ratio: 1; }
+.rr-side svg { width: 100%; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 1px 3px #0008); }
+.rr-like > svg { fill: #ff3b5c; stroke: #ff3b5c; animation: rr-beat 1.4s ease-in-out infinite; }
+@keyframes rr-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.18); } 35% { transform: scale(.96); } }
+.rr-cap { position: absolute; left: 6%; right: 24%; bottom: 6%; display: grid; gap: 3px; direction: ltr; text-align: left; font-family: 'Cairo', sans-serif; font-size: calc(var(--w) * .052); line-height: 1.3; text-shadow: 0 1px 4px #000a; }
+.rr-cap b { font-weight: 700; }
+.rr-cap > span { opacity: .85; }
+.rr-note { display: inline-block; animation: rr-note 2.4s linear infinite; }
+@keyframes rr-note { to { transform: rotate(360deg); } }
+.rr-run { position: absolute; inset: auto 0 0; height: 3px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.rr-heart { position: absolute; left: 50%; bottom: 0; z-index: 2; width: 70%; aspect-ratio: 1; margin-left: -35%; animation: rr-up 2.2s cubic-bezier(.2, .6, .4, 1) forwards; pointer-events: none; }
+.rr-heart svg { fill: #ff3b5c; stroke: none; filter: none; }
+@keyframes rr-up { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -20px) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), calc(var(--w) * -1.05)) scale(.7) rotate(var(--rot)); } }
+.rr-sound { position: absolute; top: 7%; right: 6%; z-index: 5; display: grid; place-items: center; width: calc(var(--w) * .15); aspect-ratio: 1; border-radius: 50%; background: #0a0a0ab3; opacity: 0; transition: opacity .4s, background .25s, color .25s; }
+.rr-sound svg { width: 52%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rr-sound .loud { display: none; }
+.rr-phone.on .rr-sound { opacity: 1; }
+.rr-phone.heard .rr-sound { background: var(--ink); color: #0f0f0f; }
+.rr-phone.heard .loud { display: block; }
+.rr-phone.heard .quiet { display: none; }
+
+.rr-foot { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: clamp(10px, 2vh, 20px); }
+.rr-foot button { display: grid; place-items: center; width: 44px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff2e; color: var(--ink); cursor: pointer; transition: background-color .3s, transform .2s; }
+.rr-foot button:active { transform: scale(.92); }
+.rr-foot button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rr-foot svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rr-next svg { transform: scaleX(-1); }
+[dir="rtl"] .rr-prev svg { transform: scaleX(-1); }
+[dir="rtl"] .rr-next svg { transform: none; }
+.rr-dots { display: flex; gap: 8px; }
+.rr-dots i { width: 7px; height: 7px; border-radius: 99px; background: #fef7f540; transition: width .5s var(--out), background-color .4s; }
+.rr-dots i.on { width: 24px; background: var(--ink); }
+.rr-more { display: flex; justify-content: center; margin-top: clamp(18px, 3vh, 30px) !important; }
+@media (hover: hover) and (pointer: fine) { .rr-foot button:hover { background: #ffffff1f; } }
+
+@media (max-width: 760px) {
+    .rr { --w: min(52vw, 36svh); padding-block: 44px 44px; }
+    .rr-head h2 { font-size: min(1.75rem, 7.4vw); }
+    .rr-stats { gap: 22px; }
+    .rr-stats li > span { font-size: .78rem; }
+    .rr-stage { margin-top: 18px; height: calc(var(--w) * 2.05 + 30px); }
+    .rr-phone { top: 14px; }
+    /* the round "up" button would sit on the controls here */
+    .rr-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rr-word, .rr-like > svg, .rr-note, .rr-rec { animation: none; }
+    .rr-head > *, .rr-ring { transition: none; }
+}

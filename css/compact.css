@@ -37,9 +37,6 @@
     /* ── Home ── */
     #services.bill { padding-top: 84px; padding-bottom: 24px; }
     .bill-item p { font-size: 1rem; margin-bottom: 14px; }
-    #reels.strip { padding-block: 40px; }
-    .strip-head { margin-bottom: 22px; }
-    .strip-more { margin-top: 22px !important; }
     #partners { padding-block: 44px !important; }
     #partners .mb-16 { margin-bottom: 26px; }
     #partners h2 { font-size: 1.875rem !important; line-height: 1.3; }
