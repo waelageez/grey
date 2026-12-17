@@ -4,7 +4,7 @@
 (function () {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const SITES = ['qtl', 'refit', 'communityhealth', 'cleo', 'onecenter', 'azzamallam', 'beactive', 'naya', 'azzamallam-lms'];
+    const SITES = ['qtl', 'ebdaa', 'refit', 'communityhealth', 'cleo', 'onecenter', 'azzamallam', 'beactive', 'naya', 'azzamallam-lms'];
 
     /* ── The wall: five columns of sites, each drifting at its own pace ── */
     const wall = document.querySelector('.ws-wall-in');
@@ -84,6 +84,18 @@
             stage.addEventListener('pointerenter', () => own.forEach((p) => { p.held = true; run(p); }));
             stage.addEventListener('pointerleave', () => own.forEach((p) => { p.held = false; run(p); }));
         }
+    });
+    /* the 3D site follows the pointer */
+    document.querySelectorAll('.ws-3d .ws-stage').forEach((stage) => {
+        if (!fine || still) return;
+        stage.addEventListener('pointermove', (e) => {
+            const r = stage.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            stage.classList.add('tilting');
+            stage.style.setProperty('--ty', (x * 18).toFixed(2) + 'deg');
+            stage.style.setProperty('--tx', (-y * 12).toFixed(2) + 'deg');
+        });
+        stage.addEventListener('pointerleave', () => { stage.classList.remove('tilting'); stage.style.removeProperty('--ty'); stage.style.removeProperty('--tx'); });
     });
     let wide = innerWidth;
     addEventListener('resize', () => { if (Math.abs(innerWidth - wide) < 2) return; wide = innerWidth; pans.forEach((p) => p.make()); });

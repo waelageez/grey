@@ -195,13 +195,14 @@
 .ws-sys.on .dsh-dot { opacity: 1; }
 .ws-sys.on .dsh-dot-ring { animation: dsh-ring 2.4s 3s ease-out infinite; }
 @keyframes dsh-ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
-.dsh-ring { display: grid; place-items: center; }
-.dsh-ring svg { width: 78%; height: auto; transform: rotate(-90deg); }
+.dsh-ringbox { display: grid; place-items: center; min-height: 0; }
+.dsh-ringbox > * { grid-area: 1 / 1; }
+.dsh-ring svg { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1; transform: rotate(-90deg); }
 .dsh-ring circle { fill: none; stroke-width: 9; }
 .dsh-ring .bg { stroke: #ffffff14; }
 .dsh-ring .fg { stroke: var(--paper); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2s 1s var(--out); }
 .ws-sys.on .dsh-ring .fg { stroke-dashoffset: .28; }
-.dsh-ring b { position: absolute; inset: auto 0 calc(50% - 2.4cqi + 1cqi); font-family: 'Cairo', sans-serif; font-size: 3.4cqi; font-weight: 700; text-align: center; }
+.dsh-ring b { font-family: 'Cairo', sans-serif; font-size: 3.2cqi; font-weight: 700; line-height: 1; }
 .dsh-bars { display: flex; align-items: flex-end; gap: 1cqi; height: 8cqi; padding-inline: .4cqi; }
 .dsh-bars i { flex: 1; height: var(--h, 40%); border-radius: .6cqi .6cqi .2cqi .2cqi; background: linear-gradient(#fef7f5d9, #fef7f533); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 1.2s calc(.8s + var(--n, 0) * .05s) var(--out), height 1.4s var(--out); }
 .dsh-bars i:nth-child(3n) { background: linear-gradient(#fef7f566, #fef7f51a); }
@@ -270,3 +271,15 @@
     .ws *, .ws *::before, .ws *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     .ws-col-run, .ws-names-row { animation: none !important; }
 }
+
+/* ── The 3D site: its screen sways in depth, follows the pointer, and the phone floats out in front ── */
+.ws-badge { position: absolute; inset-inline-end: 14px; padding: 2px 9px; border-radius: 6px; background: var(--c); color: #fff; font-family: 'Cairo', sans-serif; font-size: clamp(.62rem, .75vw, .75rem); font-weight: 800; letter-spacing: .08em; box-shadow: 0 0 18px var(--c); }
+.ws-3d .ws-bar { position: relative; }
+.ws-3d .ws-stage { transform-style: preserve-3d; }
+.ws-3d.on .ws-stage { transform: perspective(1500px) rotateY(var(--ty, 0deg)) rotateX(var(--tx, 0deg)); transition: opacity 1.2s ease-out, transform 1s var(--out); animation: ws-sway 9s 2s ease-in-out infinite alternate; }
+.ws-3d.on .ws-stage.tilting { animation: none; }
+@keyframes ws-sway { from { transform: perspective(1500px) rotateY(-9deg) rotateX(5deg); } to { transform: perspective(1500px) rotateY(9deg) rotateX(3deg); } }
+.ws-3d.on .ws-phone { transform: translateZ(90px); }
+.ws-3d .ws-glow { transform: translateZ(-60px); }
+.ws-3d .ws-browser { box-shadow: 0 0 0 1px #ffffff26, 0 60px 120px -30px #000, 0 50px 120px -40px var(--c); }
+@media (max-width: 900px) { .ws-3d.on .ws-stage { animation-duration: 7s; } }
