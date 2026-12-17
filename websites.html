@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title data-en="Websites &amp; Tools - Grey Agency">المواقع والأدوات | وكالة جراي</title>
+    <meta name="description" content="مواقع ومتاجر ومنصات تدريب ولوحات تحكم وأنظمة داخلية من تصميم وبرمجة وكالة جراي: مختبر اختبارات الجودة، REFIT، مجمع صحة المجتمع، Cléo Clinics، مركز وان، مجمع د. عزام علام، بي أكتيف، أكاديمية نايا الطبية.">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <!-- The pages are written in Arabic; English only for a visitor who chose it (js/main.js) -->
+    <script>try { if (localStorage.getItem('grey_lang_choice') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch (e) {}</script>
+
+    <link rel="preload" href="fonts/somar-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/somar-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+
+
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+    <link rel="stylesheet" href="css/styles.css?v=16">
+    <link rel="stylesheet" href="css/header.css?v=4">
+    <link rel="stylesheet" href="css/websites.css?v=1">
+    <link rel="stylesheet" href="css/footer.css?v=3">
+    <!-- last, so it wins over the files above: made from tools/tailwind.config.js -->
+    <link rel="stylesheet" href="css/tailwind.css?v=1">
+</head>
+
+<body class="bg-dark text-white font-sans antialiased"
+    style="font-family: 'Somar Sans', 'Cairo', 'Hacen Maghreb', sans-serif; color: #fef7f5;">
+
+    <!-- Header and menu: the same on every page (css/header.css, js/header.js) -->
+    <nav id="main-nav" class="hd" aria-label="Main">
+        <div class="hd-in">
+            <a class="hd-logo" href="/" aria-label="Grey Agency"><i></i></a>
+            <ul class="hd-links">
+                <li><a href="/#about" data-i18n="nav_about">من نحن</a></li>
+                <li><a href="/#services" data-i18n="nav_services">خدماتنا</a></li>
+                <li><a href="/clients" data-i18n="nav_partners">شركاؤنا</a></li>
+                <li><a href="/reels" data-i18n="nav_reels">ريلز</a></li>
+                <li><a href="/designs" data-i18n="nav_designs">التصاميم</a></li>
+                <li><a href="/productions" data-i18n="nav_portfolio">إنتاجاتنا</a></li>
+                <li><a href="/websites" data-i18n="nav_websites" aria-current="page">المواقع</a></li>
+            </ul>
+            <div class="hd-end">
+                <button type="button" class="lang-toggle" aria-label="Switch language">English</button>
+                <a class="hd-talk" href="/contact" data-i18n="nav_contact">تواصل معنا</a>
+                <button type="button" class="hd-open" aria-expanded="false" aria-controls="menu"><b data-i18n="nav_menu">القائمة</b><b data-i18n="nav_close">إغلاق</b><i aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div id="menu" class="mn">
+        <div class="mn-grey"></div>
+        <div class="mn-in">
+            <ul>
+                <li style="--n: 0"><a href="/#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li style="--n: 1"><a href="/#about" data-i18n="nav_about">من نحن</a></li>
+                <li style="--n: 2"><a href="/#services" data-i18n="nav_services">خدماتنا</a></li>
+                <li style="--n: 3"><a href="/clients" data-i18n="nav_partners">شركاؤنا</a></li>
+                <li style="--n: 4"><a href="/reels" data-i18n="nav_reels">ريلز</a></li>
+                <li style="--n: 5"><a href="/designs" data-i18n="nav_designs">التصاميم</a></li>
+                <li style="--n: 6"><a href="/productions" data-i18n="nav_portfolio">إنتاجاتنا</a></li>
+                <li style="--n: 7"><a href="/websites" data-i18n="nav_websites" aria-current="page">المواقع</a></li>
+            </ul>
+            <div class="mn-end" style="--n: 8">
+                <a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span data-i18n="cta_whatsapp">تواصل عبر واتساب</span></a>
+                <a href="/contact" data-i18n="nav_contact">تواصل معنا</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Websites & tools (css/websites.css, js/websites.js).
+         Each site: assets/images/websites/<id>-desk.webp (the whole page, 1200 wide), -phone.webp (420 wide) and -card.webp (the wall).
+         Taken from the live sites with a headless browser; when a site changes a lot, take them again. -->
+    <main class="ws">
+        <section class="ws-hero">
+            <div class="ws-wall" aria-hidden="true"><div class="ws-wall-in"></div></div>
+            <div class="ws-hero-words">
+                <p class="ws-eyebrow"><span data-i18n="ws_eyebrow">المواقع والأدوات</span></p>
+                <h1 class="ws-title"><span class="ws-line"><span data-i18n="ws_h1a">نبني مواقع</span></span><span class="ws-line"><span class="ws-shine" data-i18n="ws_h1b">تعمل كما تبدو.</span></span></h1>
+                <p class="ws-lead" data-i18n="ws_lead">مواقع ومتاجر ومنصات تدريب وأنظمة أعمال: نصممها ونبنيها ونطلقها، لتعمل على الجوال كما تعمل على الحاسوب، بالعربية والإنجليزية.</p>
+                <div class="ws-acts">
+                    <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_web" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-main"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
+                    <a href="#work" class="cta-btn" data-i18n="ws_see">شاهد أعمالنا</a>
+                </div>
+            </div>
+            <div class="ws-count">
+                <div><b data-count="9" data-pad="1">00</b><span data-i18n="ws_count_sites">مواقع تعمل الآن</span></div>
+                <div><b data-count="5" data-pad="1">00</b><span data-i18n="ws_count_fields">قطاعات</span></div>
+                <div><b data-count="2" data-pad="1">00</b><span data-i18n="ws_count_screens">شاشتان لكل موقع</span></div>
+            </div>
+        </section>
+
+        <div class="ws-names" dir="ltr" aria-hidden="true">
+            <div class="ws-names-row"><span>qtlaboratory.com</span><span>refit.sa</span><span>communityhealth-sa.com</span><span>cleoclinicseg.com</span><span>1center.refit.sa</span><span>azzamallammedical.com</span><span>beactive.sa</span><span>nayamedical.org</span><span>lms.azzamallammedical.com</span><span>qtlaboratory.com</span><span>refit.sa</span><span>communityhealth-sa.com</span><span>cleoclinicseg.com</span><span>1center.refit.sa</span><span>azzamallammedical.com</span><span>beactive.sa</span><span>nayamedical.org</span><span>lms.azzamallammedical.com</span></div>
+            <div class="ws-names-row"><span>qtlaboratory.com</span><span>refit.sa</span><span>communityhealth-sa.com</span><span>cleoclinicseg.com</span><span>1center.refit.sa</span><span>azzamallammedical.com</span><span>beactive.sa</span><span>nayamedical.org</span><span>lms.azzamallammedical.com</span><span>qtlaboratory.com</span><span>refit.sa</span><span>communityhealth-sa.com</span><span>cleoclinicseg.com</span><span>1center.refit.sa</span><span>azzamallammedical.com</span><span>beactive.sa</span><span>nayamedical.org</span><span>lms.azzamallammedical.com</span></div>
+        </div>
+
+        <section class="ws-work" id="work" aria-labelledby="ws-work-title">
+            <header class="ws-head">
+                <p class="ws-eyebrow"><span data-i18n="ws_work_eyebrow">من أعمالنا</span></p>
+                <h2 id="ws-work-title" data-i18n="ws_work_title">مواقع حيّة، تعمل الآن.</h2>
+                <p data-i18n="ws_work_sub">كل موقع هنا كما يراه زواره اليوم، على الحاسوب والجوال معًا.</p>
+            </header>
+
+        <article class="ws-site" style="--c: #a3122a">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>qtlaboratory.com</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/qtl-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/qtl-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">01</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_qtl_kind">مختبر هندسي · ينبع</p>
+                <h3 style="--i: 2" data-i18n="ws_qtl_name">مختبر اختبارات الجودة</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_qtl_p">مختبر سعودي لاختبارات التربة والخرسانة والأسفلت. بنينا موقعه على هوية QTL التي صممناها، ليعرض الخدمات والاعتمادات ويستقبل طلبات الاختبار.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_qtl_t1">الهوية والموقع</li><li data-i18n="ws_qtl_t2">طلب اختبار</li><li data-i18n="ws_qtl_t3">الخدمات والاعتمادات</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://qtlaboratory.com/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #7b3fe4">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>refit.sa</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/refit-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/refit-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">02</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_refit_kind">نادٍ رياضي نسائي · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_refit_name">REFIT</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_refit_p">أول نادٍ نسائي يعمل على مدار الساعة في المدينة المنورة. موقع داكن وحيوي بروح الصالة نفسها، يعرض الحصص والباقات ويقود إلى الاشتراك.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_refit_t1">الحصص والمدربات</li><li data-i18n="ws_refit_t2">باقات العضوية</li><li data-i18n="ws_refit_t3">عربي وإنجليزي</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://refit.sa/?lang=en" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #2f5fd0">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>communityhealth-sa.com</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/communityhealth-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/communityhealth-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">03</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_communityhealth_kind">مجمع طبي · ينبع</p>
+                <h3 style="--i: 2" data-i18n="ws_communityhealth_name">مجمع صحة المجتمع الطبي</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_communityhealth_p">مجمع طبي بثلاثة عشر قسمًا تحت سقف واحد. موقع يقود المريض من البحث عن الطبيب أو التخصص إلى حجز موعده.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_communityhealth_t1">دليل الأطباء</li><li data-i18n="ws_communityhealth_t2">بحث بالتخصص</li><li data-i18n="ws_communityhealth_t3">حجز المواعيد</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://communityhealth-sa.com/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #b8925a">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>cleoclinicseg.com</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/cleo-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/cleo-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">04</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_cleo_kind">عيادات جلدية وتجميل · مصر</p>
+                <h3 style="--i: 2" data-i18n="ws_cleo_name">Cléo Clinics</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_cleo_p">أربع عيادات تحت سقف واحد في المنصورة ودمياط. موقع فاخر بروح العلامة، يعرض العلاجات والفريق الطبي ويحجز الاستشارة على واتساب.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_cleo_t1">حجز الاستشارة</li><li data-i18n="ws_cleo_t2">العروض الموسمية</li><li data-i18n="ws_cleo_t3">الفريق الطبي</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://cleoclinicseg.com/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #1f8f7e">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>1center.refit.sa</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/onecenter-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/onecenter-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">05</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_onecenter_kind">علاج طبيعي وتأهيل · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_onecenter_name">مركز وان للتأهيل الحركي</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_onecenter_p">سبعة أقسام وخطة علاج واحدة. موقع هادئ يشرح كل برنامج، من العلاج المائي إلى إصابات الملاعب، ويحجز الموعد من أي صفحة.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_onecenter_t1">البرامج العلاجية</li><li data-i18n="ws_onecenter_t2">قسم نسائي</li><li data-i18n="ws_onecenter_t3">حجز مباشر</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://1center.refit.sa/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #139aa6">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>azzamallammedical.com</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/azzamallam-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/azzamallam-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">06</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_azzamallam_kind">مجمع طبي · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_azzamallam_name">مجمع د. عزام علام الطبي</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_azzamallam_p">مجمع طبي عام بتخصصات متعددة. موقع يجمع العيادات والعروض وشركات التأمين في مكان واحد، ويضع الحجز أمام الزائر من أول شاشة.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_azzamallam_t1">التخصصات</li><li data-i18n="ws_azzamallam_t2">العروض</li><li data-i18n="ws_azzamallam_t3">شركاء التأمين</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://azzamallammedical.com/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #2b4cc4">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>beactive.sa</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/beactive-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/beactive-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">07</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_beactive_kind">متجر إلكتروني · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_beactive_name">بي أكتيف</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_beactive_p">متجر متكامل للمراتب والأسرّة ومستلزمات النوم: تصنيفات وعروض وسلة ودفع بالتقسيط عبر تابي وتمارا، مع توصيل داخل المدينة.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_beactive_t1">متجر إلكتروني</li><li data-i18n="ws_beactive_t2">الدفع والتقسيط</li><li data-i18n="ws_beactive_t3">العروض والخصومات</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://beactive.sa/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #0a84d0">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>nayamedical.org</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/naya-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/naya-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">08</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_naya_kind">أكاديمية تدريب طبي · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_naya_name">أكاديمية نايا الطبية</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_naya_p">أكاديمية للتدريب الصحي والتجميلي. موقع يعرض الدورات المعتمدة وتحضير البورد والفعاليات، ويستقبل طلبات التسجيل.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_naya_t1">الدورات المعتمدة</li><li data-i18n="ws_naya_t2">التسجيل</li><li data-i18n="ws_naya_t3">الفعاليات</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://nayamedical.org/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        <article class="ws-site" style="--c: #1b6fc2">
+            <div class="ws-stage">
+                <div class="ws-glow"></div>
+                <figure class="ws-browser">
+                    <div class="ws-bar"><i></i><i></i><i></i><span class="ws-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v2H9z"/></svg>lms.azzamallammedical.com</span></div>
+                    <div class="ws-view"><img src="assets/images/websites/azzamallam-lms-desk.webp" width="1200" height="4500" alt="" loading="lazy" decoding="async"></div>
+                </figure>
+                <figure class="ws-phone"><div class="ws-view"><img src="assets/images/websites/azzamallam-lms-phone.webp" width="420" height="5169" alt="" loading="lazy" decoding="async"></div></figure>
+            </div>
+            <div class="ws-info">
+                <span class="ws-num" style="--i: 0" aria-hidden="true">09</span>
+                <p class="ws-kind" style="--i: 1" data-i18n="ws_azzamallam_lms_kind">منصة تدريب · المدينة المنورة</p>
+                <h3 style="--i: 2" data-i18n="ws_azzamallam_lms_name">مركز عزام علام للتدريب الصحي</h3>
+                <p class="ws-text" style="--i: 3" data-i18n="ws_azzamallam_lms_p">منصة تدريب صحي متكاملة: برامج ودورات ومؤتمرات وتسجيل، وشهادات يمكن التحقق منها، تُدار كلها من لوحة تحكم واحدة.</p>
+                <ul class="ws-tags" style="--i: 4"><li data-i18n="ws_azzamallam_lms_t1">الدورات والتسجيل</li><li data-i18n="ws_azzamallam_lms_t2">التحقق من الشهادات</li><li data-i18n="ws_azzamallam_lms_t3">لوحة إدارة</li></ul>
+                <a class="ws-visit" style="--i: 5" href="https://lms.azzamallammedical.com/" target="_blank" rel="noopener"><span data-i18n="ws_visit">زيارة الموقع</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+            </div>
+        </article>
+        </section>
+
+        <section class="ws-sys" id="systems" aria-labelledby="ws-sys-title">
+            <div class="ws-sys-in">
+                <div class="ws-sys-words">
+                    <p class="ws-eyebrow" style="--i: 0"><span data-i18n="ws_sys_eyebrow">لوحات التحكم والأنظمة الداخلية</span></p>
+                    <h2 id="ws-sys-title" style="--i: 1" data-i18n="ws_sys_title">وخلف الشاشة، أنظمة تدير عملك.</h2>
+                    <p style="--i: 2" data-i18n="ws_sys_p">نبني لوحات تحكم احترافية وأنظمة داخلية على مقاس طريقة عملك، لا العكس: أرقامك كلها في شاشة واحدة، وفرقك على نظام واحد، وتقاريرك جاهزة لحظة تحتاجها بدل جداول متفرقة.</p>
+                    <ul class="ws-sys-list" style="--i: 3"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span data-i18n="ws_sys_1">لوحات تحكم وتقارير لحظية</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg><span data-i18n="ws_sys_2">أنظمة الحجوزات والمواعيد</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span data-i18n="ws_sys_3">أنظمة إدارة المختبرات</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span data-i18n="ws_sys_4">منصات التعليم والتدريب</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.8.7 3 2.5 3 5.2"/></svg><span data-i18n="ws_sys_5">إدارة العملاء والمبيعات</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span data-i18n="ws_sys_6">المخزون والمشتريات</span></li></ul>
+                    <p class="ws-sys-note" style="--i: 4" data-i18n="ws_sys_note">آمنة، بصلاحيات لكل دور في فريقك، وتعمل من أي جهاز.</p>
+                </div>
+                <div class="ws-dash" aria-hidden="true">
+                    <div class="dsh">
+                        <div class="dsh-side"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                        <div class="dsh-main">
+                            <div class="dsh-top"><span data-i18n="ws_d_title">لوحة التحكم</span><span class="dsh-live"><i></i><span data-i18n="ws_d_live">مباشر</span></span></div>
+                            <div class="dsh-kpis">
+                                <div class="dsh-kpi"><span data-i18n="ws_d_k1">مواعيد اليوم</span><b data-count="128">0</b><em>+12%</em></div>
+                                <div class="dsh-kpi"><span data-i18n="ws_d_k2">طلبات جديدة</span><b data-count="46">0</b><em>+8%</em></div>
+                                <div class="dsh-kpi"><span data-i18n="ws_d_k3">نسبة الإنجاز</span><b data-count="94" data-unit="%">0</b><em>+3%</em></div>
+                            </div>
+                            <div class="dsh-charts">
+                                <div class="dsh-card"><span data-i18n="ws_d_chart">الأداء هذا الشهر</span>
+                                    <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+                                        <defs><linearGradient id="dsh-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef7f5" stop-opacity=".22"/><stop offset="1" stop-color="#fef7f5" stop-opacity="0"/></linearGradient></defs>
+                                        <g class="dsh-grid"><line x1="0" y1="30" x2="400" y2="30"/><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="90" x2="400" y2="90"/></g>
+                                        <path class="dsh-area" d="M0 98 C30 92 50 80 80 84 S130 62 160 66 S210 44 240 52 S300 30 330 34 S380 14 400 12 V120 H0 Z"/>
+                                        <path class="dsh-path" pathLength="1" d="M0 98 C30 92 50 80 80 84 S130 62 160 66 S210 44 240 52 S300 30 330 34 S380 14 400 12"/>
+                                        <circle class="dsh-dot-ring" cx="400" cy="12" r="5"/><circle class="dsh-dot" cx="400" cy="12" r="4.5"/>
+                                    </svg>
+                                </div>
+                                <div class="dsh-card dsh-ring"><span data-i18n="ws_d_goal">الهدف</span>
+                                    <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="48"/><circle class="fg" cx="60" cy="60" r="48" pathLength="1"/></svg><b>72%</b>
+                                </div>
+                            </div>
+                            <div class="dsh-bars"><i style="--n: 0; --h: 38%"></i><i style="--n: 1; --h: 52%"></i><i style="--n: 2; --h: 46%"></i><i style="--n: 3; --h: 64%"></i><i style="--n: 4; --h: 58%"></i><i style="--n: 5; --h: 72%"></i><i style="--n: 6; --h: 49%"></i><i style="--n: 7; --h: 80%"></i><i style="--n: 8; --h: 68%"></i><i style="--n: 9; --h: 86%"></i><i style="--n: 10; --h: 74%"></i><i style="--n: 11; --h: 92%"></i><i style="--n: 12; --h: 70%"></i><i style="--n: 13; --h: 96%"></i></div>
+                            <ul class="dsh-rows">
+                                <li style="--n: 0"><i class="av"></i><span class="ln" style="--w: 70%"></span><em class="ok" data-i18n="ws_d_s1">مكتمل</em></li>
+                                <li style="--n: 1"><i class="av"></i><span class="ln" style="--w: 52%"></span><em class="go" data-i18n="ws_d_s2">قيد التنفيذ</em></li>
+                                <li style="--n: 2"><i class="av"></i><span class="ln" style="--w: 62%"></span><em class="nw" data-i18n="ws_d_s3">جديد</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="dsh-toast"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span data-i18n="ws_d_toast">حجز جديد · الآن</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ws-steps" aria-labelledby="ws-steps-title">
+            <h2 id="ws-steps-title" data-i18n="ws_steps_title">من الفكرة إلى الإطلاق</h2>
+            <ol><li style="--n: 0"><b>01</b><h3 data-i18n="ws_s1">نفهم</h3><p data-i18n="ws_s1p">نبدأ بعملك وجمهورك وما يجب أن يحققه الموقع، قبل أي تصميم.</p></li><li style="--n: 1"><b>02</b><h3 data-i18n="ws_s2">نصمم</h3><p data-i18n="ws_s2p">واجهات بهويتك، تُصمَّم للجوال أولًا ثم للحاسوب.</p></li><li style="--n: 2"><b>03</b><h3 data-i18n="ws_s3">نبني</h3><p data-i18n="ws_s3p">كود سريع وآمن، جاهز لمحركات البحث، بالعربية والإنجليزية.</p></li><li style="--n: 3"><b>04</b><h3 data-i18n="ws_s4">نطلق ونرعى</h3><p data-i18n="ws_s4p">نطلق الموقع ونبقى معه: تحديثات ودعم وتطوير مستمر.</p></li></ol>
+        </section>
+
+        <section class="ws-end">
+            <h2><span class="ws-shine" data-i18n="ws_end">موقعك القادم يبدأ برسالة.</span></h2>
+            <p data-i18n="ws_end_p">أخبرنا بفكرتك، ونعود إليك بتصوّر وخطة وموعد للإطلاق.</p>
+            <div class="ws-acts" style="animation: none; opacity: 1">
+                <a href="https://wa.me/966565264415" data-wa="966565264415" data-wa-about="bill_web" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-main cta-btn-lg"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-i18n="bill_ask">اسألنا على واتساب</span></a>
+                <a href="/contact" class="cta-btn cta-btn-lg" data-i18n="nav_contact">تواصل معنا</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gf">
+        <div class="gf-in">
+            <div class="gf-top">
+                <a class="gf-mark" href="#"><span data-i18n="footer_top">وكالة جراي: العودة إلى الأعلى</span><i></i></a>
+                <div>
+                    <p class="gf-line" data-i18n="footer_tagline">نحوّل العلامات التجارية من خلال الإبداع الاستراتيجي وحلول التسويق المبتكرة.</p>
+                    <ul class="gf-social">
+                        <li><a href="https://www.facebook.com/share/17qPzrv846/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li>
+                        <li><a href="https://www.instagram.com/grey_agencyy?igsh=MXZvZzYzYXd5cXd1Mg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
+                        <li><a href="https://www.tiktok.com/@grey.agency6" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg></a></li>
+                        <li><a href="https://youtube.com/@greyagency-o1h?si=uyyGb6_7PHduOeIf" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+                        <li><a href="https://www.linkedin.com/company/grey-agencyy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="gf-lists">
+                <div>
+                    <h3 data-i18n="footer_explore">جراي</h3>
+                    <ul>
+                        <li><a href="/#home" data-i18n="footer_link_home">الرئيسية</a></li>
+                        <li><a href="/#about" data-i18n="footer_link_about">من نحن</a></li>
+                        <li><a href="/#services" data-i18n="footer_link_services">خدماتنا</a></li>
+                        <li><a href="/clients" data-i18n="footer_link_partners">شركاؤنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 data-i18n="footer_work">معرض الأعمال</h3>
+                    <ul>
+                        <li><a href="/reels" data-i18n="nav_reels">ريلز</a></li>
+                        <li><a href="/designs" data-i18n="nav_designs">التصاميم</a></li>
+                        <li><a href="/productions" data-i18n="footer_link_portfolio">إنتاجاتنا</a></li>
+                        <li><a href="/websites" data-i18n="nav_websites">المواقع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 data-i18n="footer_talk">تواصل معنا</h3>
+                    <ul>
+                        <li><a href="https://wa.me/966565264415" data-wa="966565264415" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +966 56 526 4415"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><bdi dir="ltr">+966 56 526 4415</bdi></a></li>
+                        <li><a href="https://wa.me/966564965702" data-wa="966564965702" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +966 56 496 5702"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><bdi dir="ltr">+966 56 496 5702</bdi></a></li>
+                        <li><a href="tel:+201062727462"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><bdi dir="ltr">+20 106 272 7462</bdi></a></li>
+                        <li><a href="tel:+201555000949"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><bdi dir="ltr">+20 155 500 0949</bdi></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 data-i18n="footer_where">أين نحن</h3>
+                    <ul>
+                        <li data-i18n="city_cairo">القاهرة</li>
+                        <li data-i18n="city_mansoura">المنصورة</li>
+                        <li data-i18n="city_riyadh">الرياض</li>
+                        <li data-i18n="city_jeddah">جدة</li>
+                        <li data-i18n="city_madinah">المدينة المنورة</li>
+                        <li data-i18n="city_yanbu">ينبع</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="gf-end">
+                <a href="mailto:info@greymarketingsolutions.com">info@greymarketingsolutions.com</a>
+                <p data-i18n="footer_copy">© 2026 وكالة جراي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-to-top"
+        class="fixed bottom-8 end-8 bg-primary hover:bg-primary-dark p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110 z-50 glow-effect"
+        style="color: #0f0f0f;" aria-label="Scroll to top">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script src="js/header.js?v=6"></script>
+    <script src="js/main.js?v=31"></script>
+    <script src="js/footer.js?v=1" defer></script>
+    <script src="js/websites.js?v=1"></script>
+</body>
+
+</html>

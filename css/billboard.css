@@ -226,3 +226,6 @@
     .bill-slat, .bill-face::after, .bill-grey, .bill-live .bill-item, .bill-live .bill-item.on, .bill-nav { transition: none; }
     .bill-live .bill-item { filter: none; }
 }
+
+/* Websites & tools has a second button: its own page */
+.bill-two { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
