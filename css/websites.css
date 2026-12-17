@@ -257,7 +257,22 @@
     .ws-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
     .ws-steps ol::before { display: none; }
     .ws-dash { margin-top: 30px; }
+    /* tighter on a phone: no long stretches of black between the parts */
+    .ws-work { padding-block: 70px 10px; }
+    .ws-head { margin-bottom: 56px; }
+    .ws-site { gap: 26px; margin-bottom: 84px; }
+    .ws-stage { transform: perspective(1600px) rotateX(12deg) translateY(50px) scale(.96); }
+    .ws-info { gap: 10px; }
+    .ws-num { line-height: .8; }
+    .ws-sys { padding-block: 60px 70px; }
+    .ws-sys-words { gap: 16px; }
+    .ws-steps { padding-block: 10px 70px; }
+    .ws-steps h2 { margin-bottom: 40px !important; }
+    .ws-steps ol { row-gap: 32px; }
+    .ws-end { gap: 22px; padding-block: 80px 90px; }
 }
+/* the round "up" button would sit on the buttons at the end */
+.ws-end-in-view #scroll-to-top { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 @media (max-width: 560px) {
     .ws-col { flex-basis: 132px; }
     .ws-sys-list { grid-template-columns: minmax(0, 1fr); }

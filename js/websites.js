@@ -106,8 +106,11 @@
         e.target.classList.add('on');
         reveal.unobserve(e.target);
         if (e.target.classList.contains('ws-sys')) dash();
-    }), { rootMargin: '0px 0px -18% 0px' });
+    }), { rootMargin: innerWidth <= 900 ? '0px 0px -6% 0px' : '0px 0px -18% 0px' });   // phones: sooner, so nothing waits as an empty space
     document.querySelectorAll('.ws-site, .ws-sys, .ws-steps').forEach((el) => reveal.observe(el));
+
+    const end = document.querySelector('.ws-end');
+    if (end) new IntersectionObserver((e) => document.documentElement.classList.toggle('ws-end-in-view', e[0].isIntersecting)).observe(end);
 
     const seen = new Set();
     const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
