@@ -1,10 +1,7 @@
-/* Home page: the websites we built (css/sites.css).
-   A row of windows in depth: the one in the middle comes forward and its page scrolls by inside it, the others lean
-   back into the dark.
-   - Computers: the section holds while the page scrolls, and the scroll moves the row.
-   - Phones and tablets: the row is swiped sideways (the page still scrolls up and down as usual); on its own it
-     scrolls through the site in front, then moves to the next, and waits a while after every touch.
-   Arrows below move it in both. */
+/* Home page: the websites we built (css/sites.css). A ring that turns, like the reels: the site in front comes
+   forward and its page scrolls by inside it, then the ring turns to the next; the others curve away into the dark.
+   Swiped on phones, held while the mouse rests on it, arrows below; a side site comes forward when chosen,
+   the one in front opens its site. Computers see browser windows, phones see each site's own phone version. */
 (function () {
     const box = document.getElementById('sites');
     if (!box) return;
@@ -16,20 +13,12 @@
     const count = box.querySelector('.sites-count b');
     const line = box.querySelector('.sites-line');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const swipeMq = matchMedia('(max-width: 760px), (pointer: coarse)');
     const rtl = () => document.documentElement.dir === 'rtl';
-    let swipe = swipeMq.matches;
+    const STEP = 34;                                               // degrees between sites on the ring
 
-    let target = 0, now = 0, shown = -1, running = false, inView = false;
+    let target = 0, now = 0, shown = -1, running = false, inView = false, hover = false;
     let frontSince = performance.now(), quietUntil = 0, drag = null;
-
-    function mode() {
-        swipe = swipeMq.matches;
-        box.classList.toggle('sites-swipe', swipe);
-        box.style.setProperty('--n', swipe ? 0 : N);
-        target = Math.round(target);
-        kick();
-    }
+    box.classList.add('sites-swipe');                             // the section no longer holds the page
 
     /* the pictures come only when the section is near */
     new IntersectionObserver((e, io) => {
@@ -40,37 +29,30 @@
     }, { rootMargin: '150% 0px' }).observe(box);
     new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { box.classList.add('on'); io.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe(box);
 
-    /* computers: the page's scroll sets where the row is */
-    function fromScroll() {
-        if (swipe) return;
-        const r = box.getBoundingClientRect();
-        const run = r.height - innerHeight;
-        target = Math.min(1, Math.max(0, -r.top / Math.max(1, run))) * (N - 1);
-    }
+    const wrap = (d) => ((d % N) + N + N / 2) % N - N / 2;           // the shortest way round
+    const mod = (i) => ((i % N) + N) % N;
 
     function draw(t) {
-        const W = cards[0].offsetWidth;
-        const step = W * (innerWidth <= 760 ? .84 : .62), dir = rtl() ? -1 : 1;
-        const front = Math.min(N - 1, Math.max(0, Math.round(now)));
+        const W = cards[0].offsetWidth, small = innerWidth <= 760;
+        const R = W * (small ? 1.9 : 1.3), dir = rtl() ? -1 : 1;
+        const front = mod(Math.round(now));
         cards.forEach((c, i) => {
-            const d = i - now, a = Math.abs(d), s = Math.max(-1.6, Math.min(1.6, d));
-            const x = dir * (d * step - Math.sign(d) * Math.max(0, a - 1) * step * .38);
-            c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${(-Math.min(a, 3) * 240).toFixed(1)}px) rotateY(${(-dir * s * 34).toFixed(2)}deg) scale(${(1 - Math.min(a, 2) * .05).toFixed(3)})`;
-            c.style.opacity = Math.max(0, 1 - Math.max(0, a - 2.4) * 1.4).toFixed(3);
+            const d = wrap(i - now), a = Math.abs(d);
+            const lift = Math.max(0, 1 - a) * W * (small ? .22 : .12);
+            c.style.transform = `translate(-50%, -50%) translateZ(${(-R).toFixed(1)}px) rotateY(${(dir * d * STEP).toFixed(2)}deg) translateZ(${(R + lift).toFixed(1)}px)`;
+            c.style.opacity = Math.max(0, 1 - Math.max(0, a - 1.9) * 1.6).toFixed(3);
             c.style.zIndex = 100 - Math.round(a * 10);
-            c.style.setProperty('--dim', Math.min(.72, a * .5).toFixed(3));
-            c.style.visibility = a > 3.6 ? 'hidden' : 'visible';
+            c.style.setProperty('--dim', Math.min(.7, a * .42).toFixed(3));
+            c.style.visibility = a > 2.6 ? 'hidden' : 'visible';
             const img = c.querySelector('img');
             if (!img.naturalHeight) return;
             const travel = img.offsetHeight - c.querySelector('.sites-screen').offsetHeight;
-            let k;
-            if (!swipe) k = Math.min(1, Math.max(0, .5 - d * .9));               // scrolls through as it passes the middle
-            else if (i === front && !still) { const u = Math.min(1, Math.max(0, (t - frontSince - 900) / 6500)); k = u * u * (3 - 2 * u); }
-            else k = 0;
+            let k = 0;
+            if (i === front && !still) { const u = Math.min(1, Math.max(0, (t - frontSince - 900) / 6500)); k = u * u * (3 - 2 * u); }
             c.style.setProperty('--pan', (-travel * k).toFixed(1) + 'px');
         });
         if (front !== shown) show(front);
-        line.style.setProperty('--done', (now / (N - 1)).toFixed(4));
+        line.style.setProperty('--done', (front / (N - 1)).toFixed(4));
     }
 
     function show(at) {
@@ -88,37 +70,35 @@
         running = false;
         if (!drag || !drag.moved) {
             const gap = target - now;
-            now = still || Math.abs(gap) < .0005 ? target : now + gap * (swipe ? .12 : .085);
+            now = still || Math.abs(gap) < .0005 ? target : now + gap * .1;
         }
-        // phones: on its own, the next site once this one has been seen through
-        if (swipe && !still && !drag && inView && t > quietUntil && t - frontSince > 8800 && Math.abs(target - now) < .01) {
-            target = (Math.round(target) + 1) % N;
+        // on its own, the next site once this one has been seen through
+        if (!still && !drag && !hover && inView && t > quietUntil && t - frontSince > 8800 && Math.abs(target - now) < .01) {
+            target = Math.round(target) + 1;
         }
         draw(t);
-        if (inView && (now !== target || swipe)) { running = true; requestAnimationFrame(tick); }
+        if (inView) { running = true; requestAnimationFrame(tick); }
     }
-    function kick() { fromScroll(); if (!running) { running = true; requestAnimationFrame(tick); } }
-    const go = (i) => {
-        i = Math.max(0, Math.min(N - 1, i));
+    function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
+    const go = (i) => {                                            // the nearest way round to site i
         quietUntil = performance.now() + 9000;
-        if (swipe) { target = i; kick(); return; }
-        const r = box.getBoundingClientRect(), run = r.height - innerHeight;
-        scrollTo({ top: scrollY + r.top + run * (i / (N - 1)) + 1, behavior: still ? 'auto' : 'smooth' });
+        target = now + wrap(mod(i) - now);
+        kick();
     };
 
     new IntersectionObserver((e) => {
         inView = e[0].isIntersecting;
         document.documentElement.classList.toggle('sites-in-view', inView);   // the round "up" button would sit on the buttons below
-        if (inView) kick();
+        if (inView) { frontSince = performance.now(); kick(); }
     }).observe(box);
-    addEventListener('scroll', () => { if (inView && !swipe) kick(); }, { passive: true });
     addEventListener('resize', kick);
-    if (swipeMq.addEventListener) swipeMq.addEventListener('change', mode); else swipeMq.addListener(mode);
     cards.forEach((c) => c.querySelector('img').addEventListener('load', kick));
+    deck.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    deck.addEventListener('pointerleave', () => { hover = false; frontSince = Math.max(frontSince, performance.now() - 6000); });
 
-    /* swiping: the row follows the finger, and a flick goes on to the next */
+    /* swiping: the ring follows the finger, and a flick goes on to the next */
     deck.addEventListener('pointerdown', (e) => {
-        if (!swipe || e.button > 0) return;
+        if (e.pointerType === 'mouse') return;
         drag = { x: e.clientX, y: e.clientY, from: now, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false, id: e.pointerId };
         quietUntil = performance.now() + 9000;
     });
@@ -128,12 +108,10 @@
         if (!drag.moved) {
             if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
             if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }      // up and down is the page's
-            drag.moved = true;
-            drag.from = now;
-            drag.x = e.clientX;
+            drag.moved = true; drag.from = now; drag.x = e.clientX;
         }
-        const step = cards[0].offsetWidth * .84, dir = rtl() ? -1 : 1;
-        now = Math.max(-.35, Math.min(N - .65, drag.from - dir * (e.clientX - drag.x) / step));
+        const step = cards[0].offsetWidth * .9, dir = rtl() ? -1 : 1;
+        now = drag.from - dir * (e.clientX - drag.x) / step;
         target = now;
         const t = performance.now();
         drag.v = (e.clientX - drag.lastX) / Math.max(1, t - drag.lastT); drag.lastX = e.clientX; drag.lastT = t;
@@ -144,7 +122,7 @@
         const d = drag; drag = null;
         if (!d.moved) return;
         const dir = rtl() ? -1 : 1, flick = -dir * d.v;                // pixels per ms, towards the next site when positive
-        target = Math.max(0, Math.min(N - 1, Math.round(now + (Math.abs(flick) > .3 ? Math.sign(flick) * .5 : 0))));
+        target = Math.round(now + (Math.abs(flick) > .3 ? Math.sign(flick) * .5 : 0));
         quietUntil = performance.now() + 9000;
         box.dataset.swiped = performance.now();                       // the click that follows is not a choice
         kick();
@@ -152,16 +130,15 @@
     addEventListener('pointerup', release);
     addEventListener('pointercancel', release);
 
-    /* a window at the side comes to the middle; the one in the middle opens its site */
+    /* a site at the side comes to the front; the one in front opens its site */
     cards.forEach((c, i) => c.addEventListener('click', (e) => {
         if (performance.now() - (+box.dataset.swiped || 0) < 400) { e.preventDefault(); return; }
         if (i === shown) return;
         e.preventDefault();
         go(i);
     }));
-    const towards = (k) => go(shown + k);
-    box.querySelector('.sites-prev').addEventListener('click', () => towards(-1));
-    box.querySelector('.sites-next').addEventListener('click', () => towards(1));
+    box.querySelector('.sites-prev').addEventListener('click', () => go(shown - 1));
+    box.querySelector('.sites-next').addEventListener('click', () => go(shown + 1));
 
     /* the words below follow the language */
     function label() {
@@ -171,7 +148,5 @@
     }
     document.querySelectorAll('.lang-toggle').forEach((b) => b.addEventListener('click', () => setTimeout(() => { label(); shown = -1; draw(performance.now()); }, 0)));
     label();
-
-    mode();
-    fromScroll(); now = target; draw(performance.now());
+    draw(performance.now());
 })();
