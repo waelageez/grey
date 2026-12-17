@@ -175,3 +175,6 @@
     #hero-logo.instant { transition: none; }
     .bg-word, .reveal-line, .reveal-phrase, .reveal-cta-row { transition-duration: .01s; }
 }
+
+/* The flat logo hands over to the silver one drawn in 3D (js/scene3d.js); it stays here for screen readers */
+#hero-logo.metal { opacity: 0 !important; transition: opacity 1.1s ease !important; }

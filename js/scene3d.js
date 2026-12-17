@@ -451,6 +451,176 @@
         document.getElementById('slogan').classList.add('active');
     }
 
+    // ── 6b. THE SILVER LOGO ──────────────────────────────────────────────────
+    // Once the flat logo has opened, the letters become a solid piece of brushed silver in the same
+    // place and size: extruded from the wordmark's own outline (assets/images/grey-name.svg), lit by
+    // a studio of soft lights in the tunnel's colours. It floats, turns slowly and follows the pointer.
+    // Drawn after the glow, so the metal stays crisp.
+    const GREY_D = 'M175 0A175 175 0 0 1 308 53Q314 57 310 61L271 97Q266 100 262 96A128 128 0 0 0 187 67A112 106.5 0 0 0 187 280L348 280L322 237Q319 231 325 231L408 231Q412 231 415 236L481 343Q484 350 477 350L175 350A175 175 0 0 1 175 0ZM189 143L360 143Q364 143 366 147L396 202Q399 208 392 208L189 208Q185 208 185 204L185 147Q185 143 189 143ZM284 0L500 0C566 0 613 48 613 108C613 162 572 203 516 205L604 343Q608 350 600 350L520 350Q515 350 512 345L394 148Q391 142 397 142L500 142C525 142 539 128 539 106C539 84 522 70 495 70L345 70Q337 67 343 62L348 57C326 37 306 22 281 7Q277 1 284 0ZM575 0L886 0Q890 0 890 4L890 65Q890 70 885 70L634 70Q630 70 628 66C615 42 597 22 572 7Q568 1 575 0ZM645 141L1003 141Q1007 141 1010 145L1033 172Q1035 176 1032 180L1012 205Q1010 208 1006 208L597 208Q590 207 596 202C619 188 632 166 640 145Q642 141 645 141ZM603 280L893 280Q898 280 898 285L898 345Q898 350 893 350L645 350Q641 350 639 347L599 287Q596 281 603 280ZM912 0L988 0Q992 0 995 3L1094 117L1187 3Q1190 0 1194 0L1270 0Q1278 0 1273 7L1012 346Q1009 350 1004 350L930 350Q923 349 927 343L1056 176L909 8Q905 1 912 0Z';
+    const GREY_W = 1275;
+
+    // The outline, read from SVG path data (M L Q C A Z, absolute), as shapes with y pointing up.
+    function outline(d) {
+        const tok = d.match(/[MLQCAZ]|-?\d*\.?\d+/g), shapes = [];
+        let i = 0, cmd = null, s = null, x = 0, y = 0, x0 = 0, y0 = 0;
+        const n = () => +tok[i++];
+        function arc(rx, ry, large, sweep, x2, y2) {           // endpoint arc → points (no rotation used here)
+            const dx = (x - x2) / 2, dy = (y - y2) / 2;
+            const l = dx * dx / (rx * rx) + dy * dy / (ry * ry);
+            if (l > 1) { rx *= Math.sqrt(l); ry *= Math.sqrt(l); }
+            let c = Math.sqrt(Math.max(0, (rx * rx * ry * ry - rx * rx * dy * dy - ry * ry * dx * dx) / (rx * rx * dy * dy + ry * ry * dx * dx)));
+            if (large === sweep) c = -c;
+            const cxp = c * rx * dy / ry, cyp = -c * ry * dx / rx, cx = cxp + (x + x2) / 2, cy = cyp + (y + y2) / 2;
+            const a1 = Math.atan2((dy - cyp) / ry, (dx - cxp) / rx);
+            let da = Math.atan2((-dy - cyp) / ry, (-dx - cxp) / rx) - a1;
+            if (!sweep && da > 0) da -= 2 * Math.PI;
+            if (sweep && da < 0) da += 2 * Math.PI;
+            const steps = Math.max(8, Math.ceil(Math.abs(da) / (Math.PI / 48)));
+            for (let k = 1; k <= steps; k++) { const a = a1 + da * k / steps; s.lineTo(cx + rx * Math.cos(a), -(cy + ry * Math.sin(a))); }
+        }
+        while (i < tok.length) {
+            if (/[A-Z]/.test(tok[i])) cmd = tok[i++];
+            if (cmd === 'M') { x = x0 = n(); y = y0 = n(); s = new THREE.Shape(); s.moveTo(x, -y); shapes.push(s); cmd = 'L'; }
+            else if (cmd === 'L') { x = n(); y = n(); s.lineTo(x, -y); }
+            else if (cmd === 'Q') { const a = n(), b = n(); x = n(); y = n(); s.quadraticCurveTo(a, -b, x, -y); }
+            else if (cmd === 'C') { const a = n(), b = n(), c = n(), e = n(); x = n(); y = n(); s.bezierCurveTo(a, -b, c, -e, x, -y); }
+            else if (cmd === 'A') { const rx = n(), ry = n(); n(); const large = n(), sweep = n(), x2 = n(), y2 = n(); arc(rx, ry, large, sweep, x2, y2); x = x2; y = y2; }
+            else if (cmd === 'Z') { s.closePath(); x = x0; y = y0; cmd = null; }
+            else i++;
+        }
+        return shapes;
+    }
+
+    // Fine horizontal lines, as left by a brush on metal: used for how rough the surface is, and as a faint relief.
+    function brushed() {
+        const c = document.createElement('canvas'); c.width = c.height = 512;
+        const g = c.getContext('2d');
+        g.fillStyle = '#b4b4b4'; g.fillRect(0, 0, 512, 512);
+        for (let k = 0; k < 2600; k++) {
+            const v = 120 + Math.random() * 120 | 0;
+            g.fillStyle = `rgba(${v},${v},${v},${.05 + Math.random() * .16})`;
+            g.fillRect(Math.random() * 512 - 256, Math.random() * 512, 200 + Math.random() * 600, Math.random() < .85 ? 1 : 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1 / 420, 1 / 160);
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        return tex;
+    }
+
+    // The studio the metal reflects. Straight behind the viewer, a wall that is bright above and dark below,
+    // with a sharp horizon between: the flat faces of the letters show it as a line of light that moves as
+    // they sway, as polished silver does. Around it, long soft lights: white above, cool and warm at the sides,
+    // and the tunnel's blue low down.
+    function studio() {
+        const room = new THREE.Scene();
+        room.background = new THREE.Color(0x050507);
+        const light = (w, h, color, power, x, y, z, map) => {
+            const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+                new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), map, side: THREE.DoubleSide }));
+            m.position.set(x, y, z); m.lookAt(0, 0, 0);
+            room.add(m);
+        };
+        const c = document.createElement('canvas'); c.width = 8; c.height = 512;
+        const g = c.getContext('2d'), sky = g.createLinearGradient(0, 0, 0, 512);
+        [[0, '#eef1f5'], [.3, '#c3c9d2'], [.47, '#8c939e'], [.5, '#d7dce3'], [.515, '#2a2d34'], [.56, '#15171c'], [.8, '#0d0e11'], [1, '#3b414b']]
+            .forEach(([at, col]) => sky.addColorStop(at, col));
+        g.fillStyle = sky; g.fillRect(0, 0, 8, 512);
+        const wall = new THREE.CanvasTexture(c);
+        light(46, 26, '#ffffff', 1.05, 0, .6, 14, wall);  // the wall the front of the letters sees
+        light(26, 2.4, '#ffffff', 5, 0, 9, 6);           // a long light above
+        light(2.6, 16, '#eef2f8', 3, -12, 1, 5);         // cool, on one side
+        light(2.2, 14, '#ffe6cc', 2.2, 12, -1, 5);       // warm, on the other
+        light(26, 1.4, '#22ccff', 1.1, 0, -9, 5);        // the tunnel's blue, low
+        light(4, 4, '#ffffff', 8, 6, 6, 9);              // a bright spot, for the glints
+        const pm = new THREE.PMREMGenerator(renderer);
+        const env = pm.fromScene(room, .01).texture;
+        pm.dispose();
+        room.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+        return env;
+    }
+
+    const silver = { tick: 0, on: false, group: null, mat: null, cam: null, scene: null, glint: null, born: 0, unit: 1, base: null, mx: 0, my: 0, rx: 0, ry: 0, spin: 0 };
+    const logoImg = document.getElementById('hero-logo');
+
+    function buildSilver() {
+        const scene3 = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(38, W() / H(), 50, 20000);
+        cam.position.set(0, 0, 2500);
+        const geo = new THREE.ExtrudeGeometry(outline(GREY_D), {
+            depth: 64, curveSegments: 20, bevelEnabled: true, bevelThickness: 11, bevelSize: 4.5, bevelOffset: -2.5, bevelSegments: 7
+        });
+        geo.center();
+        const map = brushed();
+        const mat = new THREE.MeshStandardMaterial({
+            color: 0xf3f3f4, metalness: 1, roughness: .2, roughnessMap: map, bumpMap: map, bumpScale: .4,
+            envMap: studio(), envMapIntensity: 1.35, transparent: true, opacity: 0
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        const group = new THREE.Group();
+        group.add(mesh);
+        scene3.add(group);
+        const glint = new THREE.PointLight(0xffffff, 1.4, 0, 2);   // a light that travels across the letters
+        scene3.add(glint, new THREE.AmbientLight(0x8890a0, .15));
+
+        const pass = new THREE.RenderPass(scene3, cam);
+        pass.clear = false;
+        pass.clearDepth = true;
+        const copy = new THREE.ShaderPass(THREE.CopyShader);
+        composer.addPass(pass);
+        composer.addPass(copy);
+        Object.assign(silver, { group, mat, cam, scene: scene3, glint, pass, copy, mesh });
+        placeSilver();
+        addEventListener('pointermove', e => {
+            silver.mx = e.clientX / innerWidth - .5;
+            silver.my = e.clientY / innerHeight - .5;
+        }, { passive: true });
+    }
+
+    // Exactly where the flat logo is, and exactly its size.
+    function placeSilver() {
+        if (!silver.group) return;
+        silver.cam.aspect = W() / H();
+        silver.cam.updateProjectionMatrix();
+        const r = logoImg.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+        const unit = 2 * silver.cam.position.z * Math.tan(silver.cam.fov * Math.PI / 360) / H();
+        const s = r.width * unit / (GREY_W * 1.006);
+        silver.unit = unit;
+        silver.group.scale.setScalar(s);
+        silver.base = new THREE.Vector3((r.left + r.width / 2 - c.left - W() / 2) * unit, -(r.top + r.height / 2 - c.top - H() / 2) * unit, 0);
+        silver.group.position.copy(silver.base);
+        silver.width = GREY_W * s;
+    }
+
+    function moveSilver(now) {
+        if (!silver.group) return;
+        const t = now / 1000, age = (now - silver.born) / 1000;
+        // the flat logo hands over to the metal
+        const k = Math.min(1, age / 1.1);
+        silver.mat.opacity = k * k * (3 - 2 * k);
+        if (k >= 1 && silver.mat.transparent) { silver.mat.transparent = false; silver.mat.needsUpdate = true; }
+        // a slow sway, the pointer's pull, and now and then one full, unhurried turn
+        const cycle = (age - 1.6) % 18, turn = age > 1.6 && cycle < 3.2 ? cycle / 3.2 : 0;
+        const spin = turn ? Math.PI * 2 * (turn < .5 ? 4 * turn * turn * turn : 1 - Math.pow(-2 * turn + 2, 3) / 2) : 0;
+        const sway = Math.min(1, Math.max(0, age - 1) / 2);
+        silver.ry += ((Math.sin(t * .33) * .26 + silver.mx * .6) * sway - silver.ry) * .05;
+        silver.rx += ((Math.sin(t * .21) * .06 + silver.my * .34) * sway - silver.rx) * .05;
+        silver.group.rotation.set(silver.rx, silver.ry + spin, 0);
+        silver.group.position.y = silver.base.y + Math.sin(t * .8) * silver.unit * 5 * sway;
+        const w = silver.width;
+        silver.glint.position.set(Math.cos(t * .45) * w * .9 + silver.base.x, Math.sin(t * .31) * w * .25 + silver.base.y, w * .55);
+    }
+
+    function startSilver(how) {
+        if (silver.on || !intro.done) return;
+        silver.on = true;
+        setTimeout(() => {
+            try { buildSilver(); } catch (e) { console.warn('Silver logo unavailable:', e); return; }
+            silver.born = performance.now();
+            logoImg.classList.add('metal');
+        }, how === 'flight' ? 1250 : 500);
+    }
+
     // ── 7. RENDER LOOP ───────────────────────────────────────────────────────
     const flying = intro.fly && !intro.done;
     if (flying) buildFlight();
@@ -514,6 +684,11 @@
             if (!sloganFired && t >= SLOGAN_AT && t < LOGO_AT) { sloganFired = true; fireSlogan(); }
             if (t >= LOGO_AT) intro.reveal('flight');
         }
+        if (intro.done && !silver.on) startSilver(logoImg.classList.contains('lit') ? 'flight' : 'quick');
+        if (silver.born) {
+            if (++silver.tick % 20 === 0) placeSilver();   // follows the page if anything above it moves
+            moveSilver(now);
+        }
         composer.render();
         if (!cruising) drawWindows();
     }
@@ -534,6 +709,7 @@
         if (shown === W() + 'x' + H()) return;         // only the browser bars moved
         shown = W() + 'x' + H();
         resize();
+        placeSilver();
     });
 
     run(true);
