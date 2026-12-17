@@ -37,7 +37,7 @@
 @keyframes ws-shine { 0% { background-position: 100% 0; } 28%, 100% { background-position: 0 0; } }
 
 /* ── 1. The opening: a wall of our sites in perspective ── */
-.ws-hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100svh; padding: 130px 20px 120px; overflow: hidden; text-align: center; }
+.ws-hero { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100svh; padding: 120px 20px 90px; overflow: hidden; text-align: center; }
 .ws-wall { position: absolute; inset: -20% -10%; z-index: -2; perspective: 1500px; pointer-events: none; }
 .ws-wall-in {
     position: absolute; inset: 0;
@@ -59,7 +59,7 @@
 .ws-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 56% at 50% 48%, #050505f2 0, #050505c4 42%, #0505055c 78%, #05050526 100%), linear-gradient(to bottom, #050505 0, #05050500 18%, #05050500 70%, #050505 100%); }
 .ws-hero-words { display: grid; justify-items: center; gap: clamp(20px, 3.2vh, 34px); max-width: 1100px; }
 .ws-hero-words > .ws-eyebrow { opacity: 0; animation: ws-fade 1s .3s ease-out forwards; }
-.ws-title { font-size: clamp(2.9rem, 8.4vw, 7.6rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
+.ws-title { font-size: clamp(2.4rem, 5.6vw, 5.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
 [lang="ar"] .ws-title { line-height: 1.22; letter-spacing: 0; }
 .ws-line { display: block; overflow: hidden; padding: .04em .1em .12em; }
 .ws-line > span { display: inline-block; transform: translateY(110%) rotate(2deg); animation: ws-rise 1.5s var(--out) forwards; }
@@ -259,7 +259,6 @@
     .ws-dash { margin-top: 30px; }
 }
 @media (max-width: 560px) {
-    .ws-hero { padding-bottom: 150px; }
     .ws-col { flex-basis: 132px; }
     .ws-sys-list { grid-template-columns: minmax(0, 1fr); }
     .ws-steps ol { grid-template-columns: minmax(0, 1fr); }
